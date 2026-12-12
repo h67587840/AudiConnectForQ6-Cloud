@@ -1,0 +1,98 @@
+/* V7.6.4: only requested adjustments; original theme, colors and layout remain. */
+.v764-suppressed,#v713LockGuardResultClimateHint,#v709Home[hidden],#tabFeedback[hidden],#opInfo,#message.v758-read-status-hidden{display:none!important}
+.v764-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+.v764-guard-badge{display:flex;align-items:center;justify-content:flex-start;gap:5px;font-size:12px;font-weight:700;color:#eb8393;width:100%;margin:0 0 5px}.v764-guard-badge svg{width:18px;height:18px;flex:none}.v764-guard-badge[data-active=true]{color:#59d48a}.v764-guard-badge[data-active=true] .v764-guard-cross,.v764-guard-badge[data-active=false] .v764-guard-check{display:none}
+.v764-range-row{display:flex;justify-content:center;align-items:baseline;gap:4px;flex-wrap:nowrap}.vc-dial-label .v764-range-row small{font-size:clamp(9px,1vw,13px);color:inherit;white-space:nowrap}.vc-dial-label .v764-range-row strong{font-size:clamp(22px,3.3vw,44px)}.v720-range-reference{font-size:clamp(9px,1.1vw,13px)!important;white-space:nowrap}
+#guard .v764-guard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;align-items:start}#guard .v764-guard-grid .v713-lock-guard,#guard .v764-guard-grid .guard-monitor{margin:0;min-width:0}#guard .guard-monitor article,#guard .v713-lock-guard{padding:10px!important;min-width:0;box-sizing:border-box}#guard .guard-monitor article{display:flex;flex-direction:column;align-items:stretch;gap:5px}#guard .guard-monitor .sc-actions{display:flex;gap:5px;flex-wrap:wrap;margin:0}#guard .guard-monitor .sc-big{font-size:clamp(13px,2vw,20px);line-height:1.3}#guard .guard-monitor p{font-size:10px;overflow-wrap:anywhere}#guard .v713-lock-actions{display:grid;gap:5px}#guard .v764-guard-grid h3{font-size:clamp(12px,2.3vw,16px)}#v764LockTime{font-size:11px;overflow-wrap:anywhere;color:var(--muted)}#guard .v764-guard-grid button:not(.v764-fold-toggle){font-size:12px;padding:6px 8px;min-height:36px}
+#energyChargeScene .v45-scene-label:first-of-type{display:none}
+#batterycenter .energy-inline-soc[data-charging=true] #v3Soc{color:#52d990}#batterycenter .energy-inline-soc[data-charging=true] .soc-cell-fill{fill:#4bd184;animation:v764ChargePulse 1.5s ease-in-out infinite alternate}#batterycenter .energy-inline-soc[data-charging=true] .soc-cell-fill:nth-of-type(3n){animation-delay:.3s}#batterycenter .energy-inline-soc[data-charging=true] .soc-cell-fill:nth-of-type(3n+1){animation-delay:.6s}@keyframes v764ChargePulse{from{opacity:.6}to{opacity:1;filter:drop-shadow(0 0 3px #70ffad)}}
+#v764EnergyType[hidden]{display:none!important}#v764EnergyType[data-type=AC]{color:#fff;background:#a52c43}#v764EnergyType[data-type=DC]{color:#fff;background:#186393}
+.v764-camp-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:28px}.v764-camp-heading h3{margin:0}.v764-camp-heading button{font-size:12px;padding:5px 9px}.v764-camp-climate{margin:8px 0;color:var(--muted)}.v764-camp-climate strong{color:var(--ink)}#camper .v738-camp-actions>.note:not(#campDriveHint):not(#campRecoveryHint),#camper #currentSettings,#camper .final-stats,#camper .v738-camp-tools,#camper #campDriveHint[data-tone=ready],#camper #campDriveHint[data-tone=check],#camper #camperStop[hidden],#camper #camperStart[hidden]{display:none!important}
+#v764CampSettingsDialog{width:min(620px,calc(100vw - 24px));max-height:90dvh;overflow:auto;padding:18px}#v764CampSettingsDialog .camp52-settings{margin:0;border:0}#v764CampSettingsDialog #camp52SettingsSummary{display:none}#v764CampSettingsDialog #camp52Settings>article{padding:8px 0}#v764CampSettingsActions{margin-top:10px}#v764CampSettingsActions #camperUpdate[hidden]{display:none!important}#v764CampSettingsActions #camperUpdate:not([hidden])+#v764SaveCampSettings{display:none!important}
+#climatecenter .v70-climate-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-right:28px}#climatecenter .v70-climate-title>div:not(.v764-climate-tools){flex:1;min-width:125px}#climatecenter .v764-climate-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-left:auto}#climatecenter .v764-icon-control{width:42px!important;height:42px!important;min-height:42px!important;padding:7px!important;display:inline-flex;align-items:center;justify-content:center;flex:none}#climatecenter .v764-icon-control[hidden]{display:none!important}#climatecenter .v764-icon-control svg{width:22px;height:22px;color:currentColor}#climatecenter .v764-icon-control span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#climatecenter .v764-climate-camp{display:flex;align-items:center;gap:4px;min-height:42px;padding:4px 8px;width:auto;color:#bee1c4;font-size:12px;white-space:nowrap;background:linear-gradient(145deg,#203b31,#142822);border:1px solid #476a54}#climatecenter .v764-climate-camp svg{width:36px;height:26px;color:inherit}#climatecenter .v764-climate-camp[data-state=active]{background:linear-gradient(145deg,#214b37,#132f26);border-color:#6ab68a}#climatecenter .v70-climate-actions>.v724-climate-pair:empty{display:none}#climatecenter .v764-climate-tools #v70ClimateStop:not(:disabled){background:#a81935;color:white;border-color:#d44760}#climatecenter .v764-climate-tools #v743Restart:not(:disabled){background:#16486c;color:#fff;border-color:#60a5fa}
+/* In-place fold, no popover or fullscreen. The original contents stay intact. */
+.v764-foldable{position:relative}.v764-foldable>.v764-fold-toggle{position:absolute!important;top:5px;right:5px;z-index:3;width:25px!important;height:25px!important;min-height:25px!important;min-width:25px!important;padding:4px!important;display:grid;place-items:center;border:1px solid var(--line,#555);border-radius:5px;background:var(--card,#202227);color:var(--muted,#aaa);opacity:.86;box-shadow:none}.v764-fold-toggle svg{width:15px;height:15px;pointer-events:none}.v764-fold-toggle:hover,.v764-fold-toggle:focus-visible{opacity:1;color:var(--ink)}.v764-fold-title{display:none}.v764-fold-wrap{position:relative;min-width:0;display:grid;align-items:stretch}.v764-fold-wrap>button:not(.v764-fold-toggle){width:100%;height:100%;min-width:0}.v764-fold-wrap:has(>button[hidden]){display:none!important}.v764-foldable:has(>h3)>h3,.v764-foldable:has(>h4)>h4,.v764-foldable:has(>h2)>h2,.v764-foldable>.cost-card-label,.v764-foldable>.camp51-card-label,.v764-foldable>.energy-summary-head,.v764-foldable>.parking-card-head,.v764-foldable>.v70-climate-title,.v764-fold-wrap .vc-gauge-top,.v764-fold-wrap .v736-camp-header{padding-right:26px}.v764-fold-wrap:has(>#vcBatteryCard) .v764-guard-badge{padding-right:26px}
+.v764-foldable.v764-folded{display:block!important;min-height:0!important;height:auto!important;max-height:none!important;padding:9px 36px 9px 10px!important;align-self:start;overflow:hidden;box-sizing:border-box}.v764-fold-wrap.v764-folded{background:var(--sub);border:1px solid var(--line);border-radius:7px}.v764-folded>:not(.v764-fold-toggle):not(.v764-fold-title){display:none!important}.v764-folded>.v764-fold-title{display:block;font-size:13px;font-weight:650;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v764-folded::before,.v764-folded::after{display:none!important}
+/* Preserve hidden legacy nodes and theme-specific sections. */
+.v764-foldable[hidden],.v764-fold-wrap:has(>button[hidden]){display:none!important}
+@media(max-width:480px){#climatecenter .v764-climate-tools{width:100%;justify-content:flex-end}#guard .v764-guard-grid{gap:6px}#guard .v764-guard-grid .guard-monitor article,#guard .v713-lock-guard{padding:8px!important}.v764-range-row{gap:2px}.vc-dial-label .v764-range-row small{font-size:9px}.vc-dial-label .v764-range-row strong{font-size:clamp(16px,5vw,28px)}}
+@media(prefers-reduced-motion:reduce){#batterycenter .soc-cell-fill{animation:none!important}}
+#vehicle #vcRangeCard .vc-dial-label .v720-range-reference{font-size:clamp(10px,1.2vw,16px)}
+
+#v764EnergyType{display:inline-flex;align-items:center;vertical-align:middle;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:750;line-height:1.15}#climatecenter .v764-climate-camp[data-state=pending],#climatecenter .v764-climate-camp[data-state=unknown]{background:linear-gradient(145deg,#50412a,#292b20);border-color:#a78a52;color:#ffe4ae}#climatecenter .v764-climate-camp[data-state=error]{background:linear-gradient(145deg,#57302d,#2e2221);border-color:#c67b74;color:#ffe0d8}
+#tabFeedback,#account .account-details{display:none!important}#vehicle #v764GuardBadge{display:inline-flex;width:auto;margin:0 0 5px;padding:4px 11px;border-radius:999px;border:1px solid #d36c80;background:#42212c;color:#ffe3e9;line-height:1.25;font-size:12px;align-self:flex-start}#vehicle #v764GuardBadge[data-active=true]{background:#254829;border-color:#85c36d;color:#e3f8d5}#vehicle #v764GuardBadge svg{width:14px;height:14px}#vehicle #vcBatteryCard{position:relative}#vehicle .v764-fold-toggle{display:none!important}
+.v764-foldable>.v764-fold-title{display:none}.v764-foldable.v764-folded>.v764-fold-title{display:block}.v764-foldable[hidden]{display:none!important}.v764-foldable.v764-folded{min-width:0}.v764-foldable:not(.v764-folded)>.v764-fold-toggle{top:5px;right:5px}
+#v764Logout{width:min(460px,calc(100vw - 24px));padding:22px}#v764Logout .v764-logout-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#v764Logout [hidden]{display:none!important}#v764LogoutStatus{white-space:normal;overflow-wrap:anywhere}#v764Logout .v764-logout-progress{height:4px;border-radius:2px;overflow:hidden;background:#ddd;margin:16px 0}#v764Logout .v764-logout-progress::before{content:'';display:block;height:100%;width:25%;background:#d52b43;animation:v764LogoutSlide 1.5s linear infinite}@keyframes v764LogoutSlide{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+
+/* V7.6.4: first-level card controls only; original inner cards are untouched. */
+.v764-foldable>.v764-fold-toggle{background:#711629!important;border-color:#9c3044!important;color:#fff!important;opacity:1}.v764-fold-toggle:hover,.v764-fold-toggle:focus-visible{background:#98273e!important;color:white!important}
+.v764-native-fold>summary::marker{color:#a1263f}
+#camper .camp3-hero .v764-hero-shortcuts{position:absolute;right:12px;bottom:12px;z-index:2;margin:0;padding:7px 9px;border-radius:9px;background:rgba(15,13,17,.68);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#fff;max-width:calc(100% - 24px)}
+#camper .v764-hero-shortcuts>span{font-size:10px;letter-spacing:.04em;color:#f1dce2}#camper .v764-hero-shortcuts .camp52-shortcuts{width:auto;gap:6px;flex-wrap:nowrap}#camper .v764-hero-shortcuts button{min-height:34px;padding:5px 9px;font-size:12px;background:#481a29b8;color:white;border-color:#a85a6d}#camper #camp52GoStandby[hidden],#camper #v764CampSettings[hidden]{display:none!important}
+#camper .v764-standby-card:not(.v764-folded){border:1px solid var(--line,#45454a);border-radius:12px;padding:14px;background:var(--card,#17191d);box-sizing:border-box}#camper .v764-standby-heading{margin:0 30px 12px 0;font-size:16px}#camper .camp3-hero:not(.v764-folded){min-height:180px}
+@media(max-width:600px){#camper .camp3-hero:not(.v764-folded){padding-bottom:65px}#camper .camp3-hero .v764-hero-shortcuts{right:8px;bottom:8px;padding:5px 7px}#camper .v764-hero-shortcuts button{min-height:32px;font-size:11px}}
+
+/* V7.6.5 camping shortcuts and read-only estimate. */
+#camper .v738-camp-actions[hidden],.v70-tools #camp3Night[hidden]{display:none!important}
+#camper .v765-load-static{cursor:default!important}
+#camper .v765-climate-status{display:inline-flex;align-items:center;gap:3px;margin:0;padding:5px 7px;min-height:34px;box-sizing:border-box;border:1px solid #76717b;border-radius:7px;background:#25232bd9;color:#e1dce4;font-size:11px;white-space:nowrap;line-height:1.2}
+#camper .v765-climate-status strong{color:inherit}#camper .v765-climate-status[data-state=on]{background:#203f2fe8;border-color:#629b70;color:#bce9c5}#camper .v765-climate-status[data-state=off]{background:#40232de8;border-color:#a85a6d;color:#ffd0da}
+.v70-tools #camp3Night{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;min-height:44px;padding:7px;flex:none}.v70-tools #camp3Night svg{width:22px;height:22px}.v70-tools #camp3Night[aria-pressed=true]{color:#ffd88a;border-color:#a67e42}
+@media(max-width:1099px){html[data-theme=rssport] .v70-tools:has(#camp3Night:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}html[data-theme=rssport] .v70-tools #camp3Night{grid-column:span 1;width:100%;min-width:0}}
+@media(max-width:480px){#camper .v764-hero-shortcuts .camp52-shortcuts{gap:4px;flex-wrap:wrap;justify-content:flex-end}#camper .v765-climate-status{font-size:10px;min-height:32px;padding:4px 5px}#camper .v764-hero-shortcuts button{flex:0 0 auto}}
+#camper #campRecoveryHint:not([hidden]){color:#f1c285;white-space:normal}
+
+/* V7.6.6: page-specific disclosure rules and remote climate fan. */
+#message,#v70Settings{display:none!important}
+:is(#trips,#charges,#diagnostics) .v764-fold-toggle{display:none!important}
+.v766-always-open>summary{display:none!important}
+.v766-report-heading{font-weight:650;line-height:1.5;margin-bottom:8px;color:var(--ink);overflow-wrap:anywhere}
+#camper .v766-climate-fan{width:15px;height:15px;flex:0 0 15px;transform-origin:50% 50%;animation:none}
+#camper .v765-climate-status[data-state=on] .v766-climate-fan{animation:v766FanSpin 1.25s linear infinite}
+@keyframes v766FanSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#camper .v765-climate-status[data-state=on] .v766-climate-fan{animation:none}}
+
+/* V7.6.9: keep account management controls scoped to their dialogs. */
+.v769-account-actions{display:grid;gap:8px;margin:8px 0 12px}.v769-vin-consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0}.v769-vin-consent input{width:auto;flex:none;margin-top:3px}#account [hidden],#accountMenu [hidden],#v769VinDialog [hidden]{display:none!important}
+
+/* V7.6.9: hide summary status; show account login without the vehicle dashboard behind it. */
+#smart{display:none!important}
+body.v769-login-required > :is(header,main,aside,#v708Backdrop){visibility:hidden!important}
+body.v769-login-required #account[open]{visibility:visible!important}
+
+/* V7.7.1: official logout stays within this modal. */
+#v764Logout:has(#v770LogoutFrameHost:not([hidden])){width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#v770LogoutFrameHost{margin:12px 0;border:1px solid var(--border,#42454b);border-radius:6px;overflow:hidden;background:#fff}
+#v770OfficialLogoutFrame{display:block;width:100%;height:clamp(120px,28vh,240px);border:0;background:#fff}
+
+/* V7.7.3: compact progress and account setup; the official logout iframe remains loaded but invisible. */
+#readProgress .read-progress-meta{display:none!important}
+#v770LogoutFrameHost:not([hidden]){position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
+#v770OfficialLogoutFrame{width:1px;height:1px;border:0}
+#v772PinDialog[open]{visibility:visible!important}
+/* Match Dark / Pure White's 1040px outer content width, retaining the RS menu and responsive layout. */
+html[data-theme=rssport] main{width:100%;max-width:1040px;margin-inline:auto}
+@media(min-width:1100px){html[data-theme=rssport] main{padding-inline:28px}}
+@media(min-width:721px){html[data-theme=rssport] body{padding-right:112px}}
+
+/* V7.7.9 — RS smoked-glass cockpit; visual-only, scoped to vehicle panel. */
+html[data-theme=rssport] #vehicle.panel{
+  --rs-glass-edge:rgba(218,222,240,.19);
+  --rs-glass-fill:linear-gradient(145deg,rgba(66,69,83,.46),rgba(21,23,32,.78) 52%,rgba(25,18,27,.69));
+  --rs-glass-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.035),0 8px 18px rgba(0,0,0,.24);
+  background:radial-gradient(ellipse at 10% 5%,#4a1a2a 0,transparent 42%),radial-gradient(ellipse at 94% 30%,#283448 0,transparent 48%),linear-gradient(155deg,#181b24,#0b0d13 75%);
+  border-color:#51404b;border-top-color:#e03c55;border-radius:12px;
+}
+html[data-theme=rssport] #vehicle :is(.vc-gauge,.vc-status,.v706-cockpit-climate,.v713-lock-card){
+  background:var(--rs-glass-fill);border-color:var(--rs-glass-edge);border-radius:12px;box-shadow:var(--rs-glass-shadow);
+}
+/* Preserve vehicle photo and its existing overlay. */
+html[data-theme=rssport] #vehicle .vc-car{border-color:rgba(218,222,240,.25);border-radius:12px;box-shadow:var(--rs-glass-shadow)}
+html[data-theme=rssport] #vehicle .v713-lock-card #vcLockCard{background:transparent;border:0;border-radius:0;box-shadow:none}
+html[data-theme=rssport] #vehicle :is(button.vc-gauge,button.vc-status):not(:disabled):hover{border-color:rgba(255,113,137,.64)}
+html[data-theme=rssport] #vehicle :is(button.vc-gauge,button.vc-status,#v776CockpitSettings):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+html[data-theme=rssport] #vehicle #v776CockpitSettings:not([hidden]){background:linear-gradient(155deg,rgba(107,111,126,.42),rgba(39,42,53,.88));border-color:rgba(218,222,240,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.13)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html[data-theme=rssport] #vehicle :is(.vc-gauge,.vc-service-card,.v706-cockpit-climate,.v713-lock-card,#vcChargeCard){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  @media(max-width:720px){html[data-theme=rssport] #vehicle :is(.vc-gauge,.vc-service-card,.v706-cockpit-climate,.v713-lock-card,#vcChargeCard){-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
+}

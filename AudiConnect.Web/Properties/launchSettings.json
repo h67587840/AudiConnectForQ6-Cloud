@@ -1,0 +1,23 @@
+{
+  "profiles": {
+    "AudiConnect.Live": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:8080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Audi__Mode": "Live"
+      }
+    },
+    "AudiConnect.Simulation": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:8080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Audi__Mode": "Simulation",
+        "Audi__EnableLiveControls": "false"
+      }
+    }
+  }
+}

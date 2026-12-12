@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {buildChargeRecords}=createRequire(import.meta.url)('../AudiConnect.Web/wwwroot/smart.js');
+const base=Date.parse('2026-12-01T00:00:00Z');
+const r=(m,state='charging',soc=50,type='AC',extra={})=>({at:new Date(base+m*60000).toISOString(),state,soc,type,...extra});
+const a=r(0),b=r(10,'charging',60),c=r(20,'inactive',61);
+let rows=buildChargeRecords([c,b,a,a]);assert.equal(rows.length,1);assert.equal(rows[0].count,2);assert.equal(rows[0].status,'已觀測停止');assert.equal(rows[0].endSoc,60);
+rows=buildChargeRecords([a,b,c,r(30,'charging',65),r(40,'charging',70)]);assert.equal(rows.length,2);assert.equal(rows[1].status,'尚未觀測停止');
+rows=buildChargeRecords([a,r(46)]);assert.equal(rows.length,2);assert.equal(rows[0].status,'回報中斷');
+rows=buildChargeRecords([a,r(10,'unknown'),r(20)]);assert.equal(rows[0].status,'回報不完整');assert.equal(rows.length,2);
+rows=buildChargeRecords([a,r(10,'charging',60,'DC')]);assert.equal(rows[0].status,'類型變更／待確認');
+rows=buildChargeRecords([a,r(10,'charging',60),r(10,'charging',61),c]);assert.equal(rows[0].status,'回報不完整');assert.equal(rows[0].count,1);
+rows=buildChargeRecords([r(0,'charging',null),b,c]);assert.equal(rows[0].startSoc,null);assert.equal(buildChargeRecords([c]).length,0);
+console.log('PASS: per-session aggregation, deduplication, stop, gap, unknown, conflict, type change and missing SOC');

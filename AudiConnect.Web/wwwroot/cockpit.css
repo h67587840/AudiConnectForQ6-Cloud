@@ -1,0 +1,117 @@
+/* Virtual Cockpit: opt-in visual layer; existing controls and API are unchanged. */
+.vc-brand,.vc-overview{display:none}.swatch-cockpit{background:linear-gradient(145deg,#111827 60%,#55d4c9 60%,#55d4c9 72%,#e73e53 72%)}
+:root:is([data-theme=cockpit],[data-theme=rssport]){color-scheme:dark;--paper:#090c11;--card:#10151d;--sub:#171e28;--ink:#f4f7fb;--muted:#a2adba;--line:#303a48;--blue:#9edee1;--primary:#c92f46;--secondary:#202936;--red:#932f3f;--field:#0d121a;--focus:#75e3dd;--radius:14px;--shade:0 12px 28px #0003;--vc-cyan:#65ded2;--vc-red:#ff7584;--vc-amber:#e9bf74;font-family:"Segoe UI","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+:is([data-theme=cockpit],[data-theme=rssport]) body{background:radial-gradient(ellipse at 50% 0,#18202d 0,transparent 45%),var(--paper)}
+:is([data-theme=cockpit],[data-theme=rssport]) main{max-width:1440px;padding:22px 30px 28px}
+:is([data-theme=cockpit],[data-theme=rssport]) .vehicle-header{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:5px 0 19px;border-bottom:1px solid var(--line)}
+:is([data-theme=cockpit],[data-theme=rssport]) .vehicle-gallery{display:none}
+:is([data-theme=cockpit],[data-theme=rssport]) .vc-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.vc-brand svg{width:80px;flex:none}.vc-brand strong{font-size:24px;line-height:1.1;letter-spacing:-.045em;display:block}.vc-brand strong span{font-weight:400}.vc-brand small{display:block;font-size:10px;letter-spacing:.19em;color:var(--muted);margin-top:5px}
+:is([data-theme=cockpit],[data-theme=rssport]) .dashboard-tabs{background:#10151d;border:1px solid var(--line);gap:4px;padding:5px;border-radius:10px;margin:17px 0 0}
+:is([data-theme=cockpit],[data-theme=rssport]) .dashboard-tabs [role=tab], :is([data-theme=cockpit],[data-theme=rssport]) .records-toggle{font-size:13px;min-height:44px;border-radius:6px;font-weight:600}
+:is([data-theme=cockpit],[data-theme=rssport]) .dashboard-tabs [aria-selected=true],:is([data-theme=cockpit],[data-theme=rssport]) .records-dropdown[data-active=true] .records-toggle{background:#2b2029;color:#ff8f9d;box-shadow:inset 0 -2px #ef5267}
+:is([data-theme=cockpit],[data-theme=rssport]) .shared-query{padding:8px 0 0}.shared-query .meta{letter-spacing:0}
+:is([data-theme=cockpit],[data-theme=rssport]) .panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,#151b24,#10151d 60%)}
+:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.section-head{display:none}
+:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>#modeNote{margin:0 0 15px;font-size:12px;color:var(--muted)}
+#vehicle>.main-metrics{display:none}
+:is([data-theme=cockpit],[data-theme=rssport]) .vc-overview{display:block}
+.vc-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 17px}.vc-kicker,.vc-control-head>span{font-size:10px;letter-spacing:.19em;color:var(--muted);font-weight:700;display:block}.vc-kicker i{display:inline-block;width:7px;height:7px;border-radius:2px;background:#f14a61;margin-right:6px}.vc-heading h3{color:var(--ink);font-size:28px;margin:4px 0 0;letter-spacing:.01em}.vc-mode{border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:var(--muted);font-size:12px;white-space:nowrap}.vc-mode[data-state=simulation]{color:var(--vc-amber);border-color:#70572c}
+.vc-cluster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.vc-gauge,.vc-car{background:#0c1118;border:1px solid #303a48;border-radius:12px;min-width:0;overflow:hidden;position:relative}
+.vc-gauge{display:flex;flex-direction:column;align-items:center;padding:15px 12px 13px}.vc-gauge-top{display:flex;justify-content:space-between;width:100%;gap:5px;color:#e5eaf1;font-size:14px;font-weight:600}.vc-gauge-top span{color:#8391a2;letter-spacing:.1em;font-size:10px}
+.vc-dial{position:relative;width:100%;max-width:250px;margin:14px 0 4px;aspect-ratio:240/190}.vc-dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:8}.vc-track{stroke:#263343;stroke-linecap:round}.vc-ticks{stroke:#77889c;stroke-width:3;stroke-dasharray:.45 3.55;opacity:.7}.vc-arc{stroke:var(--vc-cyan);stroke-linecap:round;filter:drop-shadow(0 0 5px #60e1cb55);transition:stroke-dasharray .45s ease}.vc-dial-icon{stroke:#9ac4cb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vc-range-ring{stroke:#607f9e;stroke-width:2.5;stroke-dasharray:1 1.3;stroke-linecap:butt}.vc-dial-label{position:absolute;inset:40% 0 auto;text-align:center;line-height:1.05}.vc-dial-label strong{font-size:clamp(28px,3.1vw,48px);font-weight:650;letter-spacing:-.065em;font-variant-numeric:tabular-nums;display:block;color:#f4f7fb;white-space:nowrap}.vc-dial-label span{font-size:12px;color:var(--muted);display:block;margin-top:8px}.vc-scale{position:absolute;bottom:0;width:100%;padding:0 11%;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.vc-range-note{justify-content:center;font-size:10px;white-space:nowrap}.vc-gauge>small{margin-top:auto;font-size:11px;line-height:1.5;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.vc-gauge[data-state=low] .vc-arc{stroke:var(--vc-red)}.vc-gauge[data-state=warn] .vc-arc{stroke:var(--vc-amber)}.vc-gauge[data-state=stale] .vc-arc{stroke:#8291a3;filter:none}
+.vc-car{min-height:245px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}.vc-car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% center;z-index:-2}.vc-car:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#050910d9,transparent 30%,transparent 65%,#050910e8)}.vc-car-caption{padding:15px 16px;display:grid;gap:1px}.vc-car-caption span,.vc-car-bottom span{font-size:10px;letter-spacing:.13em;color:#c2cbd7}.vc-car-caption strong{font-size:21px;line-height:1.2;letter-spacing:-.04em}.vc-car-bottom{padding:12px 14px;display:flex;justify-content:space-between;align-items:end;gap:8px}.vc-car-bottom>div{display:grid}.vc-car-bottom strong{font-size:12px;color:#f2f4f9}.vc-car .vc-link{min-height:34px;padding:5px 10px;background:#1e2939dc;color:#fff;border:1px solid #657284;border-radius:5px;font-size:12px;gap:7px;white-space:nowrap}
+.vc-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}.vc-status{display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto auto;gap:3px 8px;text-align:left;align-content:start;justify-content:stretch;justify-items:start;background:#171f2a;color:var(--ink);border:1px solid #303a48;padding:13px;border-radius:10px;min-width:0;min-height:104px}.vc-status:hover{border-color:#728aa2;filter:none!important}.vc-status svg{grid-row:1/3;width:24px;height:24px;fill:none;stroke:#9ab1c8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;align-self:center}.vc-status>span{font-size:12px;font-weight:500;color:var(--muted)}.vc-status strong{font-size:19px;font-weight:650;overflow-wrap:anywhere;line-height:1.3}.vc-status small{grid-column:1/-1;font-size:11px;color:var(--muted);font-weight:400;line-height:1.4;overflow-wrap:anywhere}.vc-status[data-state=ok] strong,.vc-status[data-state=ok] svg{color:var(--vc-cyan);stroke:var(--vc-cyan)}.vc-status[data-state=warn] strong{color:var(--vc-amber)}.vc-status[data-state=open] strong{color:var(--vc-red)}.vc-status[data-state=stale] strong,.vc-status[data-state=unknown] strong{color:#b3bfcc}
+.vc-disclaimer{font-size:11px;color:var(--muted);margin:10px 0 19px}.vc-control-head{border-top:1px solid var(--line);padding-top:15px;display:grid;gap:3px}.vc-control-head strong{font-size:18px;font-weight:600}
+:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.button-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.button-grid button{font-size:14px;min-height:46px;border:1px solid #394555;border-radius:8px}:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.button-grid #start{background:#234a4a;color:#c6fff5;border-color:#36716a}:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.button-grid #stop{background:#47232c;color:#ffd1d5;border-color:#81434d}
+:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail{background:#111821;border-color:#303a48;width:82px;border-radius:12px}:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail button{border-radius:8px;min-height:65px}:is([data-theme=cockpit],[data-theme=rssport]) .field-group{border:1px solid #2b3541;background:#171e28}:is([data-theme=cockpit],[data-theme=rssport]) .field-group h3{font-size:17px;color:#dbe4ed}:is([data-theme=cockpit],[data-theme=rssport]) .access-layout{max-width:850px;margin-inline:auto}:is([data-theme=cockpit],[data-theme=rssport]) .access-item,:is([data-theme=cockpit],[data-theme=rssport]) .energy-item{border-radius:8px}:is([data-theme=cockpit],[data-theme=rssport]) .state{border-left:3px solid #e74a60;padding-left:14px}
+@media(min-width:721px){:is([data-theme=cockpit],[data-theme=rssport]) body{padding-right:100px}:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail{right:12px;top:clamp(18px,14vh,120px)}:is([data-theme=cockpit],[data-theme=rssport]) .quick-feedback{right:106px}}
+@media(min-width:721px) and (max-width:1050px){:is([data-theme=cockpit],[data-theme=rssport]) main{padding:18px 18px}.vc-cluster{grid-template-columns:1fr 1fr}.vc-car{grid-column:1/-1;grid-row:1;min-height:250px}.vc-gauge{min-height:230px}.vc-dial-label strong{font-size:42px}.vc-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){:is([data-theme=cockpit],[data-theme=rssport]) main{padding:14px 12px 65px}:is([data-theme=cockpit],[data-theme=rssport]) .vehicle-header{align-items:flex-start;gap:6px;padding-bottom:13px}.vc-brand{gap:8px!important}.vc-brand svg{width:45px}.vc-brand strong{font-size:17px}.vc-brand small{font-size:8px;letter-spacing:.06em}:is([data-theme=cockpit],[data-theme=rssport]) .account-trigger{font-size:11px;max-width:44vw;overflow:hidden}:is([data-theme=cockpit],[data-theme=rssport]) #auth{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is([data-theme=cockpit],[data-theme=rssport]) .panel{padding:12px}:is([data-theme=cockpit],[data-theme=rssport]) .dashboard-tabs [role=tab],:is([data-theme=cockpit],[data-theme=rssport]) .records-toggle{font-size:12px;min-height:43px}.vc-heading h3{font-size:23px}.vc-mode{font-size:10px;padding:4px 7px}.vc-cluster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vc-car{grid-row:1;grid-column:1/-1;min-height:185px;aspect-ratio:1.9}.vc-gauge{padding:10px 7px}.vc-dial{margin-top:10px}.vc-gauge-top{font-size:11px}.vc-gauge-top span{font-size:8px}.vc-dial-label strong{font-size:clamp(23px,7.6vw,42px)}.vc-dial-label span{font-size:10px;margin-top:4px}.vc-scale,.vc-range-note{font-size:9px}.vc-gauge>small{font-size:10px}.vc-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vc-status{padding:10px;grid-template-columns:22px 1fr;gap:3px 6px}.vc-status svg{width:20px}.vc-status strong{font-size:17px}.vc-status small{font-size:10px}:is([data-theme=cockpit],[data-theme=rssport]) #vehicle>.button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail{width:66px}:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.vc-arc{transition:none}}
+@media(max-width:720px){.vc-car{width:100%;min-height:0;height:clamp(155px,50vw,220px);aspect-ratio:auto}}
+
+/* RS Sport: racing-inspired visual theme, not a vehicle drive mode. */
+.vc-rs-only{display:none}.swatch-rssport{background:repeating-linear-gradient(135deg,#25262b 0 4px,#101114 4px 8px);box-shadow:inset 0 -5px #ed183b}
+:root[data-theme=rssport]{--paper:#08090b;--card:#111215;--sub:#191a1e;--ink:#f6f6f8;--muted:#b3b5bd;--line:#34353b;--blue:#e4e5e9;--primary:#c51632;--secondary:#27282d;--red:#a82035;--field:#101114;--focus:#ff7485;--radius:6px;--vc-cyan:#65d7a5;--vc-red:#ff6577;--vc-amber:#f2c46b;--rs-accent:#f12746;--rs-carbon:repeating-linear-gradient(135deg,#ffffff03 0 4px,#00000020 4px 8px),repeating-linear-gradient(45deg,#ffffff05 0 4px,transparent 4px 8px)}
+[data-theme=rssport] body{background:radial-gradient(ellipse at 50% 0,#311019 0,transparent 43%),#08090b}
+[data-theme=rssport] .vc-rs-only{display:initial}[data-theme=rssport] .vc-classic-only{display:none}
+[data-theme=rssport] .vc-brand strong{font-style:italic;letter-spacing:-.04em}[data-theme=rssport] .vc-brand small{color:#ff7889;font-weight:700}
+[data-theme=rssport] .dashboard-tabs{background:#141519;border-color:#3a3035;border-radius:5px}[data-theme=rssport] .dashboard-tabs [aria-selected=true],[data-theme=rssport] .records-dropdown[data-active=true] .records-toggle{color:#fff;background:#a9142b;box-shadow:inset 0 -2px #ff6a7e}
+[data-theme=rssport] .panel{background:linear-gradient(145deg,#1a1418,#101114 44%);border-color:#3d343a;border-radius:8px;border-top:2px solid #d9203c}
+[data-theme=rssport] .vc-heading{margin-bottom:16px}[data-theme=rssport] .vc-kicker{color:#ff8996;font-style:italic;letter-spacing:.17em}[data-theme=rssport] .vc-heading h3{font-weight:800;font-style:italic;letter-spacing:.025em}
+[data-theme=rssport] .vc-cluster{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)}
+[data-theme=rssport] .vc-gauge,[data-theme=rssport] .vc-car{border-radius:5px;border-color:#414047;background:var(--rs-carbon),linear-gradient(155deg,#232329,#0b0c0f 65%);box-shadow:inset 0 1px #ffffff12}
+[data-theme=rssport] .vc-gauge:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(110deg,#f12746 0 29%,#9f142c 29% 38%,transparent 38% 100%)}
+[data-theme=rssport] .vc-gauge-top{font-weight:700}[data-theme=rssport] .vc-gauge-top span{color:#ff8797;font-style:italic;font-weight:800;letter-spacing:.14em}
+[data-theme=rssport] .vc-dial{max-width:265px}[data-theme=rssport] .vc-dial svg{stroke-width:10}[data-theme=rssport] .vc-track{stroke:#414249;stroke-linecap:butt}[data-theme=rssport] .vc-ticks{stroke:#d0d1d5;opacity:.9;stroke-width:4;stroke-dasharray:.45 3.55}[data-theme=rssport] .vc-arc{stroke:#ff294c;stroke-linecap:butt;filter:drop-shadow(0 0 6px #ff294c66)}
+[data-theme=rssport] .vc-gauge[data-state=low] .vc-arc{stroke:#ff6577}[data-theme=rssport] .vc-gauge[data-state=warn] .vc-arc{stroke:var(--vc-amber)}[data-theme=rssport] .vc-gauge[data-state=stale] .vc-arc{stroke:#93949c;filter:none}
+[data-theme=rssport] .vc-range-ring{stroke:#d9dade;stroke-width:3.5;stroke-dasharray:.8 1.8;opacity:.8}[data-theme=rssport] .vc-dial-icon{stroke:#f7a0ad;stroke-width:2}[data-theme=rssport] .vc-dial-label strong{font-family:'Arial','Microsoft JhengHei',sans-serif;font-size:clamp(28px,3.5vw,56px);font-weight:800;font-style:italic;letter-spacing:-.06em;line-height:1.05;text-shadow:0 2px 14px #0009}[data-theme=rssport] .vc-dial-label span{font-weight:600}
+[data-theme=rssport] .vc-car{background:#101114;border-color:#43333a}[data-theme=rssport] .vc-car:after{background:linear-gradient(180deg,#10090fdf,transparent 37%,transparent 62%,#09090bea),linear-gradient(90deg,#b9002520,transparent 25%,transparent 75%,#b9002520)}[data-theme=rssport] .vc-car-caption span{color:#ff9da8;font-weight:800;letter-spacing:.16em}[data-theme=rssport] .vc-car-caption strong{font-style:italic;font-weight:800;font-size:25px}[data-theme=rssport] .vc-car .vc-link{background:#781326df;border-color:#e75d71;border-radius:3px}
+[data-theme=rssport] .vc-status{background:var(--rs-carbon),#18191d;border-color:#3b393e;border-radius:4px;position:relative}[data-theme=rssport] .vc-status:hover{border-color:#f12746}[data-theme=rssport] .vc-status svg{stroke:#f3a3ae}[data-theme=rssport] .vc-status[data-state=ok] svg{stroke:var(--vc-cyan)}[data-theme=rssport] .vc-status strong{font-weight:750}[data-theme=rssport] .vc-status[data-state=stale] strong,[data-theme=rssport] .vc-status[data-state=unknown] strong{color:#b9bbc3}
+[data-theme=rssport] .vc-control-head{border-color:#4d363e}[data-theme=rssport] .vc-control-head>span{color:#ff8b9b}[data-theme=rssport] #vehicle>.button-grid button{border-radius:4px;background:#26272c;border-color:#46434a}[data-theme=rssport] #vehicle>.button-grid #start{background:#8a142b;color:#fff;border-color:#b9394e}[data-theme=rssport] #vehicle>.button-grid #stop{background:#371b24;color:#ffd6dc;border-color:#914153}
+[data-theme=rssport] .quick-rail{background:#17171b;border-color:#47353c;border-radius:5px}[data-theme=rssport] .quick-rail button{border-radius:4px}[data-theme=rssport] .field-group{background:var(--rs-carbon),#18191c;border-color:#38363b}[data-theme=rssport] .field-group h3{color:#ff8a9a}[data-theme=rssport] .access-item,[data-theme=rssport] .energy-item{border-radius:4px}
+@media(max-width:1050px){[data-theme=rssport] .vc-cluster{grid-template-columns:repeat(2,minmax(0,1fr))}[data-theme=rssport] .vc-dial-label strong{font-size:44px}}
+@media(max-width:720px){[data-theme=rssport] .vc-dial-label strong{font-size:clamp(23px,7.3vw,42px)}[data-theme=rssport] .vc-car-caption strong{font-size:21px}[data-theme=rssport] .vc-heading h3{font-size:22px}}
+
+.vc-brand .vc-rs-only,.vc-car-caption .vc-rs-only{display:none}[data-theme=rssport] .vc-brand .vc-rs-only,[data-theme=rssport] .vc-car-caption .vc-rs-only{display:block}[data-theme=rssport] .vc-brand .vc-classic-only,[data-theme=rssport] .vc-car-caption .vc-classic-only{display:none}
+
+/* Battery-center entry remains next to the battery reading. */
+#vehicle .vc-battery-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;max-width:100%;margin-top:9px;padding:6px 10px;font-size:12px;white-space:normal;line-height:1.35;color:var(--ink);border:1px solid var(--line);background:var(--secondary)}
+#vehicle .vc-battery-link svg{width:21px;height:21px;flex:none}
+#vehicle .vc-battery-link:hover{border-color:var(--focus,var(--blue))}
+[data-theme=rssport] #vehicle .vc-battery-link svg{color:#ff8b9b}
+
+/* V4.3: primary guard action label follows button typography. */
+.vc-car .vc-link #vcGuardArmLabel{font:inherit;letter-spacing:normal;color:inherit}
+
+/* V6.9: single shared cockpit summary, no duplicate Smart Vehicle Center cards. */
+#vehicle .vc-overview{display:block}
+#vehicle .vc-status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vehicle .vc-status{height:auto;min-width:0;white-space:normal}
+#vehicle .vc-status .vc-guard-count{font-weight:650}
+#vehicle .vc-guard-count[data-state=warn]{color:var(--red)}
+#vehicle .vc-service-card .sc-service-summary{grid-column:1/-1;width:100%;margin:6px 0 2px}
+#vehicle .vc-service-card .vc-service-item{display:grid;gap:3px;min-width:0;align-content:start}
+#vehicle .vc-service-card .vc-service-item strong{font-size:clamp(16px,2vw,20px);color:var(--ink)}
+#vehicle .vc-service-card svg{grid-row:1;align-self:start}
+#vehicle .vc-summary-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+#vehicle .vc-summary-toolbar p{margin:0;flex:1 1 180px;min-width:0}
+#vehicle .vc-summary-toolbar button{font-size:12px;padding:6px 12px;min-height:34px}
+/* V7.6.8: all themes share the actual SOC/range gauges; basic themes retain their header gallery and two-column layout. */
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle :is(.vc-heading,.vc-car,#vcChargeCard,#vcClimateCard,#vcMileageCard){display:none}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-cluster{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0;--vc-cyan:var(--success);--vc-red:var(--red);--vc-amber:var(--warning)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-gauge{background:var(--card);border-color:var(--line);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shade)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-gauge-top{color:var(--ink)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-gauge-top span:not(.v739-charge-type){color:var(--muted)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-track{stroke:var(--line)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-ticks{stroke:var(--muted)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-dial-icon{stroke:var(--blue)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-dial-label strong,html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle #vcRangeCard #vcRange{color:var(--ink)}
+@media(max-width:480px){html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-cluster{grid-template-columns:minmax(0,1fr)}}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-status{background:var(--card);border-color:var(--line);color:var(--ink);border-radius:var(--radius)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-status svg{stroke:var(--blue)}
+html:not([data-theme=cockpit]):not([data-theme=rssport]) #vehicle .vc-status strong{color:var(--ink)}
+@media(max-width:1050px){#vehicle .vc-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#vehicle .vc-service-card{grid-column:1/-1}#vehicle .vc-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#vehicle .vc-status strong{font-size:16px}}
+
+/* V7.0.2: hide empty summary status without hiding actionable errors. */
+#vehicle #smart:has(> #scStatus:empty){display:none}
+
+/* White theme: contrast on the shared light cards; keep charging animation and status semantics. */
+html[data-theme=white] #vehicle #vcRangeCard .vc-dial-label .v720-range-reference,html[data-theme=white] #vehicle #vcRangeCard .vc-scale span:last-child{color:var(--blue)}
+html[data-theme=white] #vehicle #vcRangeCard .v719-range-arc{stroke:var(--blue)}
+html[data-theme=white] #vehicle #vcRangeCard[data-range-tone=low] .v719-range-arc{stroke:var(--red)}
+html[data-theme=white] #vehicle #vcRangeCard[data-range-tone=warn] .v719-range-arc{stroke:var(--warning)}
+html[data-theme=white] #vehicle #vcRangeCard[data-range-tone=stale] .v719-range-arc{stroke:var(--muted)}
+html[data-theme=white] #vehicle #vcRangeCard[data-range-tone=stale] #vcRange{color:var(--muted)}
+html[data-theme=white] #vehicle #vcBatteryCard[data-charging=true] #vcBatteryArc{stroke:#21844d}
+html[data-theme=white] #vehicle #vcBatteryCard[data-charging=true][data-state=stale] #vcBatteryArc{stroke:var(--muted)}
+html[data-theme=white] #vehicle #vcBatteryCard .v750-target-arc{stroke:#167d9a}
+html[data-theme=white] #vehicle #vcBatteryTargetLegend{color:#16738c}
+html[data-theme=white] #vehicle .v750-battery-legend:not([data-target=fresh]) #vcBatteryTargetLegend{color:var(--muted)}
+html[data-theme=white] #vehicle .v739-charging-info strong{color:#216844}
+html[data-theme=white] #vehicle #vcBatteryCard .v750-charging-icon{stroke:#21844d}
+html[data-theme=white] #vehicle #vcBatteryCard .v750-bolt{fill:#21844d}

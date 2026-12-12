@@ -1,0 +1,221 @@
+:is(#smart,.sc-module){--sc-accent:#db2945} :is(#smart,.sc-module) .sc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap} :is(#smart,.sc-module) .sc-head small{color:var(--sc-accent);font-weight:800;letter-spacing:.12em} :is(#smart,.sc-module) .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} :is(#smart,.sc-module) article{border:1px solid #7775;border-radius:12px;padding:16px;min-width:0} :is(#smart,.sc-module) .sc-section{margin-top:15px} :is(#smart,.sc-module) .sc-big{font-size:clamp(25px,4vw,44px);font-weight:800;font-style:italic;color:var(--sc-accent)} :is(#smart,.sc-module) progress{width:100%;accent-color:var(--sc-accent)} :is(#smart,.sc-module) .sc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px} :is(#smart,.sc-module) input{width:100%;box-sizing:border-box} :is(#smart,.sc-module) .sc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} :is(#smart,.sc-module) .sc-result{font-weight:700;white-space:pre-line;line-height:1.8} :is(#smart,.sc-module) canvas{width:100%;height:220px;display:block} :is(#smart,.sc-module) .tablewrap{max-height:400px;overflow:auto} html.sc-night main{filter:brightness(.58)} html[data-theme="rssport"] :is(#smart,.sc-module) article{background:repeating-linear-gradient(135deg,#16161a 0px,#16161a 4px,#1b1b1f 4px,#1b1b1f 8px)} @media(max-width:600px){:is(#smart,.sc-module) .sc-grid{grid-template-columns:1fr} :is(#smart,.sc-module) .sc-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(min-width:1000px){.dashboard-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}} .guard-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px} .guard-parts div{padding:8px;border:1px solid #7775;border-radius:5px} .guard-parts strong{display:block} .guard-parts [data-state="alert"]{color:#f44b64} .guard-parts [data-state="ok"]{color:#64bf95} .guard-parts [data-state="unknown"]{color:var(--muted,#999)} #v3GuardLog{max-height:220px;overflow:auto} #v3GuardLog li{margin:.4em 0} .sc-module .sc-head small{color:var(--sc-accent)}
+
+#camper input[type=checkbox]{width:auto} .sc-module article h3{margin-top:0}
+
+/* V3.4: a single security page; full-width controls and original vehicle artwork. */
+#guard .guard-monitor{margin-top:12px} #guard .guard-monitor article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px} #guard .guard-monitor h3,#guard .guard-monitor p{grid-column:1;margin:0} #guard .guard-monitor .sc-actions{grid-column:2;grid-row:1/4;margin:0} #guard .guard-vehicle{margin-top:15px;min-width:0} #guard .guard-vehicle .field-groups{margin-top:0} @media(max-width:600px){#guard .guard-monitor article{grid-template-columns:minmax(0,1fr)}#guard .guard-monitor .sc-actions{grid-column:1;grid-row:auto;margin-top:12px}}
+
+/* Energy center section shortcuts. */
+#batterycenter .energy-center-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+#batterycenter .energy-center-nav button{flex:1 1 120px;min-width:0}
+#batterycenter .energy-center-section{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;min-width:0;scroll-margin-top:16px}
+#batterycenter #energyCost,#batterycenter #energyHistory,#batterycenter #scCapacity{scroll-margin-top:16px}
+#batterycenter #energy .field-groups{margin-top:14px}
+/* V4.5 unified charging scene: exact uploaded transparent vehicle, native SVG cable and station. */
+#batterycenter .energy-summary-board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+#batterycenter .energy-summary-board article{background:var(--sub);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+#batterycenter .energy-summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#batterycenter .energy-summary-head h3,#batterycenter .energy-scene-heading h3{margin:0}
+#batterycenter .energy-summary-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.45;text-align:right}
+#batterycenter .energy-summary-gauge .soc-gauge{max-width:none;width:100%}
+#batterycenter .energy-summary-main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#batterycenter .energy-scene-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#batterycenter .energy-summary-visual{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,var(--card),var(--sub));border:1px solid var(--line);min-width:0;color:var(--muted)}
+#batterycenter .energy-summary-visual svg{display:block;width:100%;height:auto}
+#batterycenter .energy-scene-floor{stroke:var(--line);stroke-width:1.5}
+#batterycenter .v45-scene-label{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.035em}
+#batterycenter .energy-charge-status{border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted);font-size:13px;font-weight:700}
+#batterycenter .energy-charge-status[data-state=active]{color:#39c999;border-color:#39c999}
+#batterycenter .energy-charge-status[data-state=connected]{color:var(--blue)}
+#batterycenter .energy-charge-status[data-state=conflict]{color:var(--access-warn)}
+#batterycenter .energy-charge-meta{color:var(--muted);font-size:12px;margin:0;overflow-wrap:anywhere}
+#batterycenter .v45-charger-bolt,#batterycenter .v45-charger-led{fill:#929ca5}
+#batterycenter .v45-cable-base{fill:none;stroke:#697784;stroke-width:7;stroke-linecap:round}
+#batterycenter .v45-cable-connected,#batterycenter .v45-cable-parked{display:none}
+#batterycenter .energy-summary-visual[data-state=active] .v45-cable-connected,#batterycenter .energy-summary-visual[data-state=connected] .v45-cable-connected{display:inline}
+#batterycenter .energy-summary-visual[data-state=disconnected] .v45-cable-parked{display:inline}
+#batterycenter .v45-energy-flow{fill:none;stroke:#67f5b6;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 17;opacity:0}
+#batterycenter .v45-plug{fill:#8997a4;stroke:#26323a;stroke-width:1}
+#batterycenter .v45-port-ring{fill:none;stroke:#61e7a9;stroke-width:2;opacity:0}
+#batterycenter .energy-summary-visual[data-state=active] .v45-energy-flow{opacity:1;animation:v45EnergyFlow 1s linear infinite}
+#batterycenter .energy-summary-visual[data-state=active] :is(.v45-charger-bolt,.v45-charger-led,.v45-plug){fill:#67f5b6}
+#batterycenter .energy-summary-visual[data-state=active] .v45-port-ring{opacity:1;animation:v45PortPulse 1.5s ease-in-out infinite}
+@keyframes v45EnergyFlow{to{stroke-dashoffset:-24}}
+@keyframes v45PortPulse{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){#batterycenter .energy-summary-visual[data-state=active] :is(.v45-energy-flow,.v45-port-ring){animation:none}}
+#batterycenter .energy-summary-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+#batterycenter .energy-stat-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);display:grid;gap:4px;min-width:0}
+#batterycenter .energy-stat-label{font-size:12px;color:var(--muted)}
+#batterycenter .energy-stat-value{font-size:clamp(17px,2.5vw,24px);line-height:1.35;font-weight:800;overflow-wrap:anywhere;color:var(--ink);font-variant-numeric:tabular-nums}
+#batterycenter .energy-stat-card small{color:var(--muted);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+#batterycenter .v45-charge-note{margin:0}
+@media(max-width:600px){#batterycenter .energy-summary-board article{padding:10px}#batterycenter .energy-summary-head{flex-direction:column;align-items:flex-start}#batterycenter .energy-summary-head p{text-align:left}}
+@media(max-width:600px){#batterycenter .energy-center-nav button{flex-basis:calc(50% - 8px)}}
+
+/* V3.7 independent camping dashboard */
+#camper .camp3-hero{position:relative;overflow:hidden;border-radius:12px;min-width:0;background:#111418;isolation:isolate}
+#camper .camp3-hero img{display:block;width:100%;height:clamp(170px,32vw,340px);object-fit:cover;object-position:center}
+#camper .camp3-overlay{position:absolute;inset:auto 0 0;padding:24px 18px 12px;background:linear-gradient(transparent,#090b10e8);color:#fff}
+#camper .camp3-overlay small{color:#ff9ba7;font-weight:700;letter-spacing:.12em}#camper .camp3-overlay h2{margin:0;color:#fff}
+#camper .camp3-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0;color:var(--sc-accent);font-weight:700}
+#camper .camp3-dashboard{background:var(--sub);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+#camper .camp3-clock{text-align:center;margin:18px auto;color:var(--muted)}#camper .camp3-clock .sc-big{font-size:clamp(27px,5.8vw,64px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#camper .camp3-clock progress{max-width:420px}
+#camper .camp3-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}#camper .camp3-metrics>div{padding:12px 4px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}#camper .camp3-metrics span{display:block;color:var(--muted);font-size:.85rem}#camper .camp3-metrics strong{font-size:clamp(16px,2.6vw,26px);font-variant-numeric:tabular-nums}
+#camper .camp3-facts{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}#camper .stats dd{overflow-wrap:anywhere;min-width:0}#camper .camper-buttons{margin-top:12px}#camp3Log{max-height:200px;overflow:auto;padding-left:24px}#camp3Log li{overflow-wrap:anywhere;margin:.4em 0}
+@media(max-width:500px){#camper .camp3-dashboard{padding:10px}#camper .camp3-metrics{gap:4px}#camper .camp3-facts{grid-template-columns:minmax(0,1fr);gap:2px}#camper .camp3-facts dd{text-align:left;margin:0 0 8px}}
+
+/* V3.9: segmented battery gauge based on the supplied 20-cell SVG. */
+#batterycenter .soc-gauge{width:100%;max-width:560px;margin:8px 0 0;min-width:0}
+#batterycenter .soc-gauge svg{display:block;width:100%;height:auto;overflow:visible}
+#batterycenter .soc-case{fill:#24252a;stroke:#777981;stroke-width:1}
+#batterycenter .soc-terminal{fill:#777981}
+#batterycenter .soc-cell-track{fill:#383940}
+#batterycenter .soc-cell-fill{fill:#df2544}
+#batterycenter .soc-scale{font-size:10px;font-weight:600;fill:var(--muted)}
+#batterycenter .soc-scale text:nth-child(2){fill:var(--ink)}
+#batterycenter .soc-gauge[data-state="unknown"] .soc-cell-track{opacity:.65}
+#batterycenter .soc-gauge[data-state="stale"] .soc-case{stroke-dasharray:4 2}
+#batterycenter #v3Soc{font-variant-numeric:tabular-nums}
+#batterycenter #v3SocStamp{overflow-wrap:anywhere}
+
+/* V4.0: smart center inside the original remote-control panel. */
+#vehicle .smart-home-section{margin:24px 0; padding-top:18px; border-top:1px solid var(--line);min-width:0;scroll-margin-top:16px}
+#vehicle .smart-home-section .sc-head h3{margin:0;font-size:1.25rem}
+#vehicle .smart-home-section article h3{margin-top:0}
+#vehicle .smart-home-section button{max-width:100%;white-space:normal}
+#vehicle .smart-home-section .sc-grid article{overflow-wrap:anywhere}
+
+/* V4.1: three non-duplicated management cards and source-labelled maintenance values. */
+#vehicle #smart .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vehicle .sc-service-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+#vehicle .sc-service-summary>div{min-width:0;display:grid;align-content:start;gap:4px}
+#vehicle .sc-service-summary span,#vehicle .sc-service-summary small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+#vehicle .sc-service-summary strong{font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:1000px){#vehicle #smart .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#vehicle #smart .sc-grid article:last-child{grid-column:1/-1}}
+@media(max-width:600px){#vehicle #smart .sc-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* V4.6: remaining SOC belongs to the single charging-and-range article. */
+#batterycenter .energy-inline-soc{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:20px;row-gap:4px;align-items:center;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#batterycenter .energy-inline-soc .energy-summary-head{grid-column:1/-1;align-items:baseline}
+#batterycenter .energy-inline-soc h4{font-size:15px;margin:0;color:var(--ink)}
+#batterycenter .energy-inline-soc #v3Soc{line-height:1.25}
+#batterycenter .energy-inline-soc .soc-gauge{margin:0;max-width:560px;justify-self:end}
+@media(max-width:600px){#batterycenter .energy-inline-soc{grid-template-columns:minmax(0,1fr);gap:6px}#batterycenter .energy-inline-soc .soc-gauge{justify-self:start}#batterycenter .energy-inline-soc .energy-summary-head{align-items:flex-start;gap:4px}}
+
+/* V4.7 charge log */
+#batterycenter .charge-log-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}#batterycenter .charge-log-summary>div{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}#batterycenter .charge-log-summary span{display:block;font-size:12px;color:var(--muted)}#batterycenter .charge-log-summary strong{display:block;font-size:clamp(16px,2.5vw,26px);color:var(--ink);overflow-wrap:anywhere}#batterycenter .charge-log-filters select{display:block;width:100%;min-height:45px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}#batterycenter #scCapacitySource{display:block;margin:4px 0;font-size:12px}#batterycenter #energyHistory .tablewrap{max-width:100%}@media(max-width:600px){#batterycenter .charge-log-summary{grid-template-columns:1fr}#batterycenter .charge-log-filters{grid-template-columns:1fr}}
+
+/* V4.8 – one expandable charging detail group and live cost cards. */
+#batterycenter #energyFields .field-group details{margin:0}
+#batterycenter #energyFields summary{font-weight:750;padding:4px 0;cursor:pointer}
+#batterycenter #energyFields .metrics{margin-top:14px}
+#batterycenter .cost-results{margin-top:18px;min-width:0}
+#batterycenter .cost-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#batterycenter .cost-card{grid-column:span 2;display:grid;align-content:start;gap:6px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0;overflow-wrap:anywhere}
+#batterycenter .cost-card.cost-energy{grid-column:span 3;border-top:2px solid var(--sc-accent)}
+#batterycenter .cost-card.cost-payback{grid-column:1/-1;border-left:3px solid var(--sc-accent)}
+#batterycenter .cost-card-label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+#batterycenter .cost-card-label svg{width:22px;height:22px;flex:none;color:var(--sc-accent)}
+#batterycenter .cost-card strong{font-size:clamp(19px,3vw,30px);font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--ink)}
+#batterycenter .cost-energy strong,#batterycenter .cost-payback strong{color:var(--sc-accent)}
+#batterycenter .cost-card small{color:var(--muted);font-size:12px}
+#batterycenter #scCostMessage{color:var(--access-warn)}
+@media(max-width:600px){#batterycenter .cost-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#batterycenter .cost-card,#batterycenter .cost-card.cost-energy{grid-column:span 1;padding:10px}#batterycenter .cost-card.cost-payback{grid-column:1/-1}#batterycenter .cost-dc{grid-column:1/-1}}
+
+/* V4.9: four primary destinations plus a single disclosure for all secondary pages. */
+.dashboard-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dashboard-tabs .records-menu{left:auto;right:0;min-width:196px;max-width:calc(100vw - 32px);max-height:min(70vh,480px);overflow-y:auto;z-index:55}
+.dashboard-tabs .more-menu-heading{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:7px 12px 2px;border-top:1px solid var(--line)}
+.dashboard-tabs .more-menu-heading:first-child{border-top:0}
+.dashboard-tabs .records-menu [role=tab]{font-size:14px;min-height:44px;white-space:normal;text-align:left}
+.dashboard-tabs .records-toggle{gap:5px;font-size:clamp(12px,1.4vw,15px)}
+.dashboard-tabs .records-toggle .more-menu-icon{transform:none}
+@media(max-width:600px){.dashboard-tabs{gap:3px}.dashboard-tabs > [role=tab],.dashboard-tabs .records-toggle{font-size:12px;min-height:46px;padding:6px 2px}.dashboard-tabs .records-toggle{flex-direction:column;gap:1px}.dashboard-tabs .more-menu-chevron{display:none}.dashboard-tabs .records-menu{max-height:60vh}}
+@media(max-width:360px){.dashboard-tabs > [role=tab],.dashboard-tabs .records-toggle{font-size:11px}}
+
+.dashboard-tabs > [role=tab] .nav-word{white-space:nowrap;display:inline-block}
+#tab-batterycenter{display:block}
+
+/* V5.0: eleven single-instance shortcuts. Scroll on short viewports. */
+html .quick-rail #vcQuickCamp[aria-pressed=true],html .quick-rail #vcQuickGuard[aria-pressed=true]{border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success)}
+html .quick-rail #vcQuickCamp[aria-pressed=true] svg,html .quick-rail #vcQuickGuard[aria-pressed=true] svg{color:var(--success)}
+#parkingLocationCard,#parkingStationsCard{scroll-margin-top:14px}
+@media(min-width:721px){html .quick-rail .quick-actions{gap:4px}html .quick-rail .quick-actions button{min-height:53px;padding:5px 2px;gap:3px;font-size:11px}html .quick-rail .quick-actions button svg{width:22px;height:22px}}
+
+/* V5.1: live camping cockpit based on the supplied visual reference. */
+#camper .camp51-hero{min-height:clamp(220px,35vw,390px);background:#0a1019;display:flex;align-items:center}
+#camper .camp51-hero img{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 58%;z-index:-1}
+#camper .camp51-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090d15 0%,#090d15e8 19%,#090d1533 53%,transparent 77%),linear-gradient(0deg,#090d1555,transparent 35%)}
+#camper .camp51-hero .camp3-overlay{position:relative;inset:auto;background:none;padding:clamp(16px,4vw,42px);max-width:60%}
+#camper .camp51-hero h2{font-size:clamp(25px,4.6vw,50px);font-style:italic;font-weight:850;line-height:1.15;margin:12px 0}
+#camper .camp51-hero small{border-left:4px solid #ec2145;padding-left:10px;color:#fff;font-style:italic;letter-spacing:.12em}
+#camper .camp51-hero p{margin:7px 0;font-style:italic;color:#e1e3e8}#camper .camp51-tagline{font-size:13px}
+#camper .camp51-dashboard{padding:0;border:0;background:none}
+#camper .camp51-dashboard #phase{font-size:14px;color:var(--muted);margin:0 0 10px;letter-spacing:.02em}
+#camper .camp51-clock{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(12px,4vw,36px);padding:clamp(18px,4vw,35px);margin:0 0 15px;text-align:left;border:1px solid #b43d55;border-radius:14px;background:linear-gradient(125deg,#481120 0%,#17181d 30%,#101115 75%,#3e1121 100%);color:#f4f4f6}
+#camper .camp51-clock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,transparent 72%,#c4204422 72%,#c4204422 77%,transparent 77%),repeating-linear-gradient(135deg,transparent 0 4px,#ffffff05 4px 8px)}
+#camper .camp51-clock>svg{width:clamp(40px,8vw,84px);height:auto;flex:none;color:#ffe4e9}
+#camper .camp51-clock-body{min-width:0;flex:1}#camper .camp51-clock-body>span{font-size:clamp(14px,2vw,20px);color:#dedee3}
+#camper .camp51-clock .sc-big{color:#fff;font-size:clamp(32px,7vw,74px);font-style:normal;line-height:1.2;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+#camper #camp51EstimateNote{font-size:12px;margin:5px 0;color:#d2bfc6;overflow-wrap:anywhere}
+#camper .camp51-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+#camper .camp51-cards .camp51-card{position:relative;display:grid;gap:7px;align-content:start;text-align:left;padding:clamp(12px,2.2vw,20px);border-radius:12px;border:1px solid var(--line);background:var(--card);min-width:0;overflow:hidden}
+#camper .camp51-card::after{content:"";height:2px;width:44%;background:linear-gradient(90deg,#e52748,transparent);position:absolute;bottom:0;left:14px}
+html[data-theme=rssport] #camper .camp51-card{background:linear-gradient(145deg,#24252c,#101115 76%);border-color:#44434b}
+#camper .camp51-card-label{display:flex;gap:9px;align-items:center;min-width:0}#camper .camp51-card-label svg{width:26px;height:26px;flex:none;color:var(--sc-accent)}#camper .camp51-card-label span{font-size:13px;color:var(--muted)}
+#camper .camp51-card strong{font-size:clamp(20px,3.4vw,35px);font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+#camper .camp51-card small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}#camper .camp51-card progress{height:8px;accent-color:var(--sc-accent)}#camper #camp3Renew{font-size:clamp(16px,2.3vw,25px)}#camper #camp3Renew[data-phase=running]{color:var(--success)}
+#camper .camp3-facts{padding:12px 0 0;margin-top:16px}
+@media(max-width:600px){#camper .camp51-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#camper .camp51-hero img{width:100%;object-position:65% center}#camper .camp51-hero::after{background:linear-gradient(90deg,#090d15e8,#090d1544 75%),linear-gradient(0deg,#090d1566,transparent)}#camper .camp51-hero .camp3-overlay{max-width:85%}#camper .camp51-clock{gap:12px;padding:15px}#camper .camp51-card-label svg{width:21px;height:21px}}
+#camper .camp51-hero img{mask-image:linear-gradient(90deg,transparent 0%,#000 19%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 19%)}
+#camper .camp51-card progress{appearance:none;border:0;border-radius:5px;background:#393940;overflow:hidden}
+#camper .camp51-card progress::-webkit-progress-bar{background:#393940;border-radius:5px}
+#camper .camp51-card progress::-webkit-progress-value{background:linear-gradient(90deg,#b81b39,#f12a51);border-radius:5px}
+#camper .camp51-card progress::-moz-progress-bar{background:#e72949;border-radius:5px}
+@media(max-width:600px){#camper .camp51-hero img{mask-image:none;-webkit-mask-image:none}}
+
+/* V5.2: collapsible camper settings before the live standby/running dashboard. */
+#camper .camp52-shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#camper .camp52-shortcuts button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 13px;font-size:14px;border:1px solid var(--line);border-radius:8px}
+#camper .camp52-shortcuts svg,#camper #camp52SettingsSummary svg{width:20px;height:20px;flex:none;color:var(--sc-accent)}
+#camper .camp52-settings{border:1px solid var(--line);border-radius:12px;margin:0 0 18px;overflow:hidden;scroll-margin-top:16px;background:var(--card)}
+#camper #camp52SettingsSummary{display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer;color:var(--ink);font-weight:750;list-style:none;min-height:48px}
+#camper #camp52SettingsSummary::-webkit-details-marker{display:none}
+#camper #camp52SettingsSummary .camp52-fold-label{margin-left:auto;color:var(--muted);font-size:12px;font-weight:500}
+#camper .camp52-fold-label::before{content:"展開"}#camper .camp52-settings[open] .camp52-fold-label::before{content:"收合"}
+#camper .camp52-settings[open] .camp52-chevron{transform:rotate(180deg)}
+#camper .camp52-settings-body{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px}
+#camper #camp52Standby{scroll-margin-top:16px}
+@media(max-width:600px){#camper .camp52-shortcuts{width:100%;gap:6px}#camper .camp52-shortcuts button{flex:1 1 auto;min-width:0;padding:7px 8px;font-size:13px}#camper .camp52-settings-body{padding:12px}#camper #camp52SettingsSummary{padding:12px}}
+
+/* V5.3 camping energy settings and durable session history */
+#camper .camp53-energy-settings{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+#camper .camp53-energy-settings h3{font-size:1.1rem;margin:0 0 4px}
+#camper .camp53-history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#camper .camp53-history-head h3{margin:0}
+#camper .camp53-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#camper .camp53-totals>div{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--sc-accent);border-radius:9px;padding:12px;min-width:0}
+#camper .camp53-totals span{display:block;color:var(--muted);font-size:.8rem}
+#camper .camp53-totals strong{display:block;color:var(--ink);font-size:clamp(16px,2.5vw,26px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#camper .camp53-table{max-height:400px;overflow:auto}
+#camper .camp53-table td{white-space:normal;min-width:100px;max-width:240px;vertical-align:top}
+@media(max-width:480px){#camper .camp53-totals{grid-template-columns:repeat(2,minmax(0,1fr))}#camper .camp53-totals>div:last-child{grid-column:1/-1}}
+
+/* V5.4: native button card; opens settings without sending a vehicle command. */
+#camper .camp51-cards .camp54-load-card{width:100%;font:inherit;justify-content:stretch;align-items:start;color:var(--ink);cursor:pointer}
+#camper .camp51-cards .camp54-load-card:hover{border-color:var(--sc-accent);filter:none}
+#camper .camp54-load-card:focus-visible{outline:2px solid var(--sc-accent);outline-offset:3px}
+#camper .camp54-load-link{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--blue);margin-top:5px}
+#camper .camp54-load-link svg{width:14px;height:14px;flex:none}
+#camper .camp54-load-link>span{margin-left:auto}
+
+/* V7.3.8 — always-visible camping controls and readiness. */
+#camper .v738-camp-actions{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px;margin:0 0 18px;}
+#camper .v738-camp-actions h3{margin:0 0 8px;}
+#camper .v738-camp-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+#camper .v738-camp-tools button{flex:1 1 120px;min-height:42px;}
+#camper #campDriveHint{padding:10px 12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;}
+#camper #campDriveHint[data-tone="blocked"],#camper #campDriveHint[data-tone="check"]{border-color:#bb8a43;color:var(--ink);border-inline-start:4px solid #bb8a43;}
+#camper #campDriveHint[data-tone="ready"]{border-inline-start:4px solid #4ba875;}

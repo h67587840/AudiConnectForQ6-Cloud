@@ -1,0 +1,17 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const js=f=>fs.readFileSync(new URL('../AudiConnect.Web/wwwroot/'+f,import.meta.url),'utf8');
+const s=js('trips.js');const c=vm.createContext({Intl,Date,Map,Number,Math});vm.runInContext(s.slice(s.indexOf(' const tz='),s.indexOf(' let data='))+'\nglobalThis.a=analyzeLong;',c);
+const row=(day,km,kwh,start=100,extra={})=>({kind:'trip_long',endAt:`2026-12-${String(day).padStart(2,'0')}T00:00:00Z`,distanceKm:km,energyKwh:kwh,startOdometerKm:start,endOdometerKm:start===null?null:start+km,durationMinutes:km*2,averageSpeedKmh:30,...extra});
+let a=c.a([row(2,100,20),row(3,125,25),row(4,150,30)],row(1,80,16));assert.equal(a.totals.km,150);assert.equal(a.totals.kwh,30);assert.equal(a.delta.km,50);assert.equal(a.delta.kwh,10);assert.equal(a.delta.eff,5);assert.equal(a.crossBoundary,1);assert.equal(a.deltaDaily.length,2);
+a=c.a([row(1,200,40),row(2,5,1,300),row(3,15,3,300)]);assert.equal(a.resets,1);assert.equal(a.delta.km,10);assert.equal(a.totals.km,15);
+a=c.a([row(1,20,4),row(2,25,5,100,{conflict:true}),row(3,40,8)]);assert.equal(a.delta.km,null);assert.equal(a.gaps,3);assert.equal(a.totals.km,40);
+a=c.a([row(1,20,4),row(2,25,5,100,{conflict:true})]);assert.equal(a.totals.km,null);
+a=c.a([row(1,20,4,null),row(2,40,8,null)]);assert.equal(a.delta.km,null);
+a=c.a([row(1,20,null),row(2,40,8)]);assert.equal(a.delta.km,20);assert.equal(a.delta.kwh,null);assert.equal(a.delta.eff,null);
+a=c.a([row(1,0,0),row(2,0,0)]);assert.equal(a.delta.km,0);assert.equal(a.delta.eff,null);
+a=c.a([row(1,100,20)]);assert.equal(a.delta.km,null);assert.equal(a.totals.km,100);assert.equal(c.a([]).totals.km,null);
+const app=js('app.js'),m=vm.createContext({Date,URLSearchParams,Number,Math});vm.runInContext(app.slice(app.indexOf('function parkingCoordinates'),app.indexOf('let parkingLocationKey='))+'\nglobalThis.coords=parkingCoordinates;globalThis.url=parkingMapUrl;globalThis.embed=parkingEmbedUrl;globalThis.nearby=parkingNearbyUrl;',m);
+const f=(id,n,path,stamp=null)=>({id,number:n,path,quality:'ok',capturedAt:stamp});const fields=[f('position_lat',25.01,'/data/parkingposition/data/lat'),f('position_lon',121.01,'/data/parkingposition/data/lon')];assert.equal(m.coords(fields).lat,25.01);assert.match(m.url(m.coords(fields)),/^https:\/\/www.google.com\/maps\/search\/\?api=1&query=25.01%2C121.01$/);assert.equal(m.coords([fields[0]]),null);assert.equal(m.coords([{...fields[0],number:91},fields[1]]),null);assert.equal(m.coords([{...fields[0],quality:'conflict'},fields[1]]),null);assert.equal(m.coords([{...fields[0],path:'/data/parkingposition/lat'},fields[1]]),null);assert.equal(m.coords([{...fields[0],capturedAt:'2026-01-01T00:00:00Z'},fields[1]]),null);assert.equal(m.coords(fields.concat(fields[0])),null);
+console.log('PASS long memory totals, interval deltas, boundary, reset, conflicts, missing/zero values, map coordinate validation');
+
+const e=new URL(m.embed(m.coords(fields),'test','search','13'));assert.equal(e.pathname,'/maps/embed/v1/search');assert.equal(e.searchParams.get('center'),'25.01,121.01');assert.equal(e.searchParams.get('q'),'電動車充電站');assert.equal(e.searchParams.get('zoom'),'13');assert.equal(new URL(m.embed(m.coords(fields),'test','place')).searchParams.get('q'),'25.01,121.01');assert.equal(new URL(m.nearby(m.coords(fields))).searchParams.get('query'),'電動車充電站 near 25.01,121.01');console.log('PASS parking and charging map URL builders');

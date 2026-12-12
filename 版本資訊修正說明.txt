@@ -1,0 +1,9 @@
+﻿V8.0 版號修正版（不修改車輛控制功能）
+- 安裝檔名稱 AudiConnect_V8.0_Full_Setup.exe 或 AudiConnect_V8.0_Lite_Setup.exe。
+- Windows 安裝程式版本、檔案／產品版本使用 8.0 / 8.0.0.0。
+- Web 與 Launcher 組件統一由 VERSION.txt 取得版本；Launcher 標題與系統匣由組件資訊版本動態顯示。
+- Web 既有頁尾版號 v8.0 已一致，未變更網頁控制流程。
+- 保留 AppId、安裝路徑、資料、設定及所有安全機制。
+- Docker 建置同步帶入版號來源。
+- 若重建，請使用新解壓縮目錄或先移走 installer/stage-full 或 installer/stage-lite；不覆蓋同名安裝檔。
+- 靜態檢查通過；未在 Windows 執行 dotnet publish 或 ISCC。

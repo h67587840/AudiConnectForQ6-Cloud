@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.vs/
+reference/
+docs/
+**/data/
+**/.private/
+**/keys/
+*.enc
+*.sqlite*

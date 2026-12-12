@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';const require=createRequire(import.meta.url);const {chargeAnalysis:a}=require('../AudiConnect.Web/wwwroot/insights.js');
+const s=(min,powerKw=7,rest={})=>({at:new Date(Date.UTC(2026,11,1,0,min)).toISOString(),state:'charging',powerKw,soc:60,type:'AC',...rest});
+assert.equal(a([s(0),s(30)]).kwh,3.5);
+assert.equal(a([s(0,5),s(30,9)]).kwh,3.5);
+assert.equal(a([s(0),s(46)]).kwh,null);
+assert.equal(a([s(0),s(15,0,{state:'inactive'}),s(30)]).kwh,null);
+assert.equal(a([s(0),s(15,null),s(30)]).kwh,null);
+assert.equal(a([s(0),s(30,7,{type:'DC'})]).sessions.length,2);
+assert.equal(a([s(0),s(15,7,{conflict:true}),s(30)]).kwh,null);
+assert.equal(a([s(0)]).kwh,null);
+assert.equal(a([s(30),s(0)]).kwh,3.5);
+assert.equal(a([s(0,0),s(30,0)]).kwh,0);
+assert.equal(a([s(0),s(15,7,{state:'unknown'}),s(30)]).kwh,null);
+assert.equal(a([]).sessions.length,0);
+console.log('PASS: 12 charge integration tests');

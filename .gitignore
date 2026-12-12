@@ -1,0 +1,22 @@
+.vs/
+**/bin/
+**/obj/
+**/.private/
+**/data/
+*.sqlite*
+*.enc
+*.lock
+*.log
+**/keys/
+.env*
+!.env.example
+
+/publish-iis/
+
+/publish-desktop/
+
+# Generated installer artifacts (do not publish to the source repository).
+/installer/stage/
+/installer/stage-full/
+/installer/stage-lite/
+/installer/output/

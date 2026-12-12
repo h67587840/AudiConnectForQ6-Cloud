@@ -1,0 +1,626 @@
+/* V7.0 desktop RS layout; other themes and compact widths retain existing controls. */
+.v70-sidebar,.v70-tools,.v70-maps,.v70-climate{display:none}
+@media(min-width:1100px){
+html[data-theme=rssport] body{padding:0 0 0 205px;background:#090a0d}
+html[data-theme=rssport] main{width:100%;max-width:none;margin:0;padding:12px 16px 24px;min-width:0}
+html[data-theme=rssport] .v70-sidebar{position:fixed;inset:0 auto 0 0;width:205px;display:flex;flex-direction:column;background:linear-gradient(145deg,#191a1e,#0a0b0d 65%,#24252a);border-right:1px solid #35363b;z-index:15;overflow-y:auto;color:#f6f6f8}
+.v70-brand{display:flex;align-items:center;justify-content:space-between;min-height:67px;padding:15px 20px;border-bottom:1px solid #393940}.v70-brand svg{width:96px}.v70-brand i,.v70-sport i{width:15px;height:32px;background:#e71c3a;transform:skew(-26deg)}
+.v70-nav{display:flex;flex-direction:column;gap:2px;padding:16px 0 8px}.v70-nav button,.v70-night{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;padding:10px 14px;min-height:42px;border:0;border-radius:0;background:transparent;color:#ececf0;font-size:14px;text-align:left;font-weight:600;line-height:1.3}.v70-nav button svg,.v70-night svg{width:21px;height:21px;flex:none}.v70-nav button[aria-current=page]{background:linear-gradient(90deg,#d50729,#720e24);box-shadow:inset 4px 0 #ff3254}.v70-nav button:hover,.v70-night:hover{background-color:#27282e}.v70-night{width:auto;margin:10px 10px 0;padding:10px 4px;border-top:1px solid #49494e}.v70-night i{width:29px;height:15px;border-radius:12px;background:#44454b;margin-left:auto;position:relative;flex:none}.v70-night i:after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff}.v70-night[aria-pressed=true] i{background:#a81730}.v70-night[aria-pressed=true] i:after{left:16px}.v70-sport{display:flex;align-items:center;gap:10px;padding:24px 18px 18px;margin-top:auto;font:italic 700 18px Arial,sans-serif}.v70-sport i{height:13px;width:19px}
+html.sc-night[data-theme=rssport] .v70-sidebar{filter:brightness(.58)}
+html[data-theme=rssport] .dashboard-tabs,html[data-theme=rssport] .quick-rail{display:none}
+html[data-theme=rssport] .vehicle-header{position:sticky;top:0;z-index:10;background:#090a0df5;border-bottom:2px solid #c51b39;padding:8px 0 10px;gap:8px}html[data-theme=rssport] .vc-brand>svg,html[data-theme=rssport] .vc-brand small{display:none}html[data-theme=rssport] .vc-brand strong{font-size:22px;white-space:nowrap}
+html[data-theme=rssport] .header-end{display:flex;gap:10px;align-items:center;flex-direction:row;min-width:0}html[data-theme=rssport] .v70-tools{display:flex;gap:8px;align-items:center}.v70-tools button{display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 10px;border:1px solid #45464d;background:#22242a;color:#fff;border-radius:5px;font-size:13px;white-space:nowrap}.v70-tools svg{width:19px;height:19px}.v70-tools button:disabled{opacity:.5}
+html[data-theme=rssport] #vehicle{padding:10px 0;border:0;background:transparent;margin-top:0}html[data-theme=rssport] #vehicle>.section-head,html[data-theme=rssport] #vehicle>.vc-overview>.vc-heading{display:none}html[data-theme=rssport] #modeNote{font-size:12px;margin:0 0 8px}html[data-theme=rssport] .vc-cluster{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);gap:10px}html[data-theme=rssport] .vc-car{grid-column:auto;grid-row:auto;min-height:0}html[data-theme=rssport] #vehicle .vc-status-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html[data-theme=rssport] .vc-gauge,html[data-theme=rssport] .vc-car,html[data-theme=rssport] .vc-status{border-radius:8px}html[data-theme=rssport] .vc-dial-label strong{font-size:clamp(30px,3.5vw,56px)}
+html[data-theme=rssport] .quick-feedback{right:16px;bottom:16px}
+}
+/* Compact map and climate cards are also available on phones in RS / cockpit. */
+:is([data-theme=rssport],[data-theme=cockpit]) .v70-maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.v70-map-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--rs-carbon,none),var(--card);border-radius:8px;padding:12px;min-width:0}.v70-map-card svg{width:25px;height:25px;flex:none;color:#f3a3ae}.v70-map-card div{flex:1;min-width:0}.v70-map-card strong,.v70-map-card small{display:block}.v70-map-card small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.v70-map-card .button{white-space:nowrap;font-size:12px;min-height:34px;padding:5px 8px}.v70-map-card a[aria-disabled=true]{opacity:.48;pointer-events:none}
+:is([data-theme=rssport],[data-theme=cockpit]) .v70-climate{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,1.6fr) minmax(110px,.8fr);gap:18px;align-items:center;border:1px solid var(--line);background:var(--rs-carbon,none),var(--card);border-radius:8px;padding:14px;margin-top:10px;scroll-margin-top:90px}.v70-climate-title{display:grid;grid-template-columns:25px 1fr;gap:6px;align-items:center}.v70-climate-title svg{width:25px;height:25px;color:#f3a3ae}.v70-climate-title small{grid-column:1/-1;color:var(--muted);font-size:11px}.v70-temp-step{display:flex;align-items:center;justify-content:space-between;gap:8px}.v70-temp-step button{width:37px;min-height:37px;padding:2px;font-size:21px}.v70-temp-step output{font-size:27px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.v70-temp input{width:100%;min-height:20px;accent-color:#f12746;padding:0;margin:6px 0 0}.v70-temp-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.v70-temp>small{font-size:10px;line-height:1.4;display:block;color:var(--muted);margin-top:5px}.v70-climate-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:var(--secondary);color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:15px}.v70-climate-action svg{width:24px;height:24px}.v70-climate-action[data-action=start]:not(:disabled){background:#15803d;color:#fff;border-color:#22a655}.v70-climate-action[data-action=stop]:not(:disabled){background:#b91c1c;color:#fff;border-color:#ef4444}.v70-climate-action:disabled{opacity:.6}
+@media(max-width:720px){:is([data-theme=rssport],[data-theme=cockpit]) .v70-maps{grid-template-columns:1fr}:is([data-theme=rssport],[data-theme=cockpit]) .v70-climate{grid-template-columns:1fr;gap:10px}.v70-temp-step{justify-content:center;gap:25px}}
+@media(max-width:1099px){
+ html[data-theme=rssport] .vehicle-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ html[data-theme=rssport] .vehicle-header .vc-brand{grid-column:1;grid-row:1}
+ html[data-theme=rssport] .vehicle-header .header-end{display:contents}
+ html[data-theme=rssport] #accountMenu{grid-column:2;grid-row:1;justify-self:end;min-width:0;position:relative;z-index:5}
+ html[data-theme=rssport] .v70-tools{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html[data-theme=rssport] .v70-tools button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:40px;padding:6px 8px;border:1px solid var(--line);background:var(--secondary);color:var(--ink);font-size:13px;border-radius:5px}
+ html[data-theme=rssport] .v70-tools svg{width:18px;height:18px;flex:none}
+}
+
+/* V7.0.3: separate reported temperature, themed confirmation, explicit busy indicator. */
+:is([data-theme=rssport],[data-theme=cockpit]) .v70-climate{grid-template-columns:minmax(100px,.85fr) minmax(125px,.95fr) minmax(180px,1.65fr) minmax(110px,.85fr);gap:12px}
+.v70-reported-temp{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--secondary);min-width:0}.v70-reported-temp span{font-size:12px;color:var(--muted)}.v70-reported-temp strong{font-size:clamp(24px,2.4vw,34px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.v70-reported-temp small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:950px){:is([data-theme=rssport],[data-theme=cockpit]) .v70-climate{grid-template-columns:1fr 1fr}.v70-temp{grid-column:1/-1}.v70-climate-action{grid-column:1/-1}}
+@media(max-width:420px){.v70-climate-title{grid-template-columns:20px 1fr}.v70-climate-title svg{width:20px}.v70-reported-temp{padding:9px}}
+.climate-confirm-modal{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0009}.climate-confirm-modal::backdrop{background:#07080dc2;backdrop-filter:blur(4px)}.climate-modal-heading{display:flex;align-items:center;gap:12px}.climate-modal-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#15803d24;color:#36b86b;flex:none}.climate-modal-icon svg{width:28px;height:28px}.climate-modal-heading small{font-size:10px;letter-spacing:.14em;color:var(--muted)}.climate-modal-heading h2{font-size:21px;margin:4px 0 0}.climate-modal-close{margin-left:auto;align-self:flex-start;min-width:34px;padding:4px;font-size:22px}.climate-confirm-modal p{font-size:14px;line-height:1.7;color:var(--ink);margin:18px 0}.climate-modal-temp{display:grid;gap:4px;padding:14px;background:var(--secondary);border:1px solid var(--line);border-radius:8px;margin-bottom:18px}.climate-modal-temp[hidden]{display:none}.climate-modal-temp span,.climate-modal-temp small{font-size:12px;color:var(--muted)}.climate-modal-temp strong{font-size:30px}.climate-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.climate-modal-actions button{min-height:44px}.climate-confirm-modal[data-action=start] #climateConfirmSubmit{background:#15803d;border-color:#22a655;color:#fff}.climate-confirm-modal[data-action=stop] #climateConfirmSubmit{background:#b91c1c;border-color:#ef4444;color:#fff}
+#v70Climate[data-pending=true] svg,#quick-climate[data-pending=true] svg{display:none}#v70Climate[data-pending=true]::before,#quick-climate[data-pending=true]::before{content:'';display:inline-block;flex:none;width:20px;height:20px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:v703-spin .85s linear infinite}#v70Climate[data-pending=true],#quick-climate[data-pending=true]{cursor:wait} @keyframes v703-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#v70Climate[data-pending=true]::before,#quick-climate[data-pending=true]::before{animation:none}}
+
+
+/* V7.0.4 climate center and service merge */
+#vehicle .vc-service-card .sc-service-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#vehicle .vc-service-card .vc-service-item{padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 65%, transparent)}
+#vehicle .vc-service-card .vc-service-item:first-child{border-top:none}
+@media(max-width:720px){#vehicle .vc-service-card .sc-service-summary{grid-template-columns:1fr}}
+
+:is([data-theme=rssport],[data-theme=cockpit]) .v70-climate{display:block;border:1px solid var(--line);background:var(--rs-carbon,none),var(--card);border-radius:8px;padding:16px;margin-top:10px;scroll-margin-top:90px}
+.v70-climate-title{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center;margin-bottom:14px}.v70-climate-title svg{width:24px;height:24px;color:#f3a3ae}.v70-climate-title strong{display:block}.v70-climate-title small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.v70-climate-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.v70-climate-stat,.v70-feature-card{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--secondary);min-width:0}
+.v70-climate-stat span,.v70-feature-card span{font-size:12px;color:var(--muted)}
+.v70-climate-stat strong,.v70-feature-card strong{font-size:clamp(20px,2vw,30px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.v70-climate-stat small,.v70-feature-card small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.v70-climate-main{display:grid;grid-template-columns:minmax(220px,1.1fr) minmax(300px,1.35fr) minmax(170px,.7fr);gap:14px;align-items:stretch}
+.v70-climate-left{display:grid;gap:14px;min-width:0}.v70-block-head{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}.v70-block-head strong{font-size:15px}.v70-block-head small{font-size:10px;color:var(--muted)}
+.v70-temp,.v70-features,.v70-seat-card,.v70-climate-actions{border:1px solid var(--line);border-radius:8px;background:var(--secondary);padding:14px;min-width:0}
+.v70-temp-step{display:flex;align-items:center;justify-content:space-between;gap:8px}.v70-temp-step button{width:37px;min-height:37px;padding:2px;font-size:21px}.v70-temp-step output{font-size:27px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.v70-temp input{width:100%;min-height:20px;accent-color:#f12746;padding:0;margin:6px 0 0}.v70-temp-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.v70-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v70-feature-card[data-state=enabled],.v70-seat-zone[data-state=enabled]{border-color:#22a655;background:color-mix(in srgb,#15803d 18%, var(--secondary));}
+.v70-feature-card[data-state=disabled],.v70-seat-zone[data-state=disabled]{border-color:#7f1d1d;background:color-mix(in srgb,#b91c1c 14%, var(--secondary));}
+.v70-feature-card[data-state=unknown],.v70-seat-zone[data-state=unknown]{opacity:.92}
+.v70-seat-card{display:flex;flex-direction:column}
+.v70-seat-cabin{position:relative;min-height:310px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));padding:20px 18px;overflow:hidden}
+.v70-seat-shell{position:absolute;inset:14px;border-radius:46px 46px 60px 60px/70px 70px 90px 90px;border:1px solid color-mix(in srgb,var(--line) 75%, transparent);background:radial-gradient(circle at 50% 18%,rgba(241,39,70,.14),transparent 26%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+.v70-seat-shell::before{content:'';position:absolute;left:50%;top:16px;bottom:16px;width:1px;background:color-mix(in srgb,var(--line) 80%, transparent);transform:translateX(-50%)}
+.v70-seat-shell::after{content:'';position:absolute;left:22px;right:22px;top:48%;height:1px;background:color-mix(in srgb,var(--line) 80%, transparent)}
+.v70-seat-console{position:absolute;left:50%;top:26%;width:74px;height:108px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--line) 75%, transparent);border-radius:18px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(255,255,255,.03));box-shadow:0 0 0 1px rgba(255,255,255,.02) inset}
+.v70-seat-zone{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:calc(50% - 36px);max-width:170px;min-height:84px;padding:12px;border-radius:18px;border:1px solid var(--line);background:rgba(15,18,24,.8);backdrop-filter:blur(4px);text-align:left;color:var(--ink)}
+.v70-seat-zone span{font-size:12px;color:var(--muted)}.v70-seat-zone strong{font-size:18px;line-height:1.2}.v70-seat-zone small{font-size:10px;color:var(--muted)}
+.v70-seat-zone.zone-fl{top:28px;left:22px}.v70-seat-zone.zone-fr{top:28px;right:22px}.v70-seat-zone.zone-rl{bottom:28px;left:22px}.v70-seat-zone.zone-rr{bottom:28px;right:22px}
+.v70-climate-actions{display:flex;flex-direction:column;justify-content:center;gap:12px}.v70-climate-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:var(--secondary);color:var(--ink);border:1px solid var(--line);border-radius:8px;font-size:15px}.v70-climate-action svg{width:24px;height:24px}.v70-climate-action[data-action=start]:not(:disabled){background:#15803d;color:#fff;border-color:#22a655}.v70-climate-action[data-action=stop]:not(:disabled){background:#b91c1c;color:#fff;border-color:#ef4444}.v70-climate-action:disabled{opacity:.6}.v70-climate-note{margin:0;font-size:11px;line-height:1.5;color:var(--muted)}
+@media(max-width:1080px){.v70-climate-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.v70-climate-main{grid-template-columns:1fr}.v70-climate-actions{order:3}.v70-seat-cabin{min-height:340px}}
+@media(max-width:720px){.v70-climate-stats,.v70-feature-grid{grid-template-columns:1fr}.v70-seat-cabin{min-height:420px;padding:18px 12px}.v70-seat-zone{left:16px!important;right:16px!important;width:auto;max-width:none}.v70-seat-zone.zone-fl{top:18px}.v70-seat-zone.zone-fr{top:112px}.v70-seat-zone.zone-rl{bottom:112px}.v70-seat-zone.zone-rr{bottom:18px}.v70-seat-shell{inset:78px 20px}.v70-seat-console{top:50%;transform:translate(-50%,-50%)}}
+
+/* V7.0.5 — dedicated climate control centre, live data overlays on a local Q6 image. */
+#climatecenter{margin-top:10px;padding:0;border:0;background:transparent;min-width:0}
+#climatecenter .v70-climate{display:block;margin:0;padding:22px;border:1px solid var(--line);border-radius:9px;background:var(--rs-carbon,none),var(--card);min-width:0}
+#climatecenter .v70-climate-title{grid-template-columns:28px 1fr;margin:0 0 20px;gap:10px}
+#climatecenter .v70-climate-title strong{font-size:24px;line-height:1.35;color:var(--ink)}
+#climatecenter .v70-climate-title small{font-size:12px}
+#climatecenter .v70-climate-stats{gap:12px;margin-bottom:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#climatecenter .v70-climate-stat{background:var(--secondary);border-radius:7px;padding:15px;min-height:102px}
+#climatecenter .v70-climate-stat strong{font-size:clamp(20px,2.15vw,30px)}
+#climatecenter .v70-climate-main{grid-template-columns:minmax(0, .78fr) minmax(0,1.22fr);gap:14px;align-items:stretch}
+#climatecenter .v70-climate-left{display:flex;flex-direction:column;gap:12px}
+#climatecenter :is(.v70-temp,.v70-features,.v70-seat-card,.v70-climate-actions){padding:16px;border-radius:7px;background:var(--secondary)}
+#climatecenter .v70-block-head strong{font-size:16px}#climatecenter .v70-block-head small{font-size:11px}
+#climatecenter .v70-temp-step{margin:20px 0 8px}#climatecenter .v70-temp-step output{font-size:32px}
+#climatecenter .v70-temp-step button{min-width:36px}#climatecenter .v70-temp input{min-height:24px}
+#climatecenter .v70-feature-card{background:var(--card);padding:12px;min-height:92px}
+#climatecenter .v70-feature-card strong{font-size:20px}
+#climatecenter .v70-feature-card[data-state=enabled]{border-color:#27985c;background:color-mix(in srgb,#15803d 18%,var(--card))}
+#climatecenter .v70-feature-card[data-state=enabled] strong{color:var(--access-ok,#44b980)}
+#climatecenter .v70-feature-card[data-state=disabled]{border-color:var(--line);background:var(--card)}
+#climatecenter .v70-feature-card[data-state=stale]{border-color:var(--line);color:var(--muted)}
+#climatecenter .v70-climate-actions{margin-top:auto;padding:12px}
+#climatecenter .v70-climate-action{width:100%;min-height:48px}
+.v705-cabin-stage{border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#30343d 0,#15171b 65%,#101114 100%);flex:1;display:grid;align-items:center;min-width:0;color:#eaeaf0}
+.v705-car-art{position:relative;width:100%;aspect-ratio:1000/780;min-width:0}
+.v705-car-art>img{position:absolute;top:12%;left:0;width:100%;height:auto;filter:drop-shadow(0 12px 8px #0007);pointer-events:none}
+.v705-seat-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.v705-seat-lines g{stroke:#b1b3bb;fill:none;stroke-width:2.3;opacity:.9}.v705-seat-lines circle{fill:#aeb0b9;stroke:#fff;stroke-width:1.5}.v705-seat-lines g[data-state=enabled]{stroke:#7ee0ad}.v705-seat-lines g[data-state=enabled] circle{fill:#45cd86;stroke:#d1ffe4}.v705-seat-lines g[data-state=unknown],.v705-seat-lines g[data-state=stale]{stroke-dasharray:5 5;opacity:.6}
+.v705-zone{position:absolute;z-index:2;width:37%;max-width:230px;min-width:0;transform:translateX(-50%);border:1px solid #565a64;border-radius:9px;background:#17191ef2;padding:8px 9px;text-align:center;display:grid;gap:2px;line-height:1.3;box-shadow:0 3px 10px #0004}
+.v705-zone span{font-size:clamp(11px,1.05vw,15px);font-weight:650;color:#e9e9ee}.v705-zone strong{font-size:clamp(14px,1.45vw,20px);color:#b8bbc3}.v705-zone small{font-size:9px;color:#c0c0ca;overflow-wrap:anywhere}.v705-zone[data-state=enabled]{border-color:#39bc78;background:#112a21f2}.v705-zone[data-state=enabled] strong{color:#79e5ac}.v705-zone[data-state=enabled] strong:before{content:'✓ ';}.v705-zone[data-state=disabled] strong:before{content:'− ';}.v705-zone[data-state=unknown],.v705-zone[data-state=stale]{border-style:dashed}.v705-zone[data-state=unknown] strong,.v705-zone[data-state=stale] strong{color:#c5c6cc}
+.v705-fl,.v705-rl{left:26%}.v705-fr,.v705-rr{left:74%}.v705-fl,.v705-fr{top:1.5%}.v705-rl,.v705-rr{bottom:1.5%}
+.v705-zone-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:11px;margin-top:10px}.v705-enabled-key{color:var(--access-ok,#2ca76b)}
+#vehicle .vc-service-card .sc-service-summary{grid-template-columns:repeat(3,minmax(0,1fr))}#vehicle .vc-service-card .vc-service-item{border-top:0}
+@media(max-width:1080px){#climatecenter .v70-climate-main{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}#climatecenter .v70-feature-grid{grid-template-columns:1fr}}
+@media(max-width:760px){#climatecenter .v70-climate{padding:12px}#climatecenter .v70-climate-main{grid-template-columns:minmax(0,1fr)}#climatecenter .v70-climate-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#climatecenter .v70-climate-stat{min-height:90px;padding:10px}#climatecenter .v70-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v705-zone{width:43%;padding:5px 3px}.v705-zone small{font-size:8px}.v705-car-art{aspect-ratio:1000/900}.v705-car-art>img{top:20%}.v705-seat-lines{display:none}.v705-fl,.v705-rl{left:25%}.v705-fr,.v705-rr{left:75%}#vehicle .vc-service-card .sc-service-summary{grid-template-columns:1fr}}
+@media(max-width:390px){#climatecenter .v70-feature-grid{grid-template-columns:1fr}.v705-zone span{font-size:10px}.v705-zone strong{font-size:12px}.v705-zone small{font-size:8px}}
+/* Keep main action visible without having to scroll past the cutaway. */
+#climatecenter .v70-climate-actions{margin-top:0}
+.v705-car-art{max-width:620px;justify-self:center}
+#climatecenter .v70-climate-left{align-self:start}
+#climatecenter .v70-climate-title{margin-bottom:16px}
+#climatecenter .v70-temp-step{margin:12px 0 8px}
+@media(min-width:761px){#climatecenter .v70-seat-card{align-self:stretch}}
+#tabFeedback:empty{display:none!important}
+@media(min-width:1051px){#vehicle .vc-status-grid #vcServiceCard{grid-column:span 2}}
+
+/* V7.0.6: shared climate shortcut and collapsible settings */
+.v706-cockpit-climate{margin:10px 0 0;border:1px solid var(--line);background:var(--rs-carbon,none),var(--card);border-radius:8px;padding:14px;min-width:0;color:var(--ink)}
+.v706-climate-heading{display:flex;align-items:center;gap:9px;margin-bottom:12px}.v706-climate-heading svg{width:24px;height:24px;flex:none;color:var(--blue)}[data-theme=rssport] .v706-climate-heading svg{color:#f3a3ae}.v706-climate-heading strong,.v706-climate-heading small{display:block}.v706-climate-heading small{font-size:11px;color:var(--muted)}.v706-climate-link{margin-left:auto;white-space:nowrap;font-size:12px;min-height:34px;padding:6px 10px}.v706-climate-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,.9fr);align-items:center;gap:16px}.v706-temp{min-width:0}.v706-temp-label,.v706-temp>small{font-size:11px;color:var(--muted)}.v706-temp>small{display:block;margin-top:5px}.v706-temp input{width:100%;min-height:20px;padding:0;margin:6px 0 0;accent-color:#f12746}.v706-climate-body .v70-climate-action{width:100%;grid-column:auto;min-height:48px}.v706-climate-body .v70-reported-temp{min-height:80px;justify-content:center}.v706-fold-title{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:15px}.v706-fold-title::-webkit-details-marker{display:none}.v706-chevron{width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}details[open]>.v706-fold-title .v706-chevron{transform:rotate(225deg)}.v706-fold-note{display:block;font-size:10px;color:var(--muted);margin:5px 0 10px}details:not([open])>.v706-fold-note{display:none}.vehicle-functions[open]>summary{margin-bottom:12px}
+#v706Climate[data-pending=true] svg{display:none}#v706Climate[data-pending=true]::before{content:'';display:inline-block;flex:none;width:20px;height:20px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:v703-spin .85s linear infinite}#v706Climate[data-pending=true]{cursor:wait}@media(prefers-reduced-motion:reduce){#v706Climate[data-pending=true]::before{animation:none}}
+@media(max-width:760px){.v706-climate-body{grid-template-columns:1fr 1fr;gap:10px}.v706-climate-body .v70-climate-action{grid-column:1/-1}.v706-climate-body .v70-temp-step{gap:5px;justify-content:space-between}.v706-climate-body .v70-temp-step output{font-size:22px}}@media(max-width:420px){.v706-climate-body{grid-template-columns:1fr}.v706-climate-heading{flex-wrap:wrap}.v706-climate-body .v70-temp-step{justify-content:center;gap:20px}}
+
+/* V7.0.7: map icons beside fullscreen. */
+.v70-tools .v707-map-tool{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;min-height:38px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--secondary);color:var(--ink);text-decoration:none;box-sizing:border-box}
+.v70-tools .v707-map-tool svg{width:19px;height:19px;flex:none}
+.v70-tools .v707-map-tool[aria-disabled=true]{opacity:.45;cursor:default}
+.v70-tools .v707-map-tool:not([aria-disabled=true]):hover{border-color:var(--blue)}
+html:not([data-theme=rssport]) .v70-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+html:not([data-theme=rssport]) .vehicle-header .header-end{flex-wrap:wrap;min-width:0;max-width:100%}
+html:not([data-theme=rssport]) .v70-tools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 8px;font-size:12px;white-space:nowrap}
+html:not([data-theme=rssport]) .v70-tools button svg{width:18px;height:18px;flex:none}
+@media(max-width:1099px){html[data-theme=rssport] .v70-tools{grid-template-columns:repeat(2,minmax(0,1fr)) repeat(3,auto);align-items:center;gap:6px}html[data-theme=rssport] .v70-tools .v707-map-tool{min-height:40px}}
+@media(max-width:500px){html[data-theme=rssport] .v70-tools{grid-template-columns:repeat(6,minmax(0,1fr))}html[data-theme=rssport] .v70-tools #v70Read,html[data-theme=rssport] .v70-tools #v70Wake{grid-column:span 3}html[data-theme=rssport] .v70-tools #scFull,html[data-theme=rssport] .v70-tools .v707-map-tool{grid-column:span 2;width:100%}html:not([data-theme=rssport]) .v70-tools{max-width:100%;justify-content:flex-start}}
+
+/* V7.0.8 — RS side menu collapses by default; navigation remains available at all widths. */
+.v708-menu-toggle,.v708-menu-close,.v708-menu-backdrop{display:none}
+html[data-theme=rssport][data-menu-ready] .v70-sidebar{display:none}
+html[data-theme=rssport][data-menu-ready][data-menu-open=true] .v70-sidebar{display:flex}
+html[data-theme=rssport][data-menu-ready] .dashboard-tabs{display:none}
+html[data-theme=rssport][data-menu-ready] .v708-menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;min-height:38px;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--secondary);color:var(--ink)}
+html[data-theme=rssport] .v708-menu-toggle svg{display:block;width:20px;height:20px;flex:none}
+html[data-theme=rssport] .v708-menu-toggle[aria-expanded=true]{border-color:#f12746;color:#ff8f9d}
+@media(min-width:1100px){
+ html[data-theme=rssport][data-menu-ready] body{padding-left:0}
+ html[data-theme=rssport][data-menu-ready][data-menu-open=true] body{padding-left:205px}
+ html[data-theme=rssport][data-menu-ready] .vehicle-header{flex-wrap:wrap}
+ html[data-theme=rssport][data-menu-ready] .header-end{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+ html[data-theme=rssport][data-menu-ready] .v70-tools{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:1099px){
+ html[data-theme=rssport][data-menu-ready] .v70-sidebar{position:fixed;inset:0 auto 0 0;width:min(245px,85vw);flex-direction:column;background:linear-gradient(145deg,#191a1e,#0a0b0d 65%,#24252a);border-right:1px solid #35363b;z-index:45;overflow-y:auto;color:#f6f6f8;box-shadow:6px 0 25px #0006}
+ .v70-brand{display:flex;align-items:center;justify-content:space-between;min-height:67px;padding:15px 20px;border-bottom:1px solid #393940}.v70-brand svg{width:96px}.v70-brand i,.v70-sport i{width:15px;height:32px;background:#e71c3a;transform:skew(-26deg)}
+.v70-nav{display:flex;flex-direction:column;gap:2px;padding:16px 0 8px}.v70-nav button,.v70-night{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;padding:10px 14px;min-height:42px;border:0;border-radius:0;background:transparent;color:#ececf0;font-size:14px;text-align:left;font-weight:600;line-height:1.3}.v70-nav button svg,.v70-night svg{width:21px;height:21px;flex:none}.v70-nav button[aria-current=page]{background:linear-gradient(90deg,#d50729,#720e24);box-shadow:inset 4px 0 #ff3254}.v70-nav button:hover,.v70-night:hover{background-color:#27282e}.v70-night{width:auto;margin:10px 10px 0;padding:10px 4px;border-top:1px solid #49494e}.v70-night i{width:29px;height:15px;border-radius:12px;background:#44454b;margin-left:auto;position:relative;flex:none}.v70-night i:after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff}.v70-night[aria-pressed=true] i{background:#a81730}.v70-night[aria-pressed=true] i:after{left:16px}.v70-sport{display:flex;align-items:center;gap:10px;padding:24px 18px 18px;margin-top:auto;font:italic 700 18px Arial,sans-serif}.v70-sport i{height:13px;width:19px}
+ html[data-theme=rssport][data-menu-ready][data-menu-open=true] .v708-menu-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#0009;z-index:44}
+ html[data-theme=rssport] .v708-menu-close{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;min-height:33px;padding:0;border:1px solid #45464d;border-radius:5px;background:#22242a;color:#fff;font-size:23px;flex:none}
+ html[data-theme=rssport][data-menu-ready] .vc-brand>svg{display:none}
+ html[data-theme=rssport][data-menu-ready] .vc-brand{gap:8px}
+ html[data-theme=rssport][data-menu-ready] .vc-brand strong{white-space:nowrap}
+}
+@media(max-width:380px){html[data-theme=rssport][data-menu-ready] .vc-brand small{display:none}html[data-theme=rssport][data-menu-ready] .v708-menu-toggle{width:33px;min-height:33px;padding:5px}}
+
+/* V7.0.9 — one-click cockpit shortcut, independent of sidebar visibility. */
+.v70-tools .v709-home-tool{display:inline-flex;align-items:center;justify-content:center;width:38px;min-height:38px;padding:7px;flex:none}
+.v70-tools .v709-home-tool svg{width:20px;height:20px;flex:none}
+.v70-tools .v709-home-tool:hover,.v70-tools .v709-home-tool:focus-visible{border-color:var(--blue)}
+@media(max-width:1099px){html[data-theme=rssport] .v70-tools{grid-template-columns:repeat(6,minmax(0,1fr))}html[data-theme=rssport] .v70-tools #v709Home,html[data-theme=rssport] .v70-tools #v70Read,html[data-theme=rssport] .v70-tools #v70Wake,html[data-theme=rssport] .v70-tools #scFull,html[data-theme=rssport] .v70-tools .v707-map-tool{grid-column:span 2;width:100%;min-width:0;justify-content:center}}
+
+/* V7.1.0: consolidated cockpit climate, compact timestamp labels. */
+@media(min-width:1051px){#vehicle .vc-status-grid #vcServiceCard{grid-column:1/-1}}
+.v706-climate-body{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.65fr) minmax(0,.9fr)}
+.v710-climate-status[data-state=ok] strong{color:#279a60}.v710-climate-status[data-state=warn] strong{color:#c58a35}.v710-climate-status[data-state=stale] strong,.v710-climate-status[data-state=unknown] strong{color:var(--muted)}
+:is([data-theme=cockpit],[data-theme=rssport]) .v710-legacy-climate{display:none}
+.v710-legacy-climate [hidden]{display:none!important}.v710-legacy-climate{margin-top:8px}.v710-legacy-climate small{font-size:12px;color:var(--muted)}
+@media(max-width:950px){.v706-climate-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v706-climate-body .v70-climate-action{grid-column:auto}}
+@media(max-width:600px){.v706-climate-body .v706-temp,.v706-climate-body .v70-climate-action{grid-column:1/-1}}
+@media(max-width:340px){.v706-climate-body{grid-template-columns:1fr}}
+
+/* V7.1.2 independent temperature write */
+.v712-apply-temperature{display:block;width:100%;margin-top:10px;min-height:38px;border:1px solid #577ca4;background:#263e59;color:#d8ebff;font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.v712-apply-temperature:not(:disabled):hover{background:#345578;border-color:#84b9e8;color:#fff}.v712-apply-temperature:disabled{opacity:.6;cursor:not-allowed}.v712-apply-temperature[aria-busy=true]::before{content:'';display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:7px;vertical-align:-2px;animation:v712-spin .8s linear infinite}@keyframes v712-spin{to{transform:rotate(360deg)}}
+.v712-temperature-result{display:block;min-height:1.3em;margin-top:5px;font-size:11px;line-height:1.45;overflow-wrap:anywhere;color:var(--muted)}.v712-temperature-result[data-state=success]{color:#36a269}.v712-temperature-result[data-state=unknown]{color:#d39a36}.v712-temperature-result[data-state=error]{color:#e07878}@media(prefers-reduced-motion:reduce){.v712-apply-temperature[aria-busy=true]::before{animation:none}}
+/* V7.1.3: keep the central lock navigation separate from the action button. */
+#vehicle .v713-lock-card{display:flex;flex-direction:column;min-width:0;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+#vehicle .v713-lock-card #vcLockCard{width:100%;flex:1;border:0;min-height:0;border-radius:0;box-shadow:none}
+.v713-lock-actions{display:grid;gap:5px;padding:8px 10px;min-width:0}
+.v713-lock-actions small{font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;white-space:normal}
+.v713-lock-button{min-width:0;width:100%;white-space:normal;padding:7px 9px;font-size:13px}
+.v713-lock-button:not(:disabled)[data-action=unlock]{background:#a81935;color:#fff;border-color:#d75267}
+.v713-lock-button:not(:disabled)[data-action=lock]{background:#176c42;color:#fff;border-color:#318859}
+.v713-lock-button[aria-busy=true]::before{content:'';display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:middle;margin-right:6px;animation:v713spin 1s linear infinite}
+@keyframes v713spin{to{transform:rotate(360deg)}}
+.v713-lock-guard{margin:12px 0}.v713-lock-guard .v713-lock-actions{padding-inline:0;max-width:360px}
+.v713-confirm-parked{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.5}
+
+/* V7.1.6 — instrument cluster. Reference scales are not service intervals. */
+#vehicle .v716-energy-link{width:100%;text-align:initial;cursor:pointer;white-space:normal;box-shadow:none}
+#vehicle .v716-energy-link:hover,#vehicle .v716-energy-link:focus-visible{border-color:#ed3150;filter:none;outline-offset:3px}
+#vehicle .v716-energy-link .vc-gauge-top::after{content:'↗';font-size:12px;color:var(--muted)}
+#vehicle #vcServiceCard{grid-column:1/-1;min-height:0}
+#vehicle .vc-service-card .sc-service-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#vehicle .vc-service-card .vc-service-item,.v716-climate-gauge,.v716-climate-body .v706-temp{border:1px solid var(--line);border-radius:9px;background:var(--secondary);padding:10px 8px;min-width:0;text-align:center}
+#vehicle .vc-service-card .vc-service-item{display:flex;flex-direction:column;align-items:center;gap:4px;border-top:1px solid var(--line)}
+#vehicle .vc-service-card .vc-service-item:first-child{border-top:1px solid var(--line)}
+.v716-dial{display:block;position:relative;aspect-ratio:160/103;width:min(100%,215px);margin:auto;color:var(--ink)}
+#vehicle .v716-dial svg,.v716-target-dial svg{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:6;overflow:visible;pointer-events:none}
+#vehicle .v716-track{stroke:var(--line);stroke-width:7;stroke-linecap:round}
+#vehicle .v716-ticks{stroke:var(--muted);stroke-width:2;stroke-dasharray:.45 4.55;opacity:.8}
+#vehicle .v716-arc{stroke:#ef3150;stroke-width:7;stroke-linecap:round;transition:stroke-dasharray .25s ease}
+#vehicle .v716-dial[data-state=stale] .v716-arc{stroke:#8894a2}
+.v716-dial-readout{position:absolute;inset:39% 7% auto;display:grid;gap:3px;line-height:1.2;text-align:center}
+.v716-dial-readout>span{color:var(--muted);font-size:clamp(10px,1.3vw,13px);font-weight:500}
+#vehicle .v716-dial-readout strong{font-size:clamp(17px,2.3vw,27px);font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.v716-scale{position:absolute;bottom:0;inset-inline:0;text-align:center;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.v716-reference{grid-column:1/-1;font-size:10px!important}
+#vehicle .v716-climate-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.1fr);align-items:stretch;gap:10px}
+.v716-climate-readouts{display:grid;gap:8px;min-width:0}
+.v716-climate-body .v70-reported-temp{min-height:0;padding:10px}
+.v716-climate-mode strong{font-size:clamp(15px,1.7vw,21px)}
+.v716-climate-gauge{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.v716-climate-gauge small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.v716-target-dial{position:relative;width:min(100%,210px);aspect-ratio:160/91;margin:2px auto 0}
+.v716-target-dial .v70-temp-step{position:absolute;inset:39% 0 0;justify-content:center;gap:5px;align-items:center}
+#vehicle .v716-target-dial .v70-temp-step output{font-size:clamp(18px,2.2vw,28px);white-space:nowrap;font-variant-numeric:tabular-nums}
+#vehicle .v716-target-dial .v70-temp-step button{width:30px;min-width:30px;height:30px;min-height:30px;padding:0}
+#vehicle .v716-climate-body #v706Climate{grid-column:1/-1;min-height:46px}
+#vehicle #v712ResultCockpit[hidden]{display:none!important}
+#vehicle .v713-lock-button{min-height:42px;font-weight:700}
+.v716-pin-badge{display:inline-block;margin-left:6px;font-size:11px;color:var(--green,#4cbb82);font-weight:600}
+.v716-pin-badge[hidden]{display:none!important}
+html[data-theme=rssport] #vehicle .vc-service-card .vc-service-item,html[data-theme=rssport] .v716-climate-gauge,html[data-theme=rssport] .v716-climate-body .v706-temp{background:linear-gradient(145deg,#25262c,#111217 75%);border-color:#3a3c44}
+@media(max-width:900px){#vehicle .v716-climate-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#vehicle .vc-service-card .sc-service-summary{grid-template-columns:1fr;gap:8px}#vehicle .vc-service-card .vc-service-item{padding:6px 8px}#vehicle .v716-climate-body{grid-template-columns:repeat(2,minmax(0,1fr))}#vehicle .v716-climate-body .v706-temp{grid-column:1/-1;grid-row:2}#vehicle .v716-climate-body .v716-remaining{grid-column:1/-1}#vehicle .v716-climate-body .v70-reported-temp strong{font-size:18px}.v716-dial{max-width:185px}}
+@media(max-width:360px){#vehicle .v716-climate-body{grid-template-columns:1fr}#vehicle .v716-climate-body .v706-temp{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){#vehicle .v716-arc{transition:none}}
+
+/* V7.1.7: dual instrument clusters, shared absolute scales, not OEM service intervals. */
+.v717-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;margin-top:12px}
+#vehicle .v717-dashboard #vcServiceCard{grid-column:auto;width:100%;height:100%;grid-template-rows:auto 1fr auto auto;align-content:stretch;white-space:normal}
+#vehicle .v717-dashboard #v706CockpitClimate{margin:0;display:flex;flex-direction:column}
+#vehicle .vc-service-card .v717-service-summary{display:flex;flex-direction:column;gap:10px;align-self:stretch;justify-content:center}
+#vehicle .v717-dual-gauge{position:relative;display:block;width:min(100%,365px);aspect-ratio:280/210;margin:0 auto;min-width:0}
+#vehicle .v717-dual-gauge svg{position:absolute;inset:0;width:100%;height:100%;display:block;fill:none;overflow:visible;pointer-events:none}
+#vehicle .v717-dual-gauge .v716-track{stroke-width:8;stroke:var(--line)}
+#vehicle .v717-dual-gauge .v716-ticks{stroke-width:1.8;stroke-dasharray:.55 4.45}
+#vehicle .v717-arc{stroke-width:8;stroke-linecap:butt;transition:stroke-dasharray .22s ease}
+#vehicle .v717-arc.v717-current{stroke:#69b9ec}
+#vehicle .v717-arc.v717-target{stroke:#ef3150}
+#vehicle .v717-dual-gauge:has(#v716Mileage[data-state=stale]) #v716MileageArc,#vehicle .v717-dual-gauge:has(#v716Km[data-state=stale]) #v716KmArc,#vehicle .v717-dual-gauge:has(#v716Reported[data-state=stale]) #v716ReportedArc{stroke-dashoffset:0;opacity:.5}
+#vehicle .v717-gauge-values{position:absolute;inset:31% 20% auto;display:grid;gap:6px;text-align:center;line-height:1.15}
+#vehicle .v717-value{display:grid;gap:2px;min-width:0}
+#vehicle .v717-value>span{font-size:clamp(10px,1vw,12px);color:var(--muted)}
+#vehicle .v717-value strong,#vehicle .v717-value output{font-size:clamp(17px,2vw,28px);font-weight:750;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#vehicle .v717-value.v717-current :is(strong,output){color:#69b9ec}
+#vehicle .v717-value.v717-target :is(strong,output){color:#ef3150}
+html[data-theme=white] #vehicle .v717-value.v717-current strong{color:#176d9e}
+html[data-theme=white] #vehicle .v717-value.v717-target :is(strong,output){color:#ba1637}
+#vehicle .v717-value small{font-size:9px;line-height:1.15;color:var(--muted);overflow-wrap:anywhere}
+#vehicle .v717-gauge-scale{position:absolute;inset:auto 8% 1%;display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:10px}
+#vehicle .v717-days{display:grid;gap:7px;border-top:1px solid var(--line);padding:12px 6px 6px;width:100%;min-width:0}
+#vehicle .v717-days-heading,#vehicle .v717-days-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+#vehicle .v717-days-heading strong{font-size:22px;color:var(--green,#53cf88)}
+#vehicle .v717-days[data-state=unknown] strong,#vehicle .v717-days[data-state=stale] strong{color:var(--muted)}
+#vehicle .v717-days[data-overdue=true] strong{color:#ef3150}
+.v717-bar{display:block;height:10px;border:1px solid var(--line);background:var(--secondary);border-radius:6px;overflow:hidden}
+.v717-bar-fill{display:block;width:0;height:100%;background:linear-gradient(90deg,#168e54,#66df99);transition:width .22s ease;border-radius:5px}
+.v717-days[data-state=stale] .v717-bar-fill{opacity:.5}
+#vehicle .v717-days-meta small{font-size:10px}
+#vehicle .v717-dashboard .v716-climate-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;align-items:stretch;flex:1}
+#vehicle .v717-dashboard .v717-temperature{grid-column:1;grid-row:1/3;padding:8px;display:flex;flex-direction:column;justify-content:center}
+#vehicle .v717-dashboard .v716-climate-readouts{grid-column:2;grid-row:1}
+#vehicle .v717-dashboard .v716-remaining{grid-column:2;grid-row:2;padding:4px}
+#vehicle .v717-dashboard #v706Climate{grid-column:1/-1;grid-row:auto;align-self:end}
+#vehicle .v717-temp-buttons{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;color:var(--muted);margin-top:4px}
+#vehicle .v717-temp-buttons button{min-width:34px;min-height:30px;padding:3px 8px}
+#vehicle .v717-temperature .v712-apply-temperature{margin-top:6px}
+#v714PinMessage[data-state=success]{color:var(--green,#53cf88);font-weight:700;text-align:center;font-size:16px}
+#v714PinMessage[data-state=error]{color:var(--red,#ef3150)}
+@media(max-width:1050px){.v717-dashboard{grid-template-columns:1fr}#vehicle .v717-dashboard #vcServiceCard{height:auto}}
+@media(max-width:540px){#vehicle .v717-dashboard .v716-climate-body{grid-template-columns:1fr}#vehicle .v717-dashboard :is(.v717-temperature,.v716-climate-readouts,.v716-remaining){grid-column:1;grid-row:auto}#vehicle .v717-dashboard .v716-climate-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}#vehicle .v717-dashboard .v716-remaining .v716-dial{width:160px}#vehicle .v717-gauge-values{gap:4px}#vehicle .v717-value strong,#vehicle .v717-value output{font-size:clamp(18px,5.7vw,25px)}}
+@media(prefers-reduced-motion:reduce){#vehicle .v717-arc,.v717-bar-fill{transition:none}}
+
+#vehicle .v717-dashboard #vcServiceCard>span:first-of-type{font-size:16px;color:var(--ink);font-weight:700}
+#vehicle .v717-dual-gauge .v717-gauge-scale{inset:auto 5% 0}
+
+/* V7.1.8: one arc, two absolute endpoints; interactive controls remain independent. */
+#vehicle .v717-dual-gauge .v718-track,#vehicle .v717-dual-gauge .v718-segment{stroke-width:10;stroke-linecap:butt}
+#vehicle .v718-segment{transition:none}
+#vehicle .v718-marker{pointer-events:none}
+#vehicle .v718-current-marker circle{fill:#69b9ec;stroke:#101218;stroke-width:1.3}
+#vehicle .v718-target-marker path{fill:#16191e;stroke:#ef3150;stroke-width:2.5;stroke-linejoin:round}
+#vehicle .v718-marker[data-state=stale],#vehicle .v718-segment[data-state=stale]{opacity:.5}
+#vehicle .v718-click-card{cursor:pointer;transition:border-color .15s ease}
+#vehicle .v718-click-card:hover,#vehicle .v718-click-card:focus-within{border-color:var(--muted)}
+#vehicle .v718-climate-heading{appearance:none;background:transparent;border:0;border-radius:4px;color:var(--ink);margin:0 0 12px;padding:0;width:100%;min-height:24px;text-align:left;justify-content:flex-start;font:inherit;cursor:pointer;box-shadow:none}
+#vehicle .v718-climate-heading:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+#vehicle .v718-click-card input[type=range]{cursor:ew-resize}
+
+/* V7.1.9: reference range and compact climate icons. No command logic changes. */
+#vehicle .vc-car-bottom{justify-content:flex-end}
+#vehicle #vcRangeCard .v719-range-arc{stroke:#69b9ec;filter:none}
+#vehicle #vcRangeCard[data-range-tone=warn] .v719-range-arc{stroke:#e3ab4a}
+#vehicle #vcRangeCard[data-range-tone=low] .v719-range-arc{stroke:#ef3150}
+#vehicle #vcRangeCard[data-range-tone=stale] .v719-range-arc{stroke:#92959c;opacity:.6}
+#vehicle #vcRangeCard .vc-dial-label span{font-size:clamp(9px,1.1vw,12px);white-space:nowrap}
+#vehicle .v719-icon-label{display:flex;align-items:center;gap:5px;min-width:0}
+#vehicle .v719-icon{display:inline-flex;width:18px;height:18px;flex:none;align-items:center;justify-content:center;color:var(--muted)}
+#vehicle .v719-icon svg{display:none;width:18px;height:18px;flex:none}
+#vehicle .v719-icon[data-icon=fan] svg[data-kind=fan]{display:block}
+#vehicle .v719-icon[data-icon=power] svg[data-kind=power]{display:block}
+#vehicle .v719-icon[data-icon=unknown] svg[data-kind=unknown]{display:block}
+#vehicle .v719-icon[data-icon=auto] svg[data-kind=auto]{display:block}
+#vehicle .v719-icon[data-icon=snow] svg[data-kind=snow]{display:block}
+#vehicle .v719-icon[data-icon=heat] svg[data-kind=heat]{display:block}
+#vehicle .v719-icon[data-icon=eco] svg[data-kind=eco]{display:block}
+#vehicle .v719-icon[data-icon=wind] svg[data-kind=wind]{display:block}
+#vehicle .v719-icon[data-icon=defrost] svg[data-kind=defrost]{display:block}
+#vehicle .v719-icon[data-tone=on],#vehicle .v719-icon[data-tone=eco]{color:#4dca83}
+#vehicle .v719-icon[data-tone=snow],#vehicle .v719-icon[data-tone=wind]{color:#69b9ec}
+#vehicle .v719-icon[data-tone=heat],#vehicle .v719-icon[data-tone=defrost]{color:#ed8a67}
+#vehicle .v719-icon[data-tone=unknown]{color:#d6a34b}
+#vehicle .v719-icon[data-tone=on] svg{animation:v719-fan 2s linear infinite;transform-origin:center}
+@keyframes v719-fan{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#vehicle .v719-icon[data-tone=on] svg{animation:none}}
+
+/* V7.2.0: lower quick-status row and two-color driving-range values. */
+#vehicle #vcRangeCard #vcRange{color:#f4f7fb}
+#vehicle #vcRangeCard .vc-dial-label .v720-range-reference{color:#69b9ec;font-size:clamp(15px,2vw,29px);font-weight:750;line-height:1.12;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+#vehicle #vcRangeCard .vc-dial-label{inset:39% 0 auto}
+#vehicle #vcRangeCard .vc-scale span:last-child{color:#69b9ec}
+#vehicle #vcRangeCard[data-range-tone=stale] #vcRange{color:#a8adb6}
+#vehicle .v720-secondary-grid{margin-top:12px}
+@media(min-width:1051px){#vehicle .v720-secondary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){html[data-theme] #vehicle .v720-secondary-grid{grid-template-columns:minmax(0,1fr)}}
+
+.v713-confirm-parked[hidden]{display:none!important}
+
+/* V7.2.3 explicit door actions */
+.v723-lock-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+
+/* V7.2.4 independent climate actions; retain the same command pipeline. */
+.v724-climate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+#vehicle .v716-climate-body .v724-climate-pair{grid-column:1/-1;align-self:end}
+#vehicle .v716-climate-body .v724-climate-pair .v70-climate-action{grid-column:auto;min-height:46px;width:100%;font-size:14px;padding:7px 4px}
+#climatecenter .v724-climate-pair .v70-climate-action{font-size:14px;padding:7px 4px}
+.v724-climate-pair .v70-climate-action[data-action=stop]:not(:disabled){background:#a81935;color:white;border-color:#d44760}
+.v724-unlock-hint{display:block;line-height:1.45;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.v724-unlock-hint[hidden]{display:none}.v724-unlock-hint[data-state=warn]{color:var(--amber,#d7a74c)}
+
+/* V7.2.5: flex avoids inherited full-span grid rules on #v706Climate. */
+#vehicle .v716-climate-body .v724-climate-pair,
+#climatecenter .v724-climate-pair {display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;min-width:0;width:100%;align-items:stretch}
+#vehicle .v716-climate-body .v724-climate-pair > button.v70-climate-action,
+#climatecenter .v724-climate-pair > button.v70-climate-action {flex:1 1 0;min-width:0;width:auto;min-height:46px;gap:6px;white-space:nowrap;padding:7px 4px;font-size:14px}
+.v724-climate-pair > button.v70-climate-action svg {flex:0 0 auto;width:20px;height:20px}
+#vehicle .v724-climate-pair > button[data-action=start]:not(:disabled),
+#climatecenter .v724-climate-pair > button[data-action=start]:not(:disabled) {background:#15803d;color:#fff;border-color:#22a655}
+#vehicle .v724-climate-pair > button[data-action=stop]:not(:disabled),
+#climatecenter .v724-climate-pair > button[data-action=stop]:not(:disabled) {background:#b91c1c;color:#fff;border-color:#ef4444}
+@media(max-width:420px){.v724-climate-pair > button.v70-climate-action svg{width:16px;height:16px}}
+
+/* V7.2.7: state-driven climate action, progress dialog and per-second countdown. */
+.v727-progress-link[hidden],.v724-climate-pair button[hidden],.v712-apply-temperature[hidden],.v712-temperature-result[hidden]{display:none!important}
+#vehicle .v716-climate-body .v727-progress-link{grid-column:1/-1;min-height:34px;font-size:12px}
+.v727-progress-link{width:100%;font-size:13px;min-height:36px}
+.v727-progress-actions{grid-template-columns:1fr}
+.v727-climate-progress .read-progress-meta dd{max-width:min(240px,48vw);overflow-wrap:anywhere}
+#v716ClimateRemaining,#v70ClimateRemaining{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* V7.2.9 single contextual lock action and progress dialog. */
+.v713-lock-button{display:flex;align-items:center;justify-content:center;gap:7px}
+.v713-lock-button svg{width:18px;height:18px;flex:none}
+.v713-lock-button[hidden],.v729-access-progress [hidden]{display:none!important}
+.v729-access-actions{display:flex;gap:8px}.v729-access-actions button{flex:1;min-height:42px}
+
+/* V7.3.2 detailed climate center only; cockpit and existing themes remain intact. */
+#climatecenter .v70-climate-main{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);align-items:stretch;gap:14px}
+#climatecenter .v732-right{display:flex;flex-direction:column;min-width:0;gap:12px}
+#climatecenter .v70-climate-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:8px}
+#climatecenter .v70-climate-stat{padding:11px;min-height:100px}
+#climatecenter .v70-climate-stat strong{font-size:clamp(16px,1.7vw,26px)}
+#climatecenter .v70-seat-card{flex:1;display:flex;flex-direction:column;min-width:0}
+#climatecenter .v717-dual-gauge{position:relative;width:100%;max-width:540px;margin:auto;aspect-ratio:280/210}
+#climatecenter .v717-dual-gauge>svg{width:100%;height:100%;display:block}
+#climatecenter .v717-dual-gauge path{fill:none}
+#climatecenter .v717-dual-gauge .v718-track{stroke:var(--line,#45464b);stroke-width:10;stroke-linecap:butt}
+#climatecenter .v717-dual-gauge .v716-ticks,#climatecenter .v717-dual-gauge .v732-ticks{stroke:var(--muted,#9ba0aa);stroke-width:2;stroke-dasharray:.5 3.5}
+#climatecenter .v717-arc{stroke-width:10;stroke-linecap:butt;fill:none}
+#climatecenter .v717-current{color:#69b9ec;stroke:#69b9ec}#climatecenter .v717-target{color:#ef3150;stroke:#ef3150}
+#climatecenter .v718-marker{stroke-width:2.5;fill:var(--card,#15161a)}#climatecenter .v718-current-marker{stroke:#69b9ec}#climatecenter .v718-target-marker{stroke:#ef3150}
+#climatecenter .v718-marker path{fill:var(--card,#15161a)}#climatecenter [data-state=stale].v717-arc,#climatecenter [data-state=stale].v718-marker{opacity:.5}
+#climatecenter .v717-gauge-values{position:absolute;inset:30% 18% auto;display:grid;gap:8px;text-align:center;line-height:1.18}
+#climatecenter .v717-value{display:grid;gap:4px;min-width:0;stroke:none}
+#climatecenter .v717-value>span,#climatecenter .v717-value small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}#climatecenter .v717-value small{font-size:10px}
+#climatecenter .v717-value :is(strong,output){font-size:clamp(22px,3vw,40px);font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}
+#climatecenter .v717-gauge-scale{position:absolute;inset:auto 5% 0;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+#climatecenter .v732-temp-step{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;color:var(--muted)}
+#climatecenter .v732-settings{background:var(--secondary);border-radius:7px;padding:13px;display:grid;gap:10px}
+#climatecenter .v732-mode-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#climatecenter .v732-mode-pair button{min-height:42px;font-size:14px;white-space:normal}
+#climatecenter #v732Comfort[aria-pressed=true]{border:1px solid #69b9ec;background:color-mix(in srgb,#69b9ec 18%,var(--card));color:var(--ink)}
+#climatecenter #v732Economy[aria-pressed=true]{border:1px solid #39bc78;background:color-mix(in srgb,#39bc78 18%,var(--card));color:var(--ink)}
+#climatecenter .v732-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;margin:0;font-size:13px}
+#climatecenter .v732-switch-row input,#climatecenter .v732-seat-switch input{appearance:none;width:42px;height:23px;min-width:42px;min-height:23px;border-radius:20px;border:1px solid #777b83;background:#4b4e57;position:relative;margin:0;cursor:pointer;transition:background .15s;padding:0}
+#climatecenter .v732-switch-row input:after,#climatecenter .v732-seat-switch input:after{content:'';position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .15s}
+#climatecenter input[role=switch]:checked{background:#19884a;border-color:#64dd9a}#climatecenter input[role=switch]:checked:after{transform:translateX(19px)}
+#climatecenter input[role=switch]:indeterminate{background:#66582d}#climatecenter input[role=switch]:indeterminate:after{transform:translateX(9px)}
+#climatecenter input[role=switch]:disabled{opacity:.55;cursor:not-allowed}#climatecenter input[role=switch]:focus-visible{outline:2px solid #69b9ec;outline-offset:3px}
+#climatecenter .v732-seat-switch{display:flex;justify-content:center;align-items:center;gap:6px;margin:0;font-size:10px}
+#climatecenter .v732-seat-switch span{font-size:10px;color:#c1c4cb}
+#climatecenter .v705-zone[data-draft=enabled]{border:1px solid #53df98;box-shadow:0 0 0 1px #53df9840}#climatecenter .v705-zone[data-draft=disabled]{border:1px solid #d7aa51}
+#climatecenter .v70-seat-card .v70-block-head{display:grid;gap:7px;margin-bottom:10px}
+#climatecenter .v70-climate-actions{display:grid;gap:8px;margin-top:14px}#climatecenter #v732Send{width:100%;min-height:45px;border:1px solid #69b9ec}
+#climatecenter .v732-note,#climatecenter .v732-settings small{font-size:11px;color:var(--muted);margin:4px 0;line-height:1.45}
+html[data-theme=white] #climatecenter .v717-current{color:#176d9e}html[data-theme=white] #climatecenter .v717-target{color:#ba1637}
+@media(max-width:950px){#climatecenter .v70-climate-main{grid-template-columns:1fr}#climatecenter .v717-dual-gauge{max-width:420px}}
+@media(max-width:540px){#climatecenter .v70-climate-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#climatecenter .v70-climate-stat{padding:7px;min-height:84px}#climatecenter .v70-climate-stat span{font-size:10px}#climatecenter .v70-climate-stat small{font-size:8px;overflow-wrap:anywhere}#climatecenter .v705-zone{width:44%;padding:4px}#climatecenter .v705-car-art{aspect-ratio:1000/1100}#climatecenter .v705-car-art>img{top:26%}#climatecenter .v717-gauge-values{gap:5px}#climatecenter .v717-value>span{font-size:11px}}
+
+#climatecenter .v70-climate-actions{justify-content:stretch;justify-items:stretch;grid-template-columns:minmax(0,1fr);align-items:stretch}#climatecenter .v70-climate-actions>.v724-climate-pair{width:100%}#climatecenter .v70-climate-actions>#v732SettingsResult{text-align:center}#climatecenter .v732-mode-pair button{display:flex;align-items:center;justify-content:center;gap:8px}#climatecenter .v732-mode-pair svg{width:20px;height:20px;flex:none}#climatecenter #v732Comfort[aria-pressed=true] svg{color:#69b9ec}#climatecenter #v732Economy[aria-pressed=true] svg{color:#53df98}
+
+/* V7.3.5 — cockpit climate indicator and camping navigation. */
+#vehicle #v710ClimateStatus[hidden],#vehicle .v735-camp-shortcut [hidden]{display:none!important}
+#vehicle .v718-climate-heading #v719ClimateStateIcon{width:24px;height:24px}
+#vehicle .v718-climate-heading #v719ClimateStateIcon svg{width:24px;height:24px;color:inherit}
+#vehicle .v718-climate-heading #v719ClimateStateIcon[data-tone=stale]{color:#d6a34b}
+#vehicle .v735-camp-shortcut{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:center;align-items:center;justify-content:start;justify-items:start;gap:4px 7px;text-align:left;width:100%;min-width:0;min-height:55px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--secondary);color:var(--ink);white-space:normal;cursor:pointer;box-shadow:none}
+#vehicle .v735-camp-shortcut>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#vehicle .v735-camp-title{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#vehicle .v735-camp-shortcut>strong,#vehicle .v735-camp-shortcut>small{grid-column:1/-1;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#vehicle .v735-camp-shortcut>strong{font-size:15px;line-height:1.3}
+#vehicle .v735-camp-shortcut>small{font-size:11px;line-height:1.35;color:inherit}
+#vehicle .v735-camp-shortcut[data-state=active]{background:#17452e;border-color:#48bc7b;color:#c5f8d6}
+#vehicle .v735-camp-shortcut[data-state=pending],#vehicle .v735-camp-shortcut[data-state=unknown]{background:#493615;border-color:#a87830;color:#ffe0a5}
+#vehicle .v735-camp-shortcut[data-state=error]{background:#512326;border-color:#d16a70;color:#ffd4d7}
+#vehicle .v735-camp-shortcut:hover{border-color:currentColor}
+#vehicle .v735-camp-shortcut:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:541px){html[data-theme] #vehicle .v720-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V7.3.6 — Forest camp dashboard, compact and theme-independent. */
+#vehicle .v736-camp-dashboard{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;min-height:86px;padding:9px 8px;background:linear-gradient(145deg,#203b31,#142822 80%);border-color:#476a54;color:#e6f1e5;border-radius:10px;overflow:hidden;--camp-accent:#b9d8a8;--camp-track:#ffffff25}
+#vehicle .v736-camp-dashboard[data-state=active]{background:linear-gradient(145deg,#214b37,#132f26 85%);border-color:#6ab68a;color:#e1f9de;--camp-accent:#a5e4a5}
+#vehicle .v736-camp-dashboard[data-state=pending],#vehicle .v736-camp-dashboard[data-state=unknown]{background:linear-gradient(145deg,#50412a,#292b20);border-color:#a78a52;color:#ffe4ae;--camp-accent:#f4d083}
+#vehicle .v736-camp-dashboard[data-state=error]{background:linear-gradient(145deg,#57302d,#2e2221);border-color:#c67b74;color:#ffe0d8;--camp-accent:#f2a197}
+#vehicle .v736-camp-header{display:flex;align-items:center;gap:6px;min-width:0;width:100%}
+#vehicle .v736-camp-art{width:clamp(38px,30%,76px);height:auto;flex:none}
+#vehicle .v736-camp-dashboard .v735-camp-title{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;font-size:clamp(11px,1vw,15px);line-height:1.2;flex:1}
+#vehicle .v736-camp-kicker{font-size:8px;letter-spacing:1.1px;color:#d8ceab;font-weight:600}
+#vehicle .v736-camp-arrow{font-size:20px;color:inherit;flex:none}
+#vehicle .v736-camp-dashboard #scCamp{font-size:11px;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--camp-accent)}
+#vehicle .v736-camp-dashboard #scCamp::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+/* V7.8.4: status light replaces the duplicate camper countdown. */
+#vehicle .v736-camp-dashboard #scCamp{font-size:clamp(11px,1vw,14px);line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;min-height:20px}
+#vehicle .v736-camp-dashboard #scCamp::before{width:8px;height:8px;box-shadow:0 0 0 0 transparent}
+#vehicle .v736-camp-dashboard[data-state=active] #scCamp::before,#vehicle .v736-camp-dashboard[data-state=pending] #scCamp::before{animation:v784-camp-pulse 2.2s ease-in-out infinite}
+@keyframes v784-camp-pulse{0%,100%{opacity:.7;box-shadow:0 0 0 0 transparent}50%{opacity:1;box-shadow:0 0 9px 2px currentColor}}
+@media(max-width:540px){#vehicle .v736-camp-dashboard .v735-camp-title{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#vehicle .v736-camp-dashboard #scCamp::before{animation:none!important}}
+
+
+/* V7.3.7 — Climate mode next to the cockpit heading; report, not a control. */
+#vehicle .v718-climate-heading{flex-wrap:wrap;gap:7px 9px;white-space:normal}
+#vehicle .v737-climate-mode-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%;border:1px solid #777e89;border-radius:999px;padding:4px 11px;background:#292d35;color:#e3e7ed;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;flex:none}
+#vehicle .v737-climate-mode-badge strong{font-size:inherit;font-weight:700;line-height:inherit}
+#vehicle .v737-climate-mode-badge [hidden]{display:none!important}
+#vehicle .v737-climate-mode-badge[data-tone=comfort],#vehicle .v737-climate-mode-badge[data-tone=snow]{background:#124b5a;border-color:#37bed7;color:#e4fbff}
+#vehicle .v737-climate-mode-badge[data-tone=eco]{background:#254829;border-color:#85c36d;color:#e3f8d5}
+#vehicle .v737-climate-mode-badge[data-tone=auto]{background:#42212c;border-color:#e36e84;color:#ffe3e9}
+#vehicle .v737-climate-mode-badge[data-tone=heat],#vehicle .v737-climate-mode-badge[data-tone=defrost]{background:#513125;border-color:#e6a06b;color:#ffe6cc}
+#vehicle .v737-climate-mode-badge[data-tone=wind]{background:#263c56;border-color:#77afe9;color:#e0efff}
+#vehicle .v737-climate-mode-badge[data-tone=stale]{background:#48371d;border-color:#c7a05a;color:#ffe8b4}
+#vehicle #v737ClimateModeStale{font-size:10px;font-weight:600}
+#vehicle .v737-climate-unlock{display:block;font-size:10px;text-align:center;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+#vehicle .v717-dashboard .v716-climate-readouts{grid-template-columns:minmax(0,1fr)}
+@media(max-width:540px){#vehicle .v737-climate-mode-badge{padding:3px 8px;font-size:11px}}
+
+/* V7.3.9 — charging dashboard and experimental isActive indicator. */
+#vehicle #vcChargeCard[hidden],#vehicle #vcChargingInfo[hidden],#vehicle #vcChargeType[hidden]{display:none!important}
+#vehicle .v720-secondary-grid{grid-template-columns:minmax(0,1fr)!important}
+#vehicle .vc-car-bottom{align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#vehicle .v739-ignition{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #8b929c;border-radius:999px;background:#22262df2;color:#e4e8ed;font-size:12px;line-height:1.25;white-space:nowrap;font-weight:600}
+#vehicle .v739-ignition i{width:7px;height:7px;border-radius:50%;background:currentColor}
+#vehicle .v739-ignition[data-state=on]{background:#103b27f2;border-color:#4bc482;color:#b9f7cc}
+#vehicle .v739-ignition[data-state=off]{background:#482027f2;border-color:#f36e80;color:#ffd5dc}
+#vehicle #vcBatteryCard[data-charging=true] #vcBatteryArc{stroke:#43d18a;filter:drop-shadow(0 0 5px #43d18a66)}
+#vehicle #vcBatteryCard .vc-gauge-top{align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:5px}
+#vehicle #vcBatteryCard .v739-soc{margin-left:auto}
+#vehicle .v739-charge-type{font-size:11px;line-height:1;padding:4px 7px;border-radius:6px;font-style:normal;font-weight:800;letter-spacing:.04em;color:white;border:1px solid transparent}
+#vehicle .v739-charge-type[data-type=AC]{background:#9e263e;border-color:#e96a7e;color:#fff}
+#vehicle .v739-charge-type[data-type=DC]{background:#165caa;border-color:#70baff;color:#fff}
+#vehicle .v739-charging-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:4px 8px;padding:6px 2px;margin:0 0 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#vehicle .v739-charging-info>div{min-width:0;text-align:center;display:flex;flex-direction:column;gap:3px}
+#vehicle .v739-charging-info small{font-size:10px;line-height:1.3;color:var(--muted)}
+#vehicle .v739-charging-info strong{font-size:clamp(11px,1.25vw,16px);line-height:1.25;color:#43d18a;overflow-wrap:anywhere}
+#vehicle .v739-charge-eta{grid-column:1/-1}
+@media(max-width:420px){#vehicle .v739-ignition{font-size:10px;padding:6px 7px}#vehicle .v739-charging-info{gap:4px}#vehicle .v739-charging-info small{font-size:9px}}
+
+/* V7.4.2: compact door lock shortcut, existing control logic unchanged. */
+#vehicle .v720-secondary-grid[hidden],#vehicle .vehicle-functions[hidden]{display:none!important}
+#vehicle .vc-car-bottom .v741-lock-shortcut{width:auto;min-height:34px;min-width:42px;white-space:nowrap;padding:5px 9px;gap:6px;border-radius:5px;font-size:12px;flex:0 0 auto}
+#vehicle .vc-car-bottom .v741-lock-shortcut span{color:inherit;font:inherit;letter-spacing:normal}
+#vehicle .vc-car-bottom .v741-lock-shortcut svg{width:19px;height:19px}
+#vehicle .vc-car-bottom .v741-lock-shortcut[data-lock-state=stale]:not(:disabled){border-style:dashed}
+#vehicle .vc-car-bottom .v741-lock-shortcut:disabled{opacity:.65}
+#energyFields details>.settings-overview{margin-top:12px}
+
+#vehicle .vc-car-bottom .v742-flash-shortcut{display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:34px;padding:5px;color:#f3cb76;border:1px solid currentColor;border-radius:5px;flex:0 0 auto}#vehicle .v742-flash-shortcut:disabled{opacity:.4}.v742-target-panel{padding:14px;margin-top:12px;border:1px solid var(--border,#52525b);border-radius:8px}.v742-target-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v742-target-row input{max-width:105px}.v742-action-dialog{max-width:min(460px,90vw);background:var(--panel,#202124);color:var(--text,#fff);border:1px solid #777;border-radius:12px;padding:20px}.v742-action-dialog::backdrop{background:#0009}.v742-action-dialog p{line-height:1.6}
+
+#v743Restart[hidden],#v743RestartHint[hidden]{display:none!important}
+#v743Restart{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #69b9ec} #v743Restart svg{flex:none}
+
+/* V7.4.5: compact ReStart next to the existing cockpit Stop. */
+#vehicle .v724-climate-pair > button[data-action=restart]:not(:disabled){background:#16486c;color:#fff;border-color:#60a5fa}
+#vehicle .v724-climate-pair > button[data-action=restart]:not(:disabled):hover{background:#205d87}
+
+/* V7.4.9 restart status, same modal for both entry points. */
+.v749-park-hint{display:block;color:var(--muted,#9ca3af);font-size:.72rem;line-height:1.4;margin-top:4px}.v749-park-hint[hidden],.v749-restart-steps[hidden],#v749ActionCountdown[hidden]{display:none!important}.v749-restart-steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.v749-restart-steps li{font-size:.9rem;line-height:1.45;padding:6px 8px;border-radius:5px;opacity:.65}.v749-restart-steps li::before{content:"○";display:inline-block;width:1.5em}.v749-restart-steps li[data-state=done]{color:#39a96b;opacity:1}.v749-restart-steps li[data-state=done]::before{content:"✓"}.v749-restart-steps li[data-state=active]{color:var(--text);background:rgba(90,160,230,.15);opacity:1}.v749-restart-steps li[data-state=active]::before{content:"●";color:#60a5fa}.v749-restart-steps li[data-state=failed]{color:#e58a54;opacity:1}.v749-restart-steps li[data-state=failed]::before{content:"!"}.v742-action-dialog #v749ActionCountdown{font-variant-numeric:tabular-nums;text-align:right}
+
+/* V7.5.0 — charge animation is local rendering, never an API poll or simulated SOC increase. */
+#vehicle #vcBatteryTitle{font:inherit;white-space:nowrap}
+#vehicle #vcBatteryCard .v750-target-arc{stroke:#27d7ed;stroke-linecap:butt;filter:drop-shadow(0 0 4px #27d7ed66)}
+#vehicle #vcBatteryCard .v750-charge-flow{stroke:#d5ffff;stroke-linecap:butt;stroke-dasharray:10 100;stroke-dashoffset:10;filter:drop-shadow(0 0 5px #79eaff);opacity:0}
+#vehicle #vcBatteryCard[data-target-segment=true] .v750-charge-flow{animation:v750-flow 2.1s linear infinite}
+@keyframes v750-flow{0%{stroke-dashoffset:10;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+#vehicle #vcBatteryCard .v750-charging-icon{stroke:#53e7b7;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#vehicle #vcBatteryCard .v750-bolt{fill:#53e7b7;stroke-width:.6}
+#vehicle #vcBatteryCard[data-charging=true] .v750-charging-icon{animation:v750-charge-breathe 2.1s ease-in-out infinite}
+@keyframes v750-charge-breathe{0%,100%{opacity:.72;filter:drop-shadow(0 0 1px #53e7b7)}50%{opacity:1;filter:drop-shadow(0 0 5px #53e7b7)}}
+#vehicle #vcBatteryCard[data-charging=true] #vcBatteryArc{stroke-linecap:butt}
+#vehicle #vcBatteryCard[data-charging=true][data-state=stale] #vcBatteryArc{stroke:#93949c;filter:none}
+#vehicle .v750-battery-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;width:100%;margin:0 0 8px;font-size:11px;line-height:1.4;color:var(--muted)}
+#vehicle .v750-battery-legend[hidden]{display:none}
+#vehicle .v750-battery-legend span{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+#vehicle .v750-battery-legend i{width:8px;height:8px;border-radius:2px;background:#43d18a;flex:none}
+#vehicle .v750-battery-legend .v750-target-dot{background:#27d7ed}
+#vehicle .v750-battery-legend:not([data-target=fresh]) .v750-target-dot{background:#93949c}
+#vehicle #vcBatteryTargetLegend{color:#27d7ed;font-weight:600}
+#vehicle .v750-battery-legend:not([data-target=fresh]) #vcBatteryTargetLegend{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){#vehicle #vcBatteryCard[data-target-segment=true] .v750-charge-flow,#vehicle #vcBatteryCard[data-charging=true] .v750-charging-icon{animation:none}}
+#vehicle #vcBatteryCard[data-charging=true][data-target-segment=false][data-state]:not([data-state=stale]):not([data-state=unknown]) #vcBatteryArc{animation:v750-current-breathe 2.1s ease-in-out infinite}
+@keyframes v750-current-breathe{0%,100%{filter:drop-shadow(0 0 2px #43d18a66)}50%{filter:drop-shadow(0 0 8px #43d18acc)}}
+#vehicle #vcBatteryCard[data-state=stale] .v750-current-dot,#vehicle #vcBatteryCard[data-state=unknown] .v750-current-dot{background:#93949c}
+@media(prefers-reduced-motion:reduce){#vehicle #vcBatteryCard[data-charging=true][data-target-segment=false][data-state]:not([data-state=stale]):not([data-state=unknown]) #vcBatteryArc{animation:none}}
+
+/* V7.5.1 */
+#vehicle .v751-camp-badge{display:inline-flex;align-items:center;margin-left:8px;padding:4px 9px;border-radius:999px;border:1px solid #6ba77b;background:#19482d;color:#c7f5d3;font-size:12px;line-height:1.4;white-space:nowrap}#vehicle .v751-camp-badge[hidden]{display:none!important}#vehicle .v751-camp-badge[data-state=pending]{background:#514327;border-color:#cfa75e;color:#ffe7a6}.v751-camp-modal{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.v751-camp-modal #v751CampForm{display:grid;gap:8px}.v751-camp-modal [hidden]{display:none!important}.v751-camp-modal progress{width:100%}.v751-camp-modal .sc-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v751-camp-modal input[type=number]{width:100%;min-width:0}.v751-camp-modal .check{white-space:normal}.v751-camp-modal .button-grid{margin-top:8px}@media(max-width:400px){.v751-camp-modal .sc-inputs{grid-template-columns:1fr}.v751-camp-badge{margin-left:4px!important;font-size:11px!important}}
+
+
+/* V7.5.4 — cockpit climate header: all four items share one row. */
+#vehicle #v706CockpitClimate .v718-climate-heading {
+  display:flex; align-items:center; justify-content:flex-start;
+  flex-wrap:nowrap; gap:7px; min-width:0; white-space:nowrap;
+}
+#vehicle #v706CockpitClimate .v754-climate-title {
+  flex:0 0 auto; white-space:nowrap; margin:0;
+}
+#vehicle #v706CockpitClimate .v751-camp-badge,
+#vehicle #v706CockpitClimate .v737-climate-mode-badge {
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; margin:0!important; padding:4px 9px;
+  font-size:12px; line-height:1.25; white-space:nowrap; overflow-wrap:normal;
+}
+#vehicle #v706CockpitClimate .v751-camp-badge[hidden]{display:none!important}
+#vehicle #v706CockpitClimate .v737-climate-mode-badge strong{white-space:nowrap}
+/* Adapt to the actual card width, including narrow desktop columns. */
+#vehicle #v706CockpitClimate{container-type:inline-size;container-name:climate-header}
+@container climate-header (max-width: 320px) {
+  #vehicle #v706CockpitClimate .v718-climate-heading{gap:5px}
+  #vehicle #v706CockpitClimate .v754-climate-title{font-size:14px}
+  #vehicle #v706CockpitClimate .v751-camp-badge,
+  #vehicle #v706CockpitClimate .v737-climate-mode-badge{padding:3px 6px;font-size:11px!important;gap:3px}
+  #vehicle #v706CockpitClimate .v718-climate-heading #v719ClimateStateIcon,
+  #vehicle #v706CockpitClimate .v718-climate-heading #v719ClimateStateIcon svg{width:20px;height:20px}
+}
+@container climate-header (max-width: 245px) {
+  #vehicle #v706CockpitClimate .v718-climate-heading{gap:3px}
+  #vehicle #v706CockpitClimate .v754-climate-title{font-size:12px}
+  #vehicle #v706CockpitClimate .v751-camp-badge,
+  #vehicle #v706CockpitClimate .v737-climate-mode-badge{padding:3px 4px;font-size:10px!important;gap:2px}
+  #vehicle #v706CockpitClimate .v718-climate-heading #v719ClimateStateIcon,
+  #vehicle #v706CockpitClimate .v718-climate-heading #v719ClimateStateIcon svg{width:17px;height:17px}
+  #vehicle #v706CockpitClimate #v737ClimateModeStale{font-size:9px}
+}
+
+/* V7.5.6: flash modal uses the existing accessible rotating progress indicator. */
+#v755FlashProgress[hidden]{display:none!important}#v755FlashProgress .read-progress-body{text-align:center;padding:10px 0 0}#v755FlashProgress h3{margin:12px 0 5px}#v755FlashProgress .read-progress-icon[data-state=pending]{border-top-color:#e8bd65}#v755FlashProgress .note{font-size:.8rem}#v755FlashProgress .v749-restart-steps{margin:8px 0}#v742ActionDialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto} 
+
+/* V7.5.8 — compact vehicle toolbar; no changes to command gates. */
+#v70Wake[hidden],#quick-refresh[hidden],#campWakeStatus[hidden],#message.v758-read-status-hidden{display:none!important}
+#v70Read>span,#scFull>span,#quick-read>span{display:none!important}
+.v70-tools #v70Read,.v70-tools #scFull{justify-content:center;align-items:center;min-width:44px;min-height:44px;width:44px;padding:7px;flex:none}
+.v70-tools #v70Read svg,.v70-tools #scFull svg{width:22px;height:22px;flex:none}
+#quick-read{min-height:44px}
+@media(max-width:1099px){
+ html[data-theme=rssport] .v70-tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ html[data-theme=rssport] .v70-tools #v709Home,html[data-theme=rssport] .v70-tools #v70Read,html[data-theme=rssport] .v70-tools #scFull,html[data-theme=rssport] .v70-tools .v707-map-tool{grid-column:span 1;width:100%;min-width:0;min-height:44px;padding:6px}
+}
+
+/* V7.6.0: shared compact remote climate/access progress presentation. */
+.account-dialog.v760-compact-progress{box-sizing:border-box;width:min(500px,calc(100vw - 28px));padding:clamp(22px,4vw,32px);max-height:calc(100dvh - 28px);overflow:auto}
+.v760-compact-progress .section-head h2{font-size:clamp(20px,4.5vw,25px);line-height:1.4;margin:0}
+.v760-compact-progress .read-progress-body{padding:30px 0 14px;min-height:0}
+.v760-compact-progress .read-progress-icon[data-state=pending]{width:56px;height:56px;border:4px solid color-mix(in srgb,var(--ink) 24%,transparent);border-top-color:var(--ink);animation:read-spin 1s linear infinite}
+.v760-compact-progress .read-progress-body h3{font-size:clamp(18px,4.5vw,24px);line-height:1.4;margin:24px 0 0;overflow-wrap:anywhere}
+.v760-compact-progress[data-phase=pending] .read-progress-body p,.v760-compact-progress .read-progress-meta{display:none!important}
+.v760-compact-progress:not([data-phase=pending]) .read-progress-body p{margin-top:12px}
+.v760-compact-progress .read-progress-track{position:relative;overflow:hidden;height:4px;border-radius:4px;margin:14px 0 20px;background:var(--ink)}
+.v760-compact-progress .read-progress-track progress{opacity:0;height:4px}
+.v760-compact-progress .read-progress-track::after{content:'';position:absolute;inset:0 auto 0 0;width:24%;border-radius:4px;background:#e63946;animation:v760-flow 1.5s linear infinite;pointer-events:none}
+.v760-compact-progress .read-progress-track:has(progress[hidden]){display:none}
+.v760-compact-progress .note{text-align:center;font-size:14px;line-height:1.65;margin:16px 0 8px;overflow-wrap:anywhere}
+.v760-compact-progress .button-grid:has(>button[hidden]):not(:has(>button:not([hidden]))){display:none}
+.v760-compact-progress button[hidden]{display:none!important}
+@keyframes v760-flow{from{transform:translateX(-100%)}to{transform:translateX(420%)}}
+@media(prefers-reduced-motion:reduce){.v760-compact-progress .read-progress-track::after,.v760-compact-progress .read-progress-icon[data-state=pending]{animation:none}.v760-compact-progress .read-progress-track::after{left:38%}}
+
+/* V7.7.6: explicit state-dependent climate settings; preserve existing layout. */
+#vehicle #v776CockpitSettings:not([hidden]){display:flex;align-items:center;justify-content:center;background:var(--secondary);color:var(--ink);border:1px solid var(--line)}
+#vehicle #v776CockpitSettings:disabled{opacity:.5;cursor:not-allowed}
+#vehicle #v706CockpitClimate .v706-climate-heading:disabled{opacity:1;cursor:default}
+#vehicle #v706CockpitClimate:has(.v706-climate-heading:disabled){cursor:default}
+#vehicle #v706CockpitClimate .v724-climate-pair button[hidden],#climatecenter #v732Send[hidden]{display:none!important}
+
+/* V7.7.7: direct hidden selectors survive header reparenting and theme display rules. */
+:is(#v706Climate,#v706ClimateStop,#v776CockpitSettings,#v70Climate,#v70ClimateStop,#v732Send,#v743Restart,#v744RestartCockpit,#climateRecoveryStop)[hidden]{display:none!important}

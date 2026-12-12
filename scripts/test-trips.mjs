@@ -1,0 +1,10 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const source=fs.readFileSync(new URL('../AudiConnect.Web/wwwroot/trips.js',import.meta.url),'utf8');
+const pre=source.slice(source.indexOf(" const tz="),source.indexOf(' let data='));
+const ctx=vm.createContext({Intl,Date,Map,Number,Math});vm.runInContext(pre+'\nglobalThis.analyze=analyze;globalThis.day=day;',ctx);
+const f=(distanceKm,energyKwh,startOdometerKm,endOdometerKm,extra={})=>({kind:'trip_short',endAt:'2026-11-30T17:00:00Z',distanceKm,energyKwh,startOdometerKm,endOdometerKm,...extra});
+let a=ctx.analyze([f(20,4,100,120),f(40,5,120,160),f(200,30,0,200,{kind:'trip_long'}),f(60,9,100,160),f(10,2,160,170,{conflict:true})]);
+assert.equal(a.totals.km,60);assert.equal(a.totals.kwh,9);assert.equal(a.totals.eff,60/9);assert.equal(a.totals.count,2);assert.equal(a.excluded.size,2);assert.equal(a.daily[0].date,'2026-12-01');
+a=ctx.analyze([f(10,null,null,null),f(null,3,20,30),f(0,0,30,30)]);assert.equal(a.totals.km,10);assert.equal(a.totals.kwh,3);assert.equal(a.totals.eff,null);assert.equal(a.missingOdo,1);assert.equal(a.totals.pairedCount,1);
+a=ctx.analyze([]);assert.equal(a.totals.km,null);assert.equal(a.totals.count,0);assert.equal(a.daily.length,0);
+console.log('PASS 14 trip analysis assertions: weighted efficiency, long excluded, overlap/conflict excluded, Taipei date, unknown/zero, empty state');

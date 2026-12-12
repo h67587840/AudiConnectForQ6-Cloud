@@ -1,0 +1,1458 @@
+{
+  "fields": [
+    {
+      "key": "readiness_active",
+      "paths": [
+        "readiness/readinessStatus/value/connectionState/isActive",
+        "readiness/readinessStatus/connectionState/isActive"
+      ],
+      "label": "車輛活動狀態",
+      "description": "原始 isActive 布林回報；僅供座艙電門推測顯示，不作行車安全判斷。",
+      "group": "energy",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "battery",
+      "paths": [
+        "charging/batteryStatus/value/currentSOC_pct",
+        "measurements/fuelLevelStatus/value/currentSOC_pct",
+        "fuelStatus/rangeStatus/value/primaryEngine/currentSOC_pct",
+        "fuelStatus/rangeStatus/value/secondaryEngine/currentSOC_pct"
+      ],
+      "label": "電池電量",
+      "description": "高壓電池目前的剩餘電量比例；不是電池健康度。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "%",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "range",
+      "paths": [
+        "charging/batteryStatus/value/cruisingRangeElectric_km",
+        "measurements/rangeStatus/value/electricRange"
+      ],
+      "label": "預估電動續航",
+      "description": "車輛估算的剩餘電動行駛距離，會隨駕駛與環境改變。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "total_range",
+      "paths": [
+        "fuelStatus/rangeStatus/value/totalRange_km",
+        "measurements/rangeStatus/value/totalRange_km"
+      ],
+      "label": "總預估續航",
+      "description": "車輛回報的總剩餘行駛距離；混合動力車可能包含燃油。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "charging",
+      "paths": [
+        "charging/chargingStatus/value/chargingState"
+      ],
+      "label": "充電狀態",
+      "description": "車輛回報的充電階段；未充電不代表充電線已拔除。",
+      "group": "energy",
+      "kind": "charging",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "charge_power",
+      "paths": [
+        "charging/chargingStatus/value/chargePower_kW"
+      ],
+      "label": "充電功率",
+      "description": "回報當下的充電功率，不是充電樁額定功率。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "kW",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "charge_remaining",
+      "paths": [
+        "charging/chargingStatus/value/remainingChargingTimeToComplete_min"
+      ],
+      "label": "距充電完成",
+      "description": "車輛估算距本次充電目標的剩餘分鐘；負值視為無效。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "分鐘",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "target_soc",
+      "paths": [
+        "charging/chargingSettings/value/targetSOC_pct"
+      ],
+      "label": "充電目標",
+      "description": "車上設定的目標電量；此介面只能讀取。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "%",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "plug",
+      "paths": [
+        "charging/plugStatus/value/plugConnectionState"
+      ],
+      "label": "充電線",
+      "description": "充電插頭是否連接車輛；連接不等於正在充電。",
+      "group": "energy",
+      "kind": "plug",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "plug_lock",
+      "paths": [
+        "charging/plugStatus/value/plugLockState"
+      ],
+      "label": "充電插頭鎖",
+      "description": "充電插頭的鎖定狀態，與車門鎖不同。",
+      "group": "energy",
+      "kind": "lock",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "external_power",
+      "paths": [
+        "charging/plugStatus/value/externalPower"
+      ],
+      "label": "外部電源",
+      "description": "車輛回報的外部供電狀態，不能推論充電功率。",
+      "group": "energy",
+      "kind": "power",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "charge_type",
+      "paths": [
+        "charging/chargingStatus/value/chargeType"
+      ],
+      "label": "充電種類",
+      "description": "本次充電的交流 AC 或直流 DC 種類。",
+      "group": "energy",
+      "kind": "charge_type",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "charge_mode",
+      "paths": [
+        "charging/chargingStatus/value/chargeMode"
+      ],
+      "label": "本次充電模式",
+      "description": "目前充電採用的模式，與偏好模式設定可能不同。",
+      "group": "settings",
+      "kind": "mode",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "preferred_charge_mode",
+      "paths": [
+        "charging/chargeMode/value/preferredChargeMode"
+      ],
+      "label": "偏好充電模式",
+      "description": "車上設定的偏好模式，並非目前實際充電狀態。",
+      "group": "settings",
+      "kind": "mode",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "charge_rate",
+      "paths": [
+        "charging/chargingStatus/value/chargeRate_kmph"
+      ],
+      "label": "續航補充速率",
+      "description": "每小時充電估計能增加的續航公里數，並非車速。",
+      "group": "energy",
+      "kind": "number",
+      "unit": "km/h",
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "navigation_soc",
+      "paths": [
+        "charging/batteryStatus/value/navigationTargetSOC_pct"
+      ],
+      "label": "導航相關目標電量",
+      "description": "推測為導航行程使用的目標電量；不能確認是否為抵達電量或充電目標。",
+      "group": "settings",
+      "kind": "number",
+      "unit": "%",
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "battery_care",
+      "paths": [
+        "batteryChargingCare/chargingCareSettings/value/batteryCareMode",
+        "charging/chargingCareSettings/value/batteryCareMode"
+      ],
+      "label": "電池保護模式",
+      "description": "推測為車內電池充電保護開關；僅顯示回報的設定，不推論限制或觸發條件。",
+      "group": "settings",
+      "kind": "enabled",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "unlock_charged",
+      "paths": [
+        "charging/chargingSettings/value/autoUnlockPlugWhenCharged",
+        "charging/chargingSettings/value/autoUnlockPlugWhenChargedAC"
+      ],
+      "label": "充電完成自動解鎖插頭",
+      "description": "推測為充電完成後解鎖插頭的設定，不表示現在已解鎖。AC 路徑限交流充電。",
+      "group": "settings",
+      "kind": "enabled",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "ac_current",
+      "paths": [
+        "charging/chargingSettings/value/maxChargeCurrentAC"
+      ],
+      "label": "交流充電電流限制",
+      "description": "車上設定的交流電流限制等級；maximum／reduced 不換算成安培。",
+      "group": "settings",
+      "kind": "current",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "door_lock",
+      "paths": [
+        "access/accessStatus/value/doorLockStatus"
+      ],
+      "label": "車門鎖",
+      "description": "車輛回報的整體門鎖狀態；門鎖與門窗是否關閉分開判讀。",
+      "group": "access",
+      "kind": "lock",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "doors",
+      "paths": [
+        "access/accessStatus/value/doors/*/status"
+      ],
+      "label": "門蓋狀態",
+      "description": "這個門或蓋的開閉與鎖定狀態；只代表已回報的部位。",
+      "group": "access",
+      "kind": "opening_list",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "detail",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "windows",
+      "paths": [
+        "access/accessStatus/value/windows/*/status"
+      ],
+      "label": "車窗狀態",
+      "description": "這片車窗的回報狀態；unsupported 不代表已關閉。",
+      "group": "access",
+      "kind": "opening_list",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "detail",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "window_open",
+      "paths": [
+        "access/accessStatus/value/windows/*/windowOpen_pct"
+      ],
+      "label": "車窗開啟比例",
+      "description": "推測為該車窗的開啟百分比；不據此推論鎖定或防盜狀態。",
+      "group": "access",
+      "kind": "number",
+      "unit": "%",
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "lights",
+      "paths": [
+        "vehicleLights/lightsStatus/value/lights/*/status"
+      ],
+      "label": "停車燈狀態",
+      "description": "回報部位的停車燈狀態，不代表所有車燈或頭燈。",
+      "group": "access",
+      "kind": "switch",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "detail",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "climate",
+      "paths": [
+        "climatisation/climatisationStatus/value/climatisationState",
+        "climatisation/auxiliaryHeatingStatus/value/climatisationState"
+      ],
+      "label": "遠端空調",
+      "description": "車輛回報的遠端空調狀態，與指令是否被 HTTP 接受不同。",
+      "group": "climate",
+      "kind": "switch",
+      "unit": null,
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "climate_remaining",
+      "paths": [
+        "climatisation/climatisationStatus/value/remainingClimatisationTime_min",
+        "climatisation/auxiliaryHeatingStatus/value/remainingClimatisationTime_min"
+      ],
+      "label": "本輪空調剩餘",
+      "description": "原廠本輪空調剩餘分鐘，不是露營會話總剩餘時間；負值視為無效。",
+      "group": "climate",
+      "kind": "number",
+      "unit": "分鐘",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "climate_target",
+      "paths": [
+        "climatisation/climatisationSettings/value/targetTemperature_C"
+      ],
+      "label": "空調設定溫度",
+      "description": "車輛回報的目標溫度，不是車內實測溫度；此介面不修改設定。",
+      "group": "climate",
+      "kind": "number",
+      "unit": "°C",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        -50,
+        60
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "climate_target_f",
+      "paths": [
+        "climatisation/climatisationSettings/value/targetTemperature_F"
+      ],
+      "label": "空調設定溫度（華氏）",
+      "description": "車上回報的目標華氏溫度，不是車內實測溫度。",
+      "group": "climate",
+      "kind": "number",
+      "unit": "°F",
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        -58,
+        140
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "windowHeatingEnabled",
+      "paths": [
+        "climatisation/climatisationSettings/value/windowHeatingEnabled"
+      ],
+      "label": "車窗加熱設定",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "climatizationAtUnlock",
+      "paths": [
+        "climatisation/climatisationSettings/value/climatizationAtUnlock"
+      ],
+      "label": "解鎖時啟動空調",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "climatisationWithoutExternalPower",
+      "paths": [
+        "climatisation/climatisationSettings/value/climatisationWithoutExternalPower"
+      ],
+      "label": "允許未接外部電源時使用空調",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "zoneFrontLeftEnabled",
+      "paths": [
+        "climatisation/climatisationSettings/value/zoneFrontLeftEnabled"
+      ],
+      "label": "左前座空調區域",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "zoneFrontRightEnabled",
+      "paths": [
+        "climatisation/climatisationSettings/value/zoneFrontRightEnabled"
+      ],
+      "label": "右前座空調區域",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "zoneRearLeftEnabled",
+      "paths": [
+        "climatisation/climatisationSettings/value/zoneRearLeftEnabled"
+      ],
+      "label": "左後座空調區域",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "zoneRearRightEnabled",
+      "paths": [
+        "climatisation/climatisationSettings/value/zoneRearRightEnabled"
+      ],
+      "label": "右後座空調區域",
+      "description": "車內空調設定的啟用狀態；設定啟用不表示目前正在運作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "mileage",
+      "paths": [
+        "measurements/odometerStatus/value/odometer",
+        "vehicleHealthInspection/maintenanceStatus/value/mileage_km"
+      ],
+      "label": "累計里程",
+      "description": "車輛回報的總行駛里程，不是本次行程距離。",
+      "group": "maintenance",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "inspection_days",
+      "paths": [
+        "vehicleHealthInspection/maintenanceStatus/value/inspectionDue_days"
+      ],
+      "label": "距定期保養",
+      "description": "距車輛建議定期檢查的天數；負數表示已超過該期限。",
+      "group": "maintenance",
+      "kind": "number",
+      "unit": "天",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        null,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "inspection_km",
+      "paths": [
+        "vehicleHealthInspection/maintenanceStatus/value/inspectionDue_km"
+      ],
+      "label": "距保養里程",
+      "description": "距定期檢查的剩餘公里；負數表示已超過該里程。",
+      "group": "maintenance",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "connector",
+      "ui": "primary",
+      "bounds": [
+        null,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "oil_days",
+      "paths": [
+        "vehicleHealthInspection/maintenanceStatus/value/oilServiceDue_days"
+      ],
+      "label": "距換油保養",
+      "description": "車輛回報的換油剩餘期限／里程；負數表示逾期，純電車不應據此推論需要換油。",
+      "group": "maintenance",
+      "kind": "number",
+      "unit": "天",
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        null,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "oil_km",
+      "paths": [
+        "vehicleHealthInspection/maintenanceStatus/value/oilServiceDue_km"
+      ],
+      "label": "距換油保養",
+      "description": "車輛回報的換油剩餘期限／里程；負數表示逾期，純電車不應據此推論需要換油。",
+      "group": "maintenance",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "connector",
+      "ui": "hidden",
+      "bounds": [
+        null,
+        null
+      ],
+      "official_concept": true
+    },
+    {
+      "key": "position_lat",
+      "paths": [
+        "@parking/data/lat",
+        "@parking/lat"
+      ],
+      "label": "停車位置緯度",
+      "description": "最後回報的停車座標，不是即時追蹤位置；沒有回報時間時新舊未知。",
+      "group": "position",
+      "kind": "number",
+      "unit": "度",
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        -90,
+        90
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "position_lon",
+      "paths": [
+        "@parking/data/lon",
+        "@parking/lon"
+      ],
+      "label": "停車位置經度",
+      "description": "最後回報的停車座標，不是即時追蹤位置；沒有回報時間時新舊未知。",
+      "group": "position",
+      "kind": "number",
+      "unit": "度",
+      "evidence": "ha_parser",
+      "ui": "hidden",
+      "bounds": [
+        -180,
+        180
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_distance",
+      "paths": [
+        "@trip_short/data/mileage_km"
+      ],
+      "label": "行車路程",
+      "description": "上一次單次行駛回報的行車路程。",
+      "group": "trip_short",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_average_energy",
+      "paths": [
+        "@trip_short/data/averageElectricConsumption"
+      ],
+      "label": "平均電耗",
+      "description": "上一次單次行駛回報的平均電耗。",
+      "group": "trip_short",
+      "kind": "energy_efficiency",
+      "unit": "km/kWh",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_total_energy",
+      "paths": [
+        "@trip_short/data/totalElectricConsumption_kwh"
+      ],
+      "label": "總能耗",
+      "description": "上一次單次行駛回報的總能耗。",
+      "group": "trip_short",
+      "kind": "energy_total",
+      "unit": "kWh",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_average_speed",
+      "paths": [
+        "@trip_short/data/averageSpeed_kmph"
+      ],
+      "label": "平均速度",
+      "description": "上一次單次行駛回報的平均速度。",
+      "group": "trip_short",
+      "kind": "number",
+      "unit": "km/h",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_duration",
+      "paths": [
+        "@trip_short/data/travelTime"
+      ],
+      "label": "行駛時間",
+      "description": "上一次單次行駛回報的行駛時間。",
+      "group": "trip_short",
+      "kind": "duration",
+      "unit": "分鐘",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_start_odometer",
+      "paths": [
+        "@trip_short/data/startMileage_km"
+      ],
+      "label": "起始累計里程",
+      "description": "上一次單次行駛回報的起始累計里程。",
+      "group": "trip_short",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_short_end_odometer",
+      "paths": [
+        "@trip_short/data/overallMileage_km"
+      ],
+      "label": "結束累計里程",
+      "description": "上一次單次行駛回報的結束累計里程。",
+      "group": "trip_short",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_distance",
+      "paths": [
+        "@trip_long/data/mileage_km"
+      ],
+      "label": "行車路程",
+      "description": "上一次長期行駛回報的行車路程。",
+      "group": "trip_long",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_average_energy",
+      "paths": [
+        "@trip_long/data/averageElectricConsumption"
+      ],
+      "label": "平均電耗",
+      "description": "上一次長期行駛回報的平均電耗。",
+      "group": "trip_long",
+      "kind": "energy_efficiency",
+      "unit": "km/kWh",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_total_energy",
+      "paths": [
+        "@trip_long/data/totalElectricConsumption_kwh"
+      ],
+      "label": "總能耗",
+      "description": "上一次長期行駛回報的總能耗。",
+      "group": "trip_long",
+      "kind": "energy_total",
+      "unit": "kWh",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_average_speed",
+      "paths": [
+        "@trip_long/data/averageSpeed_kmph"
+      ],
+      "label": "平均速度",
+      "description": "上一次長期行駛回報的平均速度。",
+      "group": "trip_long",
+      "kind": "number",
+      "unit": "km/h",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_duration",
+      "paths": [
+        "@trip_long/data/travelTime"
+      ],
+      "label": "行駛時間",
+      "description": "上一次長期行駛回報的行駛時間。",
+      "group": "trip_long",
+      "kind": "duration",
+      "unit": "分鐘",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_start_odometer",
+      "paths": [
+        "@trip_long/data/startMileage_km"
+      ],
+      "label": "起始累計里程",
+      "description": "上一次長期行駛回報的起始累計里程。",
+      "group": "trip_long",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "trip_long_end_odometer",
+      "paths": [
+        "@trip_long/data/overallMileage_km"
+      ],
+      "label": "結束累計里程",
+      "description": "上一次長期行駛回報的結束累計里程。",
+      "group": "trip_long",
+      "kind": "number",
+      "unit": "km",
+      "evidence": "trip_verified",
+      "ui": "primary",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "profile_name",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/name"
+      ],
+      "label": "充電地點名稱",
+      "description": "車內充電地點設定；僅供讀取，不代表目前充電動作。",
+      "group": "settings",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "profile_minSOC_pct",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/minSOC_pct"
+      ],
+      "label": "最低充電目標",
+      "description": "車內充電地點設定；僅供讀取，不代表目前充電動作。",
+      "group": "settings",
+      "kind": "number",
+      "unit": "%",
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "profile_options/usePreferredChargingTimes",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/options/usePreferredChargingTimes"
+      ],
+      "label": "使用偏好充電時段",
+      "description": "車內充電地點設定；僅供讀取，不代表目前充電動作。",
+      "group": "settings",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        100
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_enabled",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/timers/*/enabled"
+      ],
+      "label": "車內計時啟用",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_climatisation",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/timers/*/climatisation"
+      ],
+      "label": "出發前使用空調",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/targetDateTime",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/timers/*/singleTimer/targetDateTime"
+      ],
+      "label": "車內計時目標時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/departureDateTime",
+      "paths": [
+        "chargingProfiles/chargingProfilesStatus/value/profiles/*/timers/*/singleTimer/departureDateTime"
+      ],
+      "label": "設定出發時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_enabled",
+      "paths": [
+        "departureTimers/chargingTimersStatus/value/timers/*/enabled"
+      ],
+      "label": "車內計時啟用",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_climatisation",
+      "paths": [
+        "departureTimers/chargingTimersStatus/value/timers/*/climatisation"
+      ],
+      "label": "出發前使用空調",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/targetDateTime",
+      "paths": [
+        "departureTimers/chargingTimersStatus/value/timers/*/singleTimer/targetDateTime"
+      ],
+      "label": "車內計時目標時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/departureDateTime",
+      "paths": [
+        "departureTimers/chargingTimersStatus/value/timers/*/singleTimer/departureDateTime"
+      ],
+      "label": "設定出發時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_enabled",
+      "paths": [
+        "departureTimers/climatisationTimersStatus/value/timers/*/enabled"
+      ],
+      "label": "車內計時啟用",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_climatisation",
+      "paths": [
+        "departureTimers/climatisationTimersStatus/value/timers/*/climatisation"
+      ],
+      "label": "出發前使用空調",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/targetDateTime",
+      "paths": [
+        "departureTimers/climatisationTimersStatus/value/timers/*/singleTimer/targetDateTime"
+      ],
+      "label": "車內計時目標時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/departureDateTime",
+      "paths": [
+        "departureTimers/climatisationTimersStatus/value/timers/*/singleTimer/departureDateTime"
+      ],
+      "label": "設定出發時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_enabled",
+      "paths": [
+        "climatisationTimers/climatisationTimersStatus/value/timers/*/enabled"
+      ],
+      "label": "車內計時啟用",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_climatisation",
+      "paths": [
+        "climatisationTimers/climatisationTimersStatus/value/timers/*/climatisation"
+      ],
+      "label": "出發前使用空調",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "bool",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/targetDateTime",
+      "paths": [
+        "climatisationTimers/climatisationTimersStatus/value/timers/*/singleTimer/targetDateTime"
+      ],
+      "label": "車內計時目標時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    },
+    {
+      "key": "timer_singleTimer/departureDateTime",
+      "paths": [
+        "climatisationTimers/climatisationTimersStatus/value/timers/*/singleTimer/departureDateTime"
+      ],
+      "label": "設定出發時間",
+      "description": "推測為車內原有計時設定；不代表本服務已預約或會執行，時間依原值時區。",
+      "group": "timers",
+      "kind": "text",
+      "unit": null,
+      "evidence": "inference",
+      "ui": "hidden",
+      "bounds": [
+        0,
+        null
+      ],
+      "official_concept": false
+    }
+  ],
+  "states": {
+    "lock": {
+      "locked": "已上鎖",
+      "unlocked": "未上鎖"
+    },
+    "opening": {
+      "closed": "已關閉",
+      "open": "未關閉",
+      "locked": "已上鎖",
+      "unlocked": "未上鎖"
+    },
+    "switch": {
+      "on": "運作中",
+      "off": "已關閉",
+      "heating": "加熱中",
+      "cooling": "冷卻中",
+      "ventilation": "通風中"
+    },
+    "charging": {
+      "charging": "充電中",
+      "notReadyForCharging": "未就緒",
+      "readyForCharging": "等待充電",
+      "conservation": "維持電量",
+      "chargePurposeReachedAndNotConservationCharging": "已達充電目標",
+      "chargePurposeReachedAndConservation": "已達目標並維持電量",
+      "discharging": "放電中",
+      "chargingOff": "未充電",
+      "off": "未充電",
+      "error": "充電異常"
+    },
+    "plug": {
+      "connected": "已連接",
+      "disconnected": "未連接"
+    },
+    "power": {
+      "ready": "外部電源就緒",
+      "available": "有外部電源",
+      "unavailable": "無外部電源",
+      "active": "外部電源啟用",
+      "inactive": "外部電源未啟用"
+    },
+    "charge_type": {
+      "ac": "交流 AC",
+      "dc": "直流 DC",
+      "AC": "交流 AC",
+      "DC": "直流 DC"
+    },
+    "mode": {
+      "manual": "手動充電",
+      "timer": "依車內計時設定",
+      "preferredChargingTimes": "偏好充電時段",
+      "immediate": "立即充電"
+    },
+    "enabled": {
+      "on": "啟用",
+      "off": "關閉",
+      "enabled": "啟用",
+      "disabled": "關閉",
+      "activated": "啟用",
+      "deactivated": "關閉"
+    },
+    "current": {
+      "maximum": "最大",
+      "reduced": "降低"
+    }
+  },
+  "groups": {
+    "access": "門窗與門鎖",
+    "energy": "充電與續航",
+    "climate": "空調",
+    "maintenance": "里程與保養",
+    "trip_short": "上一次單次行駛",
+    "trip_long": "上一次長期行駛",
+    "position": "停車位置",
+    "settings": "車輛設定",
+    "timers": "車內計時設定"
+  },
+  "locations": {
+    "frontLeft": "左前",
+    "frontRight": "右前",
+    "rearLeft": "左後",
+    "rearRight": "右後",
+    "bonnet": "引擎蓋",
+    "trunk": "尾門",
+    "sunRoof": "天窗",
+    "roofCover": "天窗遮簾",
+    "left": "左側",
+    "right": "右側",
+    "front": "前方",
+    "rear": "後方"
+  }
+}

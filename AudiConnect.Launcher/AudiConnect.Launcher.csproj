@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AudiConnect</AssemblyName>
+    <ApplicationIcon>AudiConnect.ico</ApplicationIcon>
+    <RootNamespace>AudiConnect.Launcher</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AudiConnect.Web/AudiConnect.Web.csproj" ReferenceOutputAssembly="false" />
+    <EmbeddedResource Include="AudiConnect.ico" LogicalName="AudiConnect.ico" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+services:
+  audiconnect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: audiconnect-web
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      TZ: Asia/Taipei
+      ASPNETCORE_ENVIRONMENT: Production
+      Audi__Mode: Live
+      Audi__DataDirectory: /data
+      AllowedHosts: "localhost;127.0.0.1;${TAILSCALE_HOST}"
+      Audi__Tailscale__AllowedHost: "${TAILSCALE_HOST}"
+      Audi__Tailscale__AllowedUserLogin: "${TAILSCALE_USER_LOGIN}"
+      Audi__Tailscale__EnableFunnelAuth: "true"
+      Audi__Tailscale__SessionDays: "30"
+    volumes:
+      - ./data:/data

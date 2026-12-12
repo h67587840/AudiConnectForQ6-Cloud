@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync(new URL('../AudiConnect.Web/wwwroot/app.js',import.meta.url),'utf8');
+const code=source.slice(source.indexOf('const accessParts='),source.indexOf('function statusIcon('));
+const {build,compare}=vm.runInNewContext(code+'\n({build:buildVehicleAccessState,compare:compareVehicleAccess})');
+const now=Date.parse('2026-12-02T03:00:00Z');
+const row=(id,label,display,delta=0,quality='ok')=>({id,label,display,capturedAt:new Date(now+delta).toISOString(),quality});
+const door=(v,d=0,q='ok')=>row('doors','左前 門蓋狀態',v,d,q);
+let s=build([row('door_lock','中央門鎖','已上鎖'),door('已關閉'),row('doors','天窗 門蓋狀態','已關閉')],now);
+assert.equal(Object.keys(s).length,12);assert.equal(s.lock.tone,'ok');assert.equal(s.frontLeftDoor.tone,'ok');assert.equal(s.sunRoof.tone,'ok');assert.equal(s.frontRightDoor.tone,'unknown');
+for(const d of [-1800001,1]){s=build([door('未關閉',d)],now);assert.equal(s.frontLeftDoor.tone,'unknown');assert.equal(s.frontLeftDoor.fresh,false);}
+assert.equal(build([door('已關閉'),door('未關閉')],now).frontLeftDoor.tone,'unknown');
+assert.equal(build([door('已關閉',-1000),door('未關閉')],now).frontLeftDoor.tone,'open');
+assert.equal(build([door('已關閉',0,'invalid')],now).frontLeftDoor.tone,'unknown');
+assert.equal(build([row('doors','天窗 門蓋狀態','已關閉'),row('windows','天窗 車窗狀態','未關閉')],now).sunRoof.tone,'unknown');
+const prev=new Map();const run=(rows,t=now)=>compare(build(rows,t),prev);
+assert.equal(run([door('已關閉',-2000)]).length,0);
+assert.equal(run([door('未關閉',-1000)])[0].kind,'alert');
+assert.equal(run([door('未關閉',-1000)]).length,0);
+assert.equal(run([door('已關閉',-1500)]).length,0);
+assert.equal(run([]).length,0);
+assert.equal(run([door('已關閉',-500,'missing')]).length,0);
+assert.equal(run([door('已關閉')])[0].kind,'recovery');
+assert.equal(run([door('已關閉')]).length,0);
+const baseline=new Map();assert.equal(compare(build([door('未關閉')],now),baseline)[0].kind,'alert');
+assert.equal(compare(build([door('未關閉')],now+1800001),baseline).length,0);
+console.log('PASS: 12 shared parts; sunroof fallback; conflicts; stale/future; missing; alert/recovery; deduplication; out-of-order');

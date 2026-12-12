@@ -1,0 +1,18 @@
+﻿AudiConnect V8.0 — Full／Lite 安裝 EXE 建置包（完整原始碼）
+1. Windows x64 開發電腦需安裝 .NET 8 SDK 與 Inno Setup 6（近期版本）。
+   https://jrsoftware.org/isdl.php
+2. 準備完整 OpenSSL/LibreSSL curl（預設 C:\tools\curl），確認來源及 TLS 1.3 支援。
+3. 解壓縮整包，以 CMD 執行下列其中一項；未指定第二個參數預設 Full。
+   Build-Setup.cmd "C:\tools\curl" Full
+   Build-Setup.cmd "C:\tools\curl" Lite
+4. 安裝檔輸出 installer\output\AudiConnect_V8.0_Full_Setup.exe 或 AudiConnect_V8.0_Lite_Setup.exe。
+   Full 自帶 Runtime，Lite 需要 x64 .NET 8 Desktop Runtime 與 ASP.NET Core Runtime。
+   兩者皆保留完整 curl，使用 LZMA2 ultra64 固實壓縮；實際檔案大小以建置結果為準。
+5. Full 沿用既有安裝目錄與識別；Lite 獨立安裝於 LocalAppData\Programs\AudiConnect Lite。
+   兩者不可同時啟動，共用原有車況資料；切換版本前先停止舊版並備份資料。
+6. 安裝後由開始功能表或桌面捷徑啟動；先以安裝目錄的 AudiConnect.exe --simulation 測試。
+7. 原有 LocalAppData 的 AudiConnect.LiveV2 資料不主動刪除。升級各自保留 appsettings.json；切換版本需確認設定。
+8. 重建前移走該模式 installer\stage-full 或 installer\stage-lite，及同名 EXE。不得把憑證、個人 SQLite 或私有設定放入發行目錄。
+9. 根目錄 VERSION.txt 統一控制安裝檔與 .NET 版號；升版仍須同步更新 Web index.html 版號與快取參數。
+10. 本包尚未在 Windows 執行編譯、安裝或實車測試；不含已建置 EXE、不含 curl 二進位檔、未數位簽署。
+    .NET 8 已於 2026-11-10 終止支援；建議另行規劃升級受支援版本再公開發行。

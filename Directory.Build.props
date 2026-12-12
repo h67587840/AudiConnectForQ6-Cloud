@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Shared release version for Web, Launcher and test projects. -->
+    <ReleaseVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION.txt').Trim())</ReleaseVersion>
+    <Version>$(ReleaseVersion)</Version>
+    <Version Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(ReleaseVersion)', '^\d+\.\d+$'))">$(ReleaseVersion).0</Version>
+    <InformationalVersion>$(ReleaseVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

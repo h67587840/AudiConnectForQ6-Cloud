@@ -1,0 +1,318 @@
+:root{--ink:#202f36;--muted:#5c6d74;--paper:#eaf1f1;--card:#fff;--sub:#f0f8f8;--line:#c6d1d4;--blue:#235f76;--secondary:#dce4e8;--red:#a23833;--radius:15px;font-family:"Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65}*{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:0 auto;padding:36px 28px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:12px 0 26px;border-bottom:1px solid var(--line)}h1{font-weight:500;font-size:clamp(34px,5vw,52px);letter-spacing:-.035em;line-height:1.15;margin:5px 0 8px}h2{font-size:clamp(23px,3vw,29px);font-weight:750;line-height:1.35;margin:0 0 14px}h3{font-size:21px;line-height:1.4;color:var(--blue);margin:0 0 18px}.eyebrow,.meta{font-family:Consolas,monospace;font-size:13px;letter-spacing:.075em;color:var(--muted)}.header-end{display:flex;flex-direction:column;align-items:flex-end;gap:9px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 15px;white-space:nowrap;font-size:14px}.plain,nav a{color:var(--blue);text-decoration:none;font-weight:600}nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding:17px 2px 5px}nav a:hover,.plain:hover{text-decoration:underline}.notice{border-left:3px solid var(--blue);background:#f5f9fa;padding:10px 14px;margin:13px 0 18px;border-radius:4px;font-size:14px}.panel{background:var(--card);margin:20px 0;padding:28px;border-radius:var(--radius);scroll-margin-top:14px;min-width:0}.accented{border-top:4px solid var(--blue)}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);margin:6px 0 16px}.note{font-size:14px;color:var(--muted);margin:14px 0;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.metric{border-top:1px solid var(--line);padding:15px 0 18px;min-width:0}.main-metrics .metric{border-top:3px solid var(--blue);padding:14px 0 22px}.metric .label{font-size:16px;color:var(--muted)}.metric strong{display:block;font-size:clamp(24px,4vw,32px);line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:7px 0}.main-metrics .metric strong{font-size:clamp(34px,6vw,46px)}.metric small{display:block;color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.metric-with-icon{--metric-tone:var(--blue);--metric-bg:var(--secondary)}.metric-with-icon[data-state="ok"]{--metric-tone:var(--access-ok);--metric-bg:var(--access-ok-bg)}.metric-with-icon[data-state="warn"]{--metric-tone:var(--access-warn);--metric-bg:var(--access-warn-bg)}.metric-with-icon[data-state="open"]{--metric-tone:var(--access-open);--metric-bg:var(--access-open-bg)}.metric-with-icon[data-state="unknown"]{--metric-tone:var(--muted);--metric-bg:var(--secondary)}.metric-hero{display:flex;align-items:center;gap:14px;margin-top:4px}.metric-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--metric-bg);color:var(--metric-tone);flex:none}.metric-icon svg{width:34px;height:34px;display:block}.metric-with-icon strong{margin:0;color:var(--metric-tone)}.button-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}button,.button{border:0;border-radius:8px;padding:12px 14px;min-height:52px;font:inherit;font-size:18px;background:var(--blue);color:white;text-align:center;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:1.35}button.secondary{background:var(--secondary);color:var(--ink)}button.danger{background:var(--red)}button:disabled,.button[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}.button-grid button,.button-grid .button{width:100%}button:not(:disabled):hover,.button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #589bb5;outline-offset:3px}#message{font-size:17px;margin:20px 0 0;white-space:pre-line;overflow-wrap:anywhere}.field-groups{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field-group{border-radius:12px;background:var(--sub);padding:20px;min-width:0}.field-group.wide{grid-column:1/-1}.field-group details{margin-top:12px}.field-group details .metrics{margin-top:14px}.placeholder{color:var(--muted);margin:4px 0;grid-column:1/-1}.state{font-size:clamp(30px,5vw,38px);font-weight:550;margin:24px 0 18px}.stats{display:grid;grid-template-columns:1fr auto;gap:14px 16px;margin:0 0 22px;font-size:16px;align-items:baseline}.stats dt{color:var(--muted)}.stats dd{margin:0;text-align:right;font-family:Consolas,"Microsoft JhengHei",monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:55vw}.final-stats{border-top:1px solid var(--line);padding-top:16px;margin:22px 0 8px;font-size:14px}label{display:block;color:var(--muted);margin:19px 0 8px;font-size:16px}input:not([type=checkbox]){display:block;width:100%;min-height:53px;border:1px solid var(--line);border-radius:8px;background:white;padding:10px 14px;font:inherit;font-size:20px;color:var(--ink)}input:disabled{background:#f1f4f4;opacity:.6}.check{display:flex;align-items:center;gap:12px;margin:18px 0}.check input{width:24px;height:24px;accent-color:#147bd1;margin:0}.camper-buttons{margin-top:22px}details summary{cursor:pointer;color:var(--blue);font-weight:600;list-style-position:inside}#history summary{font-size:22px;color:var(--ink)}.account-details{margin-top:18px}.chart{margin:15px 0}.chart canvas{width:100%;height:auto}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}footer{font-size:13px;color:var(--muted);padding:5px 2px 20px}[hidden]{display:none!important}@media(max-width:720px){main{padding:18px 15px}header{padding:8px 0 20px}.eyebrow{font-size:11px;letter-spacing:.03em}.pill{font-size:12px;padding:7px 10px}.header-end{gap:6px}.plain{font-size:13px}nav{gap:8px 16px;font-size:14px}.panel{padding:22px;margin:15px 0}.field-groups{grid-template-columns:1fr}.field-group{padding:18px}.metrics{gap:0 15px}.metric .label{font-size:15px}.metric small{font-size:12px}.metric-hero{gap:10px}.metric-icon{width:46px;height:46px;border-radius:12px}.metric-icon svg{width:28px;height:28px}.stats{gap:12px;font-size:15px}button,.button{font-size:16px;min-height:50px}}@media(max-width:360px){main{padding:12px 10px}.panel{padding:16px}.button-grid{gap:8px}button,.button{font-size:14px}.header-end{align-items:flex-end}h1{font-size:30px}.metric strong{font-size:23px}.main-metrics .metric strong{font-size:32px}}
+
+/* v2.1: native dialog, no external dependency */
+.header-action{background:none;color:var(--blue);padding:3px 8px;min-height:36px;font-size:15px;font-weight:650;border:0;text-decoration:underline;text-underline-offset:3px}.header-action:disabled{pointer-events:auto;cursor:not-allowed}.account-dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);width:min(560px,calc(100% - 30px));max-height:calc(100dvh - 32px);padding:26px;box-shadow:0 18px 65px #172c3540;overflow:auto}.account-dialog::backdrop{background:#1c303b80}.account-dialog .section-head{align-items:center;flex-wrap:nowrap}.account-dialog h2{margin:0}.close-dialog{font-size:14px;min-height:36px;padding:6px 12px;flex-shrink:0}.full-width{display:flex;width:100%;margin-top:12px}.account-message{color:var(--red);font-size:14px;overflow-wrap:anywhere}.account-message:empty{display:none}.account-dialog a:not(.button){color:var(--blue)}@media(max-width:720px){.account-dialog{padding:20px}.header-action{font-size:14px}}
+
+/* v2.1.2: saved VIN remains readable and copyable, but not editable. */
+#vin[readonly]{background:#f0f5f6;color:var(--ink);font-family:Consolas,monospace;letter-spacing:.025em;font-size:clamp(16px,4vw,20px)}
+/* v2.1.3: local vehicle photo gallery */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.vehicle-header{align-items:start;gap:20px}.vehicle-gallery{flex:1;min-width:0;max-width:760px}.gallery-stage{position:relative;overflow:hidden;border-radius:14px;background:#dce5e7;aspect-ratio:16/9;isolation:isolate}.gallery-photo{width:100%;height:100%;display:block;object-fit:contain;background:#dce5e7;animation:gallery-fade .45s ease-out}.gallery-fallback{display:grid;place-content:center;justify-items:center;position:absolute;inset:0;color:var(--muted);font-size:13px}.gallery-fallback img{width:min(100%,520px);height:auto;max-height:100%;object-fit:contain}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);border-radius:50%;width:40px;height:40px;min-height:40px;padding:0;background:#202f36c9;color:white;font-size:32px;line-height:1;z-index:2}.gallery-prev{left:10px}.gallery-next{right:10px}.gallery-controls{display:flex;justify-content:center;align-items:center;gap:14px;min-height:30px}.gallery-dots{display:flex;align-items:center;gap:4px}.gallery-dot{width:30px;min-height:30px;height:30px;padding:0;background:transparent;border-radius:50%}.gallery-dot::after{content:'';width:8px;height:8px;background:#acbcc1;border-radius:50%}.gallery-dot[aria-current=true]::after{background:var(--blue);width:11px;height:11px}.gallery-pause{background:none;color:var(--blue);font-size:12px;min-height:30px;padding:2px 5px}.vehicle-header .header-end{flex-shrink:0}@keyframes gallery-fade{from{opacity:.45}to{opacity:1}}@media(max-width:600px){.vehicle-header{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.vehicle-header .header-end{grid-row:1;flex-direction:row;justify-content:flex-end;align-items:center}.vehicle-gallery{width:100%;grid-row:2}.gallery-stage{aspect-ratio:16/9}.gallery-arrow{width:36px;height:36px;min-height:36px}.gallery-fallback img{max-width:90%}}@media(prefers-reduced-motion:reduce){.gallery-photo{animation:none}}
+
+/* v2.1.5: edge-to-edge photo within the dashboard content width. */
+.vehicle-header{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 15px;align-items:start}
+.vehicle-header .header-end{grid-row:1;grid-column:1;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px}
+.vehicle-gallery{grid-row:2;grid-column:1;max-width:none;width:100%;min-width:0}
+.gallery-stage{width:100%;aspect-ratio:16/9;height:auto;background:#d6d6d6;border-radius:14px}
+.gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#d6d6d6}
+.gallery-fallback img{max-height:130px;width:min(85vw,460px)}
+.gallery-controls{min-height:0}.gallery-controls:has(.gallery-dots:empty):has(.gallery-pause[hidden]){display:none}
+
+@media(max-width:600px){.vehicle-header{gap:8px;padding-bottom:12px}.gallery-stage{width:100%;height:auto;aspect-ratio:16/9}.gallery-arrow{width:34px;height:34px;min-height:34px}.gallery-fallback img{max-height:105px}}
+
+/* v2.1.6: persistent dashboard tabs; no external framework. */
+.dashboard-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;background:#dce5e7;border:1px solid var(--line);border-radius:12px;margin:16px 0 0}
+.dashboard-tabs [role=tab]{width:100%;min-height:48px;padding:10px 5px;font-size:16px;font-weight:650;line-height:1.3;white-space:nowrap;background:transparent;color:var(--blue);border-radius:8px;border:1px solid transparent}
+.dashboard-tabs [role=tab][aria-selected=true]{background:var(--blue);color:#fff;box-shadow:0 1px 3px #20394125}
+.dashboard-tabs [role=tab]:not([aria-selected=true]):hover{background:#f4f8f8;filter:none}
+.dashboard-tabs [role=tab]:focus-visible{outline-offset:1px}
+[role=tabpanel]{margin-top:14px}
+.tab-feedback{font-size:14px;color:var(--muted);padding:10px 14px;background:var(--card);border-left:3px solid var(--blue);border-radius:5px;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:600px){.dashboard-tabs{gap:3px;padding:4px;margin-top:12px}.dashboard-tabs [role=tab]{font-size:clamp(11px,3.4vw,15px);min-height:46px;padding:8px 2px}}
+
+/* v2.1.8: full-width panoramic gallery, compact height, shared account and query status. */
+.vehicle-header {gap:8px;padding-bottom:10px}
+.vehicle-gallery {width:100%;max-width:none;min-width:0;justify-self:stretch;margin:0}
+.gallery-stage {width:100%;height:clamp(220px,36vh,360px);max-height:none;aspect-ratio:auto}
+@supports (height:1svh) {.gallery-stage {height:clamp(220px,36svh,360px)}}
+.gallery-photo {width:100%;height:100%;object-fit:cover;object-position:center}
+.vehicle-header .header-end {position:relative;min-width:0;justify-content:flex-end;z-index:5}
+.account-menu {position:relative;max-width:100%}
+.account-menu .account-trigger {display:flex;align-items:center;gap:9px;list-style:none;background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px;color:var(--ink);font-size:14px;line-height:1.4;max-width:100%}
+.account-trigger::-webkit-details-marker {display:none}
+.account-avatar {display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:var(--secondary);color:var(--blue);font-size:17px}
+#auth {max-width:min(60vw,420px);overflow-wrap:anywhere}
+.account-chevron {color:var(--blue);flex-shrink:0}
+.account-dropdown {position:absolute;right:0;top:calc(100% + 6px);min-width:160px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #20394125;border-radius:10px;padding:5px;z-index:6}
+.account-menu:not([open]) .account-dropdown {display:none}
+.account-dropdown .header-action {width:100%;min-height:42px;text-decoration:none;border-radius:6px;text-align:left;justify-content:flex-start;padding:10px 12px}
+.account-dropdown .header-action:not(:disabled):hover {background:var(--sub)}
+.shared-query {display:flex;justify-content:flex-end;padding:8px 3px 0;min-height:28px}
+.shared-query .meta {font-family:inherit;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px) {.gallery-stage {height:auto;aspect-ratio:16/9}.account-menu .account-trigger {font-size:13px;padding:6px 10px}.shared-query {padding-top:6px}}
+
+/* v2.1.11: genuine read-operation feedback; no fake percent. */
+.read-progress {width:min(500px,calc(100% - 30px));padding:26px}
+.read-progress-body{text-align:center;padding:20px 0 6px;min-height:148px}
+.read-progress-body h3{font-size:23px;color:var(--ink);margin:14px 0 7px}
+.read-progress-body p{font-size:15px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+.read-progress-icon{display:grid;place-items:center;margin:0 auto;width:52px;height:52px;border-radius:50%;border:4px solid #dce5e7;border-top-color:var(--blue);animation:read-spin 1s linear infinite}
+.read-progress-icon[data-state="success"],.read-progress-icon[data-state="failed"],.read-progress-icon[data-state="unknown"]{animation:none;border:0;background:var(--sub);font-size:30px;font-weight:700;color:var(--blue)}
+.read-progress-icon[data-state="success"]{color:#24754d;background:#e6f4eb}.read-progress-icon[data-state="failed"]{color:var(--red);background:#fae9e8}.read-progress-icon[data-state="unknown"]{color:#8b651a;background:#fff4db}
+.read-progress-track{margin:10px 0 20px}.read-progress-track:has(progress[hidden]){display:none}.read-progress-track progress{width:100%;height:8px;display:block;accent-color:var(--blue)}
+.read-progress-meta{font-size:14px;padding-top:8px;margin-bottom:12px}.read-progress-meta dd{max-width:220px}
+.read-progress-actions{grid-template-columns:1fr 1fr;margin-top:16px}.read-progress-actions #readProgressDone{grid-column:1/-1}
+@keyframes read-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.read-progress{padding:20px}.read-progress-body h3{font-size:21px}.read-progress-meta dd{max-width:50vw}}
+@media(prefers-reduced-motion:reduce){.read-progress-icon{animation:none}}
+
+/* v2.1.13 — professional, accessible palettes. Theme changes are visual only. */
+:root,:root[data-theme="white"]{
+ color-scheme:light;--paper:#f5f6f8;--card:#fff;--sub:#f7f8fa;--ink:#19212b;--muted:#536171;--line:#d9dfe6;--blue:#245b78;--primary:#245b78;--on-primary:#fff;--secondary:#e9edf2;--red:#a32939;--field:#fff;--focus:#286b9c;--success:#216844;--success-bg:#e5f4eb;--error-bg:#fce9ec;--warning:#805812;--warning-bg:#fff3d9;--shade:0 3px 14px #18283d08;--radius:14px;
+}
+:root:is([data-theme="dark"],[data-theme="cockpit"]){
+ color-scheme:dark;--paper:#0f141c;--card:#191f29;--sub:#202a36;--ink:#edf3fa;--muted:#acbbcc;--line:#3c4959;--blue:#8ac9ef;--primary:#285b78;--on-primary:#fff;--secondary:#293746;--red:#a72b40;--field:#121923;--focus:#8ac9ef;--success:#8fe0af;--success-bg:#18382b;--error-bg:#48242b;--warning:#f2cd83;--warning-bg:#42341e;--shade:0 4px 16px #0003;
+}
+:root[data-theme="racing"]{
+ color-scheme:dark;--paper:#101114;--card:#1b1c20;--sub:#23262b;--ink:#f4f5f7;--muted:#bbc0ca;--line:#45474e;--blue:#ff8a94;--primary:#bc233b;--on-primary:#fff;--secondary:#30333a;--red:#981c30;--field:#141519;--focus:#ffb6be;--success:#8fe0af;--success-bg:#19382b;--error-bg:#472129;--warning:#f5cd86;--warning-bg:#42341e;--shade:0 5px 20px #0005;--radius:8px;
+}
+body{background:var(--paper);color:var(--ink)}
+.panel{border:1px solid var(--line);box-shadow:var(--shade)}
+.accented{border-top:4px solid var(--blue)}
+button,.button{background:var(--primary);color:var(--on-primary);font-weight:600}
+button.secondary{background:var(--secondary);color:var(--ink)}
+button.danger{background:var(--red);color:#fff}
+:focus-visible{outline-color:var(--focus)}
+input:not([type=checkbox]){background:var(--field);color:var(--ink)}
+input:disabled,#vin[readonly]{background:var(--sub);color:var(--ink)}
+.check input,.read-progress-track progress{accent-color:var(--primary)}
+.notice{background:var(--sub)}
+.account-dialog{box-shadow:0 18px 65px #0006}
+.account-dialog::backdrop{background:#080d16a8}
+.account-message{color:var(--blue)}
+.account-menu .account-trigger,.account-dropdown{background:var(--card);color:var(--ink);box-shadow:var(--shade)}
+.account-dropdown{min-width:220px;padding:8px;box-shadow:0 10px 36px #0003}
+.account-dropdown .header-action{color:var(--blue);background:transparent;border-top:1px solid var(--line);border-radius:0 0 6px 6px;margin-top:5px}
+.theme-heading{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.07em;padding:4px 9px 7px}
+.theme-choice{width:100%;display:grid;grid-template-columns:28px 1fr 18px;align-items:center;gap:10px;text-align:left;color:var(--ink);background:transparent;font-size:14px;min-height:46px;padding:7px 9px;border:1px solid transparent;border-radius:7px}
+.theme-choice small{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.2}
+.theme-choice[aria-pressed="true"]{background:var(--sub);border-color:var(--line)}
+.theme-choice:hover{background:var(--secondary);filter:none!important}
+.theme-check{visibility:hidden;color:var(--blue);font-size:17px}.theme-choice[aria-pressed="true"] .theme-check{visibility:visible}
+.theme-swatch{width:28px;height:28px;border-radius:6px;border:1px solid #808995;display:block}
+.swatch-dark{background:linear-gradient(135deg,#10141b 65%,#8ac9ef 65%)}
+.swatch-white{background:linear-gradient(135deg,#fff 65%,#245b78 65%)}
+.swatch-racing{background:linear-gradient(135deg,#16171b 65%,#d62740 65%)}
+.dashboard-tabs{background:var(--secondary)}
+.dashboard-tabs [role=tab]{color:var(--ink)}
+.dashboard-tabs [role=tab][aria-selected=true]{background:var(--primary);color:var(--on-primary);box-shadow:var(--shade)}
+.dashboard-tabs [role=tab]:not([aria-selected=true]):hover{background:var(--card)}
+.gallery-stage,.gallery-photo{background:var(--sub)}
+.gallery-dot{background:transparent}.gallery-dot::after{background:var(--muted)}.gallery-dot[aria-current=true]::after{background:var(--blue)}
+.gallery-pause,.gallery-controls button.gallery-pause{background:none;color:var(--blue)}
+.gallery-arrow{background:#10151ac9;color:#fff}
+.read-progress-icon{border-color:var(--line);border-top-color:var(--blue)}
+.read-progress-icon[data-state="success"]{color:var(--success);background:var(--success-bg)}
+.read-progress-icon[data-state="failed"]{color:var(--ink);background:var(--error-bg)}
+.read-progress-icon[data-state="unknown"]{color:var(--warning);background:var(--warning-bg)}
+.tablewrap th{background:var(--sub);color:var(--muted)}
+:root[data-theme="racing"] .vehicle-header{border-bottom:2px solid #bc233b}
+:root[data-theme="racing"] .panel{border-top:3px solid #bc233b}
+:root[data-theme="racing"] .gallery-stage{border-radius:var(--radius)}
+:root[data-theme="racing"] .metric strong,:root[data-theme="racing"] .stats dd{font-weight:750;font-style:italic;letter-spacing:.01em}
+:root[data-theme="racing"] .dashboard-tabs{border-radius:8px}
+:root[data-theme="racing"] .state{border-left:4px solid #bc233b;padding-left:12px}
+@media(max-width:360px){.account-dropdown{min-width:200px}}
+:root,:root[data-theme="white"]{--error-text:#a32939}
+:root:is([data-theme="dark"],[data-theme="cockpit"]),:root[data-theme="racing"]{--error-text:#ffabb3}
+.account-message,.read-progress-icon[data-state="failed"]{color:var(--error-text)}
+
+/* v2.1.14 — read-only access overview, theme-aware semantic colors. */
+:root{--access-body:#cbd4de;--access-edge:#9aa9b8;--access-outline:#738091;--access-tire:#3e4957;--access-glass:#778b9e;--access-open:#a32939;--access-open-bg:#f7dce1;--access-ok:#216844;--access-ok-bg:#d6eade;--access-warn:#805812;--access-warn-bg:#faebcb;--access-unknown:#536171;--access-unknown-bg:#dce2e9}
+:root:is([data-theme="dark"],[data-theme="cockpit"]),:root[data-theme="racing"]{--access-body:#606c7c;--access-edge:#404853;--access-outline:#a3aebc;--access-tire:#101216;--access-glass:#263849;--access-open:#ffabb3;--access-open-bg:#71313c;--access-ok:#8fe0af;--access-ok-bg:#29543d;--access-warn:#f5cd86;--access-warn-bg:#655024;--access-unknown:#bbc5d3;--access-unknown-bg:#414a56}
+.access-overview{display:grid;gap:12px;min-width:0}.access-lock{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}.access-lock-note{color:var(--muted);font-size:12px;margin:0;text-align:right;max-width:45%}.access-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,220px) minmax(0,1fr);grid-template-areas:'front front front' 'left car right' 'rear rear rear';align-items:center;gap:10px 18px;max-width:720px;width:100%;margin:0 auto}.access-front{grid-area:front}.access-rear{grid-area:rear}.access-end{justify-self:center;width:min(100%,250px)}.access-end .access-item{text-align:center}.access-side{display:grid;grid-template-rows:1fr 1fr;gap:15px;align-self:stretch;align-content:center;padding-block:14px;min-width:0}.access-left{grid-area:left}.access-right{grid-area:right}.access-side-card{display:grid;align-content:center;gap:8px;min-width:0}.access-side-title{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}.access-car{grid-area:car;min-width:0;align-self:center}.access-car svg{display:block;width:100%;height:auto;max-height:410px}.access-item{padding:9px 11px;border:1px solid var(--line);border-left:3px solid var(--access-color);border-radius:8px;min-width:0;background:var(--card);display:grid;gap:2px}.access-item-head{display:flex;align-items:center;gap:6px;min-width:0}.access-item-icon{display:grid;place-items:center;width:18px;height:18px;color:var(--access-color);flex:none}.access-item-icon svg{width:18px;height:18px;display:block}.access-item-label{color:var(--muted);font-size:12px}.access-value{color:var(--access-color);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.access-time{font-size:10px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}.access-lock .access-item{border:0;background:transparent;padding:0}.access-roof{max-width:250px;width:100%;margin:0 auto;text-align:center}.access-item[data-state="ok"],.access-legend-item[data-state="ok"],.state-ok{--access-color:var(--access-ok);--access-fill:var(--access-ok-bg)}.access-item[data-state="open"],.access-legend-item[data-state="open"],.state-open{--access-color:var(--access-open);--access-fill:var(--access-open-bg)}.access-item[data-state="warn"],.access-legend-item[data-state="warn"],.state-warn{--access-color:var(--access-warn);--access-fill:var(--access-warn-bg)}.access-item[data-state="unknown"],.access-legend-item[data-state="unknown"],.state-unknown{--access-color:var(--access-unknown);--access-fill:var(--access-unknown-bg)}.access-part{fill:var(--access-fill);stroke:var(--access-color);stroke-width:2;stroke-linejoin:round}.access-part.state-open{stroke-width:3}.access-part.state-unknown{stroke-dasharray:3 2}.access-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 16px}.access-legend-item{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}.access-legend-item::before{content:'';width:10px;height:10px;background:var(--access-fill);border:1px solid var(--access-color);border-radius:3px}.access-footnote{font-size:12px;color:var(--muted);text-align:center;margin:0}.access-overview+details{border-top:1px solid var(--line);padding-top:14px}.access-lock .access-value{font-size:20px}
+.light-overview{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}.light-title{margin:0;font-size:18px}.light-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px) minmax(0,1fr);gap:16px;align-items:center}.light-item{height:100%;align-content:center}.light-car{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%, transparent),var(--card));border:1px solid var(--line);border-radius:14px;padding:8px 10px}.light-car svg{display:block;width:100%;height:auto}.light-legend{justify-content:center}
+@media(max-width:600px){.access-layout{grid-template-columns:minmax(0,1fr) minmax(76px,28%) minmax(0,1fr);gap:8px 6px}.access-side{gap:10px;padding-block:0}.access-side-card{gap:5px}.access-item{padding:6px 5px;gap:2px}.access-item-head{gap:4px}.access-item-icon{width:14px;height:14px}.access-item-icon svg{width:14px;height:14px}.access-item-label{font-size:11px}.access-value{font-size:12px}.access-time{font-size:10px}.access-side-title{font-size:11px}.access-lock{padding:10px;gap:6px}.access-lock .access-value{font-size:17px}.access-lock-note{font-size:11px}.access-end,.access-roof{max-width:180px}.access-legend{gap:4px 9px}.access-legend-item{font-size:11px}.light-layout{grid-template-columns:1fr;gap:10px}.light-title{font-size:16px}.light-car{order:-1}}
+
+
+/* v2.1.15 — charging overview with vehicle + charger illustration. */
+:root{--charge-body:#cfd7e0;--charge-body-edge:#a3b0bf;--charge-outline:#6d7c8e;--charge-wheel:#1b2027;--charge-rim:#e7edf2;--charge-glass:#4f677e;--charge-pile:#dde5ea;--charge-screen:#f7fbfd;--charge-cable:#3b5f76;--charge-pins:#263d4d;--charge-live:#1da36d;--charge-live-soft:#d8f2e7;--charge-battery:#4cae6a;--charge-battery-text:#152028}
+:root:is([data-theme="dark"],[data-theme="cockpit"]),:root[data-theme="racing"]{--charge-body:#606b78;--charge-body-edge:#404854;--charge-outline:#bac4d0;--charge-wheel:#06080b;--charge-rim:#d6e1ea;--charge-glass:#274259;--charge-pile:#2c333d;--charge-screen:#1d252e;--charge-cable:#85bfd8;--charge-pins:#d4f0ff;--charge-live:#79f0b7;--charge-live-soft:#1d523a;--charge-battery:#69df9a;--charge-battery-text:#07110d}
+.energy-overview{display:grid;gap:14px;min-width:0}.energy-state{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}.energy-state-title{font-size:15px;font-weight:700;color:var(--ink)}.energy-state-text{font-size:13px;color:var(--muted)}.energy-state::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--access-unknown);box-shadow:0 0 0 5px color-mix(in srgb,var(--access-unknown) 20%, transparent)}.energy-state[data-state="active"]::after{background:var(--charge-live);box-shadow:0 0 0 7px color-mix(in srgb,var(--charge-live) 22%, transparent);animation:chargePulse 1.4s ease-in-out infinite}.energy-state[data-state="connected"]::after{background:var(--blue);box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 18%, transparent)}.energy-layout{display:grid;grid-template-columns:minmax(170px,1fr) minmax(240px,2fr) minmax(170px,1fr);align-items:center;gap:16px}.energy-side{display:grid;gap:12px;align-content:center}.energy-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:3px;min-width:0}.energy-item.energy-featured{border-top:3px solid var(--blue);padding-top:10px}.energy-item-label{font-size:12px;color:var(--muted);letter-spacing:.04em}.energy-value{font-size:22px;line-height:1.3;overflow-wrap:anywhere}.energy-time{font-size:11px;color:var(--muted);line-height:1.35}.energy-hero{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 95%, transparent),var(--card));border:1px solid var(--line);border-radius:16px;padding:8px 10px;min-width:0}.energy-hero svg{display:block;width:100%;height:auto}.charge-battery-fill{transition:width .45s ease}.charge-flow{animation:chargeFlow 1.8s linear infinite}.charge-bolt{animation:chargeBlink 1.1s ease-in-out infinite}.charge-pulse{animation:chargeTravel 1.5s linear infinite}.pulse-2{animation-delay:.22s}.pulse-3{animation-delay:.44s}.energy-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:center}.energy-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;background:var(--secondary);color:var(--ink)}.energy-chip::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--access-unknown)}.energy-chip.charging{background:var(--charge-live-soft);color:var(--charge-live)}.energy-chip.charging::before{background:var(--charge-live);box-shadow:0 0 0 5px color-mix(in srgb,var(--charge-live) 16%, transparent)}.energy-chip.connected::before{background:var(--blue)}.energy-hint{font-size:12px;color:var(--muted)}
+@keyframes chargePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.78}}
+@keyframes chargeBlink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes chargeFlow{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+@keyframes chargeTravel{0%{opacity:.08;transform:translateX(0)}50%{opacity:1}100%{opacity:.08;transform:translateX(28px)}}
+@media(max-width:780px){.energy-layout{grid-template-columns:1fr;gap:12px}.energy-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.energy-hero{order:-1}.energy-state{align-items:flex-start;flex-direction:column}.energy-state::after{align-self:flex-end;margin-top:-28px}.energy-legend{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.energy-side{grid-template-columns:1fr}.energy-value{font-size:20px}.energy-hero{padding:6px}.energy-item{padding:10px 12px}}
+
+
+/* v2.1.16 — icon-based charging overview */
+:root{--charge-panel:#f4f8fb;--charge-line:#21a56f;--charge-accent:#2d6680;--charge-car:#d9e2ea;--charge-car-stroke:#6f7f91;--charge-glass2:#56708a;--charge-wheel2:#1f252d;--charge-core2:#f2f6f9;--charge-charger:#d7e0e8;--charge-charger-stroke:#6f8294;--charge-screen2:#fefefe;--charge-slot:#7d8a98}
+:root:is([data-theme="dark"],[data-theme="cockpit"]),:root[data-theme="racing"]{--charge-panel:#1c232b;--charge-line:#6ceab0;--charge-accent:#8cc4dc;--charge-car:#697582;--charge-car-stroke:#ced7e0;--charge-glass2:#2f495f;--charge-wheel2:#080a0d;--charge-core2:#d7dee5;--charge-charger:#54606d;--charge-charger-stroke:#d0d9e1;--charge-screen2:#f8fbfd;--charge-slot:#b3bfca}
+.energy-hero-icons{padding:10px 12px;background:linear-gradient(180deg,var(--charge-panel),color-mix(in srgb,var(--card) 88%, var(--charge-panel)));}
+.energy-hero-icons .energy-icon-backdrop{fill:color-mix(in srgb,var(--card) 86%, transparent);stroke:var(--line);stroke-width:1.5}.energy-hero-icons .charger-backdrop{fill:color-mix(in srgb,var(--sub) 92%, transparent)}
+.energy-hero-icons .car-shell{fill:var(--charge-car);stroke:var(--charge-car-stroke);stroke-width:4;stroke-linejoin:round}.energy-hero-icons .car-window{fill:var(--charge-glass2)}.energy-hero-icons .car-detail{stroke:var(--charge-car-stroke);stroke-width:4;stroke-linecap:round;fill:none}.energy-hero-icons .car-wheel{fill:var(--charge-wheel2)}.energy-hero-icons .car-wheel-core{fill:var(--charge-core2)}
+.energy-hero-icons .charger-body{fill:var(--charge-charger);stroke:var(--charge-charger-stroke);stroke-width:4}.energy-hero-icons .charger-screen{fill:var(--charge-screen2)}.energy-hero-icons .charger-bolt{fill:var(--charge-line)}.energy-hero-icons .charger-slot{fill:var(--charge-slot)}.energy-hero-icons .charge-cable{fill:none;stroke:var(--charge-accent);stroke-width:7;stroke-linecap:round}.energy-hero-icons .charge-plug{fill:var(--charge-accent)}.energy-hero-icons .charge-pin{fill:var(--charge-screen2)}
+.energy-hero-icons .charge-line-base{stroke:color-mix(in srgb,var(--charge-accent) 28%, transparent);stroke-width:8;stroke-linecap:round}.energy-hero-icons .charge-line-live{stroke:url(#chargeLineGradient);stroke-width:10;stroke-linecap:round;animation:chargeFlow 1.7s linear infinite}.energy-hero-icons .charge-dot{fill:var(--charge-line);animation:chargeTravel 1.5s linear infinite}.energy-hero-icons .dot-2{animation-delay:.24s}.energy-hero-icons .dot-3{animation-delay:.48s}
+.energy-hero-icons .battery-shell{fill:none;stroke:var(--charge-car-stroke);stroke-width:2}.energy-hero-icons .battery-tip{fill:var(--charge-car-stroke)}.energy-hero-icons .battery-fill{fill:var(--charge-battery)}.energy-hero-icons .battery-text{font-size:11px;font-weight:700;fill:var(--charge-battery-text)}.energy-hero-icons .icon-caption{font-size:12px;fill:var(--muted)}
+@media(max-width:780px){.energy-hero-icons svg{max-height:260px}}
+
+/* v2.1.17 — Q6-inspired side elevation, battery and cable. */
+.energy-hero-icons .side-caption{fill:var(--muted);font-size:14px;font-weight:600;letter-spacing:.035em}
+.energy-hero-icons .side-battery-label{fill:var(--ink);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.energy-hero-icons .side-cable{fill:none;stroke:var(--charge-accent);stroke-width:5;stroke-linecap:round}
+.energy-hero-icons .side-cable-flow{fill:none;stroke:var(--charge-line);stroke-width:3;stroke-linecap:round;opacity:0}
+.energy-hero-icons .side-cable-flow.is-active{opacity:1;stroke-dasharray:5 13;animation:sideChargeFlow 1s linear infinite}
+@keyframes sideChargeFlow{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.energy-overview *,.energy-overview *::after{animation:none!important;transition:none!important}}
+
+/* v2.1.18 trip history */
+.dashboard-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.trip-filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}.trip-filters label{margin:0 0 4px;font-size:13px}.trip-filters input,.trip-filters select,.trip-tools select{width:100%;min-width:0;min-height:44px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.trip-filters button,.trip-tools button,.trip-pages button{min-height:44px;font-size:14px}.trip-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.trip-summary>div{display:grid;gap:8px;min-width:0;padding:16px;background:var(--sub);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--radius)}.trip-summary span{font-size:13px;color:var(--muted)}.trip-summary strong{font-size:clamp(18px,2.5vw,28px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.3}.trip-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 26px}.trip-charts article{min-width:0;background:var(--sub);border:1px solid var(--line);border-radius:var(--radius);padding:14px}.trip-charts h3{font-size:16px;margin:0 0 6px}.trip-chart svg{display:block;width:100%;height:auto}.trip-chart text{fill:var(--muted);font-size:11px}.trip-chart .chart-grid{stroke:var(--line);stroke-width:1}.trip-chart .chart-value{fill:var(--blue)}.trip-chart .chart-series{stroke:var(--blue);stroke-width:2;fill:none}.trip-table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.trip-table-head h3{margin:0}.trip-tools{display:flex;align-items:center;gap:8px}.trip-tools select{width:auto}.trip-table .trip-sort{font:inherit;min-height:0;padding:0;color:var(--ink);background:transparent;text-align:left}.trip-table td{font-variant-numeric:tabular-nums}.trip-pages{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0}.trip-pages .note{margin:0}.trip-filters input{color-scheme:inherit}
+@media(max-width:720px){.trip-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trip-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.trip-charts{grid-template-columns:1fr}.dashboard-tabs [role=tab]{white-space:normal;font-size:clamp(10px,2.8vw,14px);padding:5px 2px}.trip-summary>div{padding:12px}.trip-tools{width:100%}.trip-tools select{flex:1}}
+
+.trip-cost{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;align-items:center;background:var(--sub);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:12px 0}.trip-cost label,.trip-cost span{font-size:12px;color:var(--muted);margin:0 0 5px}.trip-cost input{min-height:42px;font-size:14px;background:var(--card);color:var(--ink)}.trip-cost span{display:block}.trip-cost strong{font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}@media(max-width:600px){.trip-cost{grid-template-columns:1fr 1fr}.trip-cost>div:first-child{grid-column:1/-1}}
+
+/* v2.1.19 — independent short/long statistics and optional map */
+.trip-kind-row{display:flex;align-items:center;gap:12px;margin:18px 0 8px}.trip-kind-row label{margin:0;font-size:14px}.trip-kind-row select{min-height:44px;min-width:150px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:8px 12px}.trip-summary{grid-template-columns:repeat(3,minmax(0,1fr))}#tripLongDelta{margin:22px 0}#tripLongDelta .trip-summary{grid-template-columns:repeat(4,minmax(0,1fr))}#tripLongDelta h3{margin-bottom:10px}.parking-map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.parking-map-actions .button,.parking-map-actions button{font-size:14px;min-height:44px}.parking-map-dialog{width:min(760px,calc(100% - 30px));max-width:760px}.parking-map-dialog iframe{display:block;width:100%;height:clamp(260px,52vh,480px);border:0;border-radius:12px;background:var(--sub)}.parking-map-note{color:var(--muted);font-size:13px;margin:10px 0}.parking-map-actions .secondary{background:var(--secondary);color:var(--ink)}
+@media(max-width:720px){.trip-summary,#tripLongDelta .trip-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.trip-kind-row{flex-wrap:wrap}.parking-map-actions>*{flex:1 1 150px}}
+
+/* v2.1.20 parking and charging station tab */
+.dashboard-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.dashboard-tabs [role=tab]{white-space:normal}.parking-kicker{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}.parking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.parking-card{background:var(--sub);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}.parking-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.parking-card-head h3{margin:0;font-size:19px;color:var(--ink)}.parking-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--secondary);color:var(--blue);font-size:19px;font-weight:750;flex:none}.parking-frame{min-width:0;flex:1;display:flex}.parking-frame iframe{display:block;width:100%;height:clamp(300px,48vh,460px);border:1px solid var(--line);border-radius:10px;background:var(--card)}.parking-card .button{font-size:14px;min-height:44px;margin-top:auto;background:var(--secondary);color:var(--ink)}.parking-search-tools{display:flex;align-items:center;gap:10px}.parking-search-tools label{font-size:13px;margin:0;white-space:nowrap}.parking-search-tools select{flex:1;min-width:0;min-height:36px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:5px 8px}.parking-more{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.parking-more .metrics{margin-top:12px}.parking-map-note{font-size:14px}.parking-grid .parking-card:first-child .parking-frame{margin-top:48px}
+@media(max-width:720px){.dashboard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-tabs [role=tab]{font-size:13px}.parking-grid{grid-template-columns:1fr;gap:12px}.parking-card{padding:12px}.parking-grid .parking-card:first-child .parking-frame{margin-top:0}.parking-frame iframe{height:330px}.parking-card-head h3{font-size:17px}}
+
+/* v2.1.21 — compact detail view and read-only setting icons. */
+#message:empty,#opInfo:empty{display:none}#guard .snapshot-meta{border-top:1px solid var(--line);padding-top:12px;margin-top:18px;font-size:13px}#guard .snapshot-meta summary{font-size:13px;color:var(--muted);font-weight:500}#guard .snapshot-meta .note{margin-bottom:0}
+.settings-overview{display:grid;gap:18px;min-width:0}.settings-category-title{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:650;margin:0 0 8px}.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.setting-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;min-width:0;--setting-tone:var(--muted);--setting-bg:var(--secondary)}.setting-card[data-state="enabled"]{--setting-tone:var(--success);--setting-bg:var(--success-bg)}.setting-card[data-state="value"]{--setting-tone:var(--blue);--setting-bg:var(--secondary)}.setting-icon{display:grid;place-items:center;width:42px;height:42px;background:var(--setting-bg);color:var(--setting-tone);border-radius:10px}.setting-icon svg{width:26px;height:26px;display:block}.setting-body{display:grid;gap:5px;min-width:0}.setting-label{font-size:13px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}.setting-value{font-size:17px;color:var(--setting-tone);line-height:1.35;font-weight:700;overflow-wrap:anywhere}.setting-meta{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:7px}.settings-note{font-size:12px;color:var(--muted);margin:0}.setting-card[data-state="unknown"] .setting-icon{opacity:.75}:root[data-theme="racing"] .setting-icon{border-radius:5px}
+@media(max-width:780px){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.setting-card{padding:10px;grid-template-columns:34px minmax(0,1fr);gap:6px 8px}.setting-icon{width:34px;height:34px}.setting-icon svg{width:22px;height:22px}.setting-value{font-size:15px}}@media(max-width:380px){.setting-card{grid-template-columns:1fr}.setting-icon{width:32px;height:32px}.setting-label{font-size:12px}.setting-meta{font-size:10px}}
+
+/* v2.1.22 — settings on vehicle tab; latest trip memories on trips tab. */
+.vehicle-functions{margin-top:24px;border:1px solid var(--line)}.vehicle-functions h3{margin-bottom:14px}.trip-latest{margin:18px 0 22px}.trip-latest h3{margin:0 0 6px}.trip-latest>.note{margin:4px 0 12px}.trip-latest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.trip-latest-card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--sub);padding:12px 15px}.trip-latest-card summary{font-size:15px;color:var(--ink)}.trip-latest-card .metrics{margin-top:12px;gap:0 12px}.trip-latest-card .metric strong{font-size:clamp(17px,2vw,23px)}.trip-latest-card .metric .label{font-size:13px}.trip-latest-card .metric small{font-size:11px}.trip-latest-card .placeholder{font-size:13px}.vehicle-functions .placeholder{font-size:14px}
+@media(max-width:720px){.trip-latest-grid{grid-template-columns:1fr}.vehicle-functions{margin-top:16px;padding:12px}.trip-latest-card{padding:12px}.vehicle-functions .settings-grid{gap:8px}}
+
+/* v2.1.23 — climate and maintenance icon cards on vehicle tab. */
+.vehicle-telemetry{display:grid;gap:16px;margin-top:24px;min-width:0}.vehicle-telemetry-section{border:1px solid var(--line)}.vehicle-telemetry-section h3{margin-bottom:14px}.telemetry-card .setting-value{font-size:clamp(17px,2.6vw,25px);font-variant-numeric:tabular-nums}.telemetry-card[data-state="disabled"] .setting-value{color:var(--muted)}.vehicle-telemetry-section .placeholder{font-size:14px}
+@media(max-width:720px){.vehicle-telemetry{margin-top:16px;gap:12px}.vehicle-telemetry-section{padding:12px}.telemetry-grid{gap:8px}.telemetry-card .setting-value{font-size:17px}}
+/* v2.1.25: local diagnostics, theme-aware */
+.dashboard-tabs{grid-template-columns:repeat(7,minmax(0,1fr))}.diag-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 22px}.diag-stat,.diag-job{border:1px solid var(--line);background:var(--sub);border-radius:10px;padding:12px;min-width:0}.diag-stat small,.diag-job small{display:block;color:var(--muted);font-size:12px}.diag-stat strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.diag-jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:22px}.diag-job{border-left:3px solid var(--access-unknown);overflow-wrap:anywhere}.diag-job[data-result="returned"]{border-left-color:var(--access-ok)}.diag-job[data-result="partial_error"]{border-left-color:var(--access-warn)}.diag-job strong{font-size:13px}.diag-tools{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,2fr);gap:8px;align-items:center}.diag-tools label{margin:0;font-size:13px}.diag-tools select,.diag-tools input{min-width:0;min-height:38px;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}.diag-fields{max-height:420px;overflow:auto}.diag-fields td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:140px;font-family:Consolas,monospace}.diag-fields th{position:sticky;top:0;background:var(--card)}#diagRequests td{white-space:pre-line;overflow-wrap:anywhere}#diagRequests td:last-child{min-width:145px}.diag-raw{margin:18px 0;border:1px solid var(--line);padding:12px;border-radius:10px}.diag-raw pre{overflow:auto;max-height:450px;font:12px/1.6 Consolas,monospace;color:var(--ink);background:var(--sub);padding:10px}#diagnostics h3{margin:20px 0 10px}#diagReload,#diagExport{font-size:14px;min-height:42px}
+@media(max-width:720px){.dashboard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.diag-summary,.diag-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.diag-tools{grid-template-columns:auto minmax(0,1fr)}.diag-stat strong{font-size:20px}}
+/* v2.2.0 — health, charge analytics, control center */
+.dashboard-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.dashboard-tabs [role=tab]{white-space:normal}.insight-grid,.charge-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.insight-card{display:grid;gap:7px;align-content:start;border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--sub);min-width:0;overflow-wrap:anywhere}.insight-card small{color:var(--muted);font-size:13px}.insight-value{font-size:clamp(18px,2.6vw,27px);line-height:1.4;font-variant-numeric:tabular-nums}.insight-card h3{margin:0 0 5px}.insight-card button{font-size:14px;min-height:40px}.charge-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:10px}.charge-filters label{margin:0;font-size:13px}.charge-filters input{min-width:0;font-size:15px}.insight-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.insight-charts article{min-width:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--sub)}.insight-charts h3{font-size:17px;margin:0}.insight-charts svg{width:100%;height:auto;display:block}.insight-gridline{stroke:var(--line);stroke-width:1}.insight-axis{font-size:11px;fill:var(--muted)}.insight-curve{stroke:var(--blue);stroke-width:2.5}.insight-dot{fill:var(--blue)}.insight-scroll{max-height:420px}.charge-port-led{fill:#89939e;stroke:#344251;stroke-width:1.2}.charge-port-led.led-green{fill:#37d888}.charge-port-led.led-red{fill:#f04455}.charge-port-led.led-white{fill:#fff}.charge-port-led.led-yellow{fill:#f0c246}.charge-port-led.led-blue{fill:#42a6ff}.charge-port-led.led-off{fill:#333b43}.charge-port-led.led-active{animation:portPulse 1.3s ease-in-out infinite}@keyframes portPulse{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.charge-port-led.led-active{animation:none}}#health table td{white-space:normal;overflow-wrap:anywhere}#health h3,#charges h3,#controls h3{margin-top:18px}#controls .insight-card h3{margin-top:0}
+@media(max-width:720px){.dashboard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.insight-grid,.charge-extra-grid,.charge-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-charts{grid-template-columns:1fr}.insight-card{padding:12px}.charge-filters input{font-size:14px}}
+@media(min-width:721px){#chargeStats{grid-template-columns:repeat(4,minmax(0,1fr))}#controls>div.insight-grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* v2.2.1 — unified controls and fixed shortcut rail. */
+.dashboard-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1000px){.dashboard-tabs{grid-template-columns:repeat(9,minmax(0,1fr))}.dashboard-tabs [role=tab]{font-size:clamp(11px,1.1vw,15px);padding-inline:4px}}
+.remote-permissions{margin-top:16px;border:1px solid var(--line)}.remote-permissions .insight-grid{margin-bottom:0}.remote-pending{margin-top:20px;border:1px solid var(--line);padding:14px;border-radius:var(--radius);background:var(--sub)}.remote-pending .note{margin-bottom:0}
+.quick-rail{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:grid;gap:8px;width:82px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #0002}.quick-actions{display:grid;gap:7px}.quick-rail button{width:100%;min-width:0;min-height:64px;display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;padding:7px 3px;border-radius:10px;font-size:11px;line-height:1.25;white-space:normal;font-weight:650;background:var(--sub);color:var(--ink);border:1px solid var(--line)}.quick-rail button svg{width:24px;height:24px;flex:none;color:var(--blue)}.quick-rail .quick-climate[data-state="off"] svg{color:var(--success)}.quick-rail .quick-climate[data-state="on"] svg{color:var(--error-text)}.quick-rail button:disabled{opacity:.45;cursor:not-allowed;pointer-events:auto}.quick-rail button:not(:disabled):hover{background:var(--secondary);filter:none}.quick-rail .quick-toggle{display:none}.quick-feedback{position:fixed;z-index:41;right:106px;bottom:max(18px,env(safe-area-inset-bottom));max-width:min(370px,calc(100vw - 126px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;font-size:13px;box-shadow:0 5px 25px #0003;overflow-wrap:anywhere}
+@media(min-width:721px){body{padding-right:94px}}@media(min-width:1280px){body{padding-right:0}}
+@media(max-width:720px){.quick-rail{top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;right:max(8px,env(safe-area-inset-right));width:68px;padding:5px;border-radius:13px}.quick-rail button{min-height:54px;font-size:10px}.quick-rail .quick-toggle{display:flex;min-height:48px;background:var(--secondary)}.quick-rail .quick-actions{display:none}.quick-rail[data-expanded="true"] .quick-actions{display:grid;order:-1}.quick-feedback{right:86px;max-width:calc(100vw - 100px);bottom:12px}main{padding-bottom:86px}}
+@media(max-height:420px){.quick-rail{max-height:calc(100dvh - 20px);overflow:auto}}
+:root[data-theme="racing"] .quick-rail,:root[data-theme="racing"] .quick-rail button{border-radius:6px}
+
+/* v2.2.2 — reserve a dedicated desktop gutter and anchor the shortcuts beside the dashboard. */
+@media (min-width:721px){
+ body{padding-right:112px}
+ .quick-rail{right:max(30px,calc((100% - 1092px) / 2),env(safe-area-inset-right));top:clamp(22px,14vh,140px);transform:none;width:92px;padding:6px;gap:0;max-height:calc(100dvh - clamp(22px,14vh,140px) - 12px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .quick-rail .quick-actions{display:grid;gap:10px}
+ .quick-rail .quick-toggle{display:none}
+ .quick-rail button{min-height:82px;font-size:12px;gap:7px;padding:9px 3px}
+ .quick-rail button svg{width:29px;height:29px}
+ .quick-feedback{right:max(134px,calc((100% - 1092px) / 2 + 104px));max-width:min(370px,calc(100vw - 154px))}
+}
+@media (min-width:721px) and (max-height:540px){.quick-rail{top:12px;max-height:calc(100dvh - 24px)}.quick-rail button{min-height:58px;gap:3px}.quick-rail button svg{width:22px;height:22px}.quick-rail .quick-actions{gap:5px}}
+@media (max-width:720px) and (max-height:420px){.quick-rail{max-height:calc(100dvh - 24px)}}
+
+/* v2.2.3 — record dropdown; retain all nine existing panels. */
+.dashboard-tabs{overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}
+.records-dropdown{position:relative;min-width:0;display:flex}
+.dashboard-tabs .records-toggle{width:100%;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-size:16px;font-weight:650;line-height:1.3;background:transparent;color:var(--ink);border-radius:8px;border:1px solid transparent}
+.records-toggle svg{flex:none;transition:transform .15s ease}.records-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dashboard-tabs .records-toggle:hover,.dashboard-tabs .records-toggle[aria-expanded="true"]{background:var(--card);filter:none}
+.dashboard-tabs .records-dropdown[data-active="true"] .records-toggle{background:var(--primary);color:var(--on-primary);box-shadow:var(--shade)}
+.records-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:35;min-width:154px;width:max-content;max-width:calc(100vw - 28px);padding:5px;display:grid;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0003}
+.dashboard-tabs .records-menu [role=tab]{display:flex;justify-content:flex-start;min-height:44px;padding:10px 14px;text-align:left;font-size:14px;white-space:nowrap}
+.dashboard-tabs .records-menu [role=tab][aria-selected="true"]::after{content:"✓";margin-left:auto;padding-left:12px}
+@media(min-width:1000px){.dashboard-tabs{grid-template-columns:repeat(8,minmax(0,1fr))}.dashboard-tabs .records-toggle{font-size:clamp(11px,1.1vw,15px)}}
+@media(max-width:999px){.dashboard-tabs .records-toggle{font-size:14px}.records-menu{left:0;right:auto}}
+@media(max-width:720px){.dashboard-tabs .records-toggle{font-size:13px;min-height:46px}}
+@media(prefers-reduced-motion:reduce){.records-toggle svg{transition:none}}
+
+/* v2.2.4 — separate latest charging and range from historical energy analysis. */
+@media(min-width:1000px){.dashboard-tabs{grid-template-columns:repeat(9,minmax(0,1fr))}}
+
+/* v2.2.11 — Q6 straight-on diagram, same tokens as access diagram. */
+.light-overview .light-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:720px;margin-inline:auto}
+.light-overview .q6-light-stage{background:transparent;border:0;padding:0;line-height:0;max-width:560px;width:100%;margin-inline:auto;overflow:hidden}
+.q6-light-illustration{display:block;width:100%;height:auto}
+.q6-lens{fill:var(--access-tire);stroke:var(--access-outline);stroke-width:1.8}
+.q6-lens-detail{fill:none;stroke:var(--access-outline);stroke-width:1.1;opacity:.65}
+.q6-lamp path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.q6-lamp .q6-lamp-glow,.q6-lamp .q6-lamp-halo{opacity:0}
+.q6-lamp-core{stroke:var(--access-outline);stroke-width:3;opacity:.65}
+.q6-lamp-segments{stroke:var(--access-outline);stroke-width:2.5;opacity:.6}
+.q6-lamp[data-state="unknown"] .q6-lamp-core{stroke-dasharray:3 5;opacity:.45}
+.q6-lamp[data-state="unknown"] .q6-lamp-segments{opacity:.22}
+.q6-lamp[data-state="warn"] .q6-lamp-glow{stroke:#92d9ff;stroke-width:14;opacity:.8;filter:url(#q6FrontBloom)}
+.q6-lamp[data-state="warn"] .q6-lamp-halo{stroke:#b8e9ff;stroke-width:7;opacity:.9;filter:url(#q6FrontSoft)}
+.q6-lamp[data-state="warn"] .q6-lamp-core,.q6-lamp[data-state="warn"] .q6-lamp-segments{stroke:#fff;opacity:1}
+.q6-light-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q6-light-cards .light-item{height:auto}
+
+/* V3.3: photographic reference artwork, shared state overlays. */
+.q6-photo-top .access-part{fill:var(--access-color);fill-opacity:.17;stroke-width:1.4;stroke-opacity:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.q6-photo-top .access-part.state-ok{fill-opacity:.06;stroke-opacity:.42;stroke-width:1}
+.q6-photo-top .access-part.state-open{fill-opacity:.43;stroke-width:2.4;stroke-opacity:1}
+.q6-photo-top .access-part.state-warn{fill-opacity:.35;stroke-width:2;stroke-opacity:1}
+.q6-photo-top .access-part.state-unknown{fill-opacity:.09;stroke-opacity:.72;stroke-dasharray:3 3}
+.q6-photo-front .q6-lamp .q6-photo-lamp-shade{fill:#10151c;stroke:none;opacity:.78}
+.q6-photo-front .q6-lamp[data-state="warn"] .q6-photo-lamp-shade{opacity:.12}
+.q6-photo-front .q6-lamp:not([data-state="warn"]) .q6-lamp-core{stroke-width:1.5;opacity:.6}
+.q6-photo-front .q6-lamp:not([data-state="warn"]) .q6-lamp-segments{opacity:0}
+.q6-photo-front .q6-lamp[data-state="unknown"] .q6-lamp-core{stroke-dasharray:3 5;opacity:.6}
+/* RS Sport uses dark-background state colours for readable vehicle status. */
+:root[data-theme="rssport"]{--access-outline:#a3aebc;--access-open:#ff8998;--access-open-bg:#71313c;--access-ok:#8fe0af;--access-ok-bg:#29543d;--access-warn:#f5cd86;--access-warn-bg:#655024;--access-unknown:#bbc5d3;--access-unknown-bg:#414a56}
+
+/* V4.2: one eight-action rail, including navigation and night mode. */
+html .quick-rail .quick-actions{gap:5px;min-height:0}
+html .quick-rail .quick-actions button{min-height:58px;gap:4px;padding:6px 3px}
+html .quick-rail .quick-actions button svg{width:23px;height:23px}
+html .quick-rail .quick-nav[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+html .quick-rail #vcQuickCamp{margin-top:4px}
+@media(min-width:721px){html .quick-rail{top:clamp(12px,8vh,72px);max-height:calc(100dvh - clamp(12px,8vh,72px) - 12px)}
+html:is([data-theme=cockpit],[data-theme=rssport]) .quick-rail{top:clamp(12px,8vh,72px)}}
+@media(max-width:720px){html .quick-rail{display:flex;flex-direction:column;gap:5px;max-height:calc(100dvh - 24px);overflow:hidden}
+html .quick-rail .quick-toggle{flex:none;order:1}
+html .quick-rail .quick-actions{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html .quick-rail .quick-actions button{min-height:51px;font-size:10px}
+html .quick-rail .quick-actions button svg{width:21px;height:21px}}
+
+/* V6.1 verified vehicle drive status */
+.drive-status{margin-top:.5rem;font-size:.82rem;font-weight:650;line-height:1.5}.drive-status[data-state="off"]{color:var(--green,#44b987)}.drive-status[data-state="on"]{color:var(--danger,#e16969)}.drive-status[data-state="unknown"]{color:var(--muted,#a7a7ab)}#driveDetail{display:block;white-space:normal;overflow-wrap:anywhere}#campDriveHint{white-space:normal;overflow-wrap:anywhere}
+
+/* V6.5: colors describe the next action, not an assumed vehicle state. */
+html .quick-rail button.quick-climate[data-action="start"]:not(:disabled){background:#15803d;color:#fff;border-color:#22a655;}
+html .quick-rail button.quick-climate[data-action="stop"]:not(:disabled){background:#b91c1c;color:#fff;border-color:#ef4444;}
+html .quick-rail button.quick-climate[data-action="start"]:not(:disabled):hover{background:#166534;}
+html .quick-rail button.quick-climate[data-action="stop"]:not(:disabled):hover{background:#991b1b;}
+html .quick-rail button.quick-climate[data-action="start"]:not(:disabled) svg,html .quick-rail button.quick-climate[data-action="stop"]:not(:disabled) svg{color:#fff;}
+html .quick-rail button.quick-climate[data-pending="true"]{background:var(--secondary);color:var(--ink);border-color:var(--line);opacity:.75;cursor:wait;}
+html .quick-rail button.quick-climate[data-pending="true"] svg{color:var(--ink);}
+
+/* V6.6: reported climate state and command outcome are independent. */
+.climate-command-panel{margin:.6rem 0;padding:.6rem .75rem;border:1px solid var(--line, #7775);border-radius:9px;display:flex;flex-direction:column;gap:.25rem;text-align:left;overflow-wrap:anywhere}
+.climate-command-panel[hidden]{display:none!important}
+.climate-command-panel .climate-command-label{font-size:.72rem;opacity:.8}
+.climate-command-panel strong{font-size:.9rem;line-height:1.35}
+.climate-command-panel small{font-size:.72rem;line-height:1.45}
+.climate-command-panel[data-result="vehicle_unconfirmed"] strong,.climate-command-panel[data-result="confirming"] strong{color:#c58a35}
+.climate-command-panel[data-result="vehicle_confirmed"] strong,.climate-command-panel[data-result="vehicle_state_reconciled"] strong{color:#269d59}
+.climate-command-panel[data-result="failed"] strong,.climate-command-panel[data-result="audi_command_failed"] strong{color:#dc5252}
+
+/* V6.7: shortcut label follows reported state, independently of command lock. */
+.climate-shortcut-hint{display:block;margin:.4rem 0;color:var(--muted);font-size:.75rem;line-height:1.45}
+.climate-recovery-stop{margin:.35rem 0;font-size:.75rem;min-height:32px;padding:5px 9px}
+.climate-shortcut-hint[hidden],.climate-recovery-stop[hidden]{display:none!important}
+
+.climate-command-panel[data-result="already_on"] strong,.climate-command-panel[data-result="already_off"] strong,.climate-command-panel[data-result="already_on_after_temperature"] strong{color:#269d59}

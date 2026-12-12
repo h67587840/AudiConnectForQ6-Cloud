@@ -1,0 +1,32 @@
+AudiConnect Live v2 — verification record
+
+PASS: node --check AudiConnect.Web/wwwroot/app.js
+PASS: node scripts/test-ui.mjs (8 groups of mocked client assertions)
+PASS: JSON / project XML / IIS web.config / PublishProfile XML parsing
+PASS: HTML unique IDs and JS element reference check
+PASS: Live defaults; real controls disabled until explicitly configured
+PASS: .NET 8 targets and original MIT license bytes
+
+NOT RUN: C# restore/build/test/run (dotnet SDK unavailable; download DNS unavailable).
+NOT RUN: Browser screenshot / visual layout tests (browser navigation blocked by environment policy).
+NOT RUN: IIS publishing/hosting / actual Audi authorization, reads, or control.
+No live Audi calls were made. No account or vehicle data was used.
+The UI test harness is a simplified DOM, not a browser and not an ASP.NET server.
+Original Python test report is from the previous v1 project; not evidence of C# v2 verification.
+Do not deploy to an untrusted network. .NET 8 reached end of support 2026-11-10.
+PASS: Live shows no simulated values before login
+PASS: Live read-only authorization gating
+PASS: grouped telemetry and expandable door details
+PASS: read request ID and CSRF header
+PASS: camper countdown, settings and controls
+PASS: camper update uses current session ID
+PASS: camper STOP request
+PASS: simulation clearly labelled, Audi login hidden
+
+V6.3 verification (supersedes historical live-control default above):
+PASS: appsettings Live default EnableLiveControls=true (explicit false remains read-only).
+PASS: node --check app.js and Chromium mocked API test-climate-v63.py.
+PREEXISTING FAIL: test-read-progress.mjs (mock DOM missing removeAttribute) and test-ui.mjs (telemetry count); reproduced in V6.2.
+NOT RUN: dotnet SDK unavailable; C# build, offline backend tests, IIS and real Audi vehicle control not verified.
+
+V6.7: Node syntax check and Chromium mocked API tests test-climate-v65.py, test-climate-v66.py, test-climate-v67.py passed. C# unchanged; not rebuilt; no real Audi calls.

@@ -1,0 +1,15 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import re
+p=Path(__file__).resolve().parents[1]/'AudiConnect.Web/wwwroot'
+html=re.sub(r'<script\b[^>]*>\s*</script>|<link\b[^>]*>','',(p/'index.html').read_text())
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']);page=b.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.route('**/*',lambda r:r.abort());page.set_content(html);page.add_style_tag(content=(p/'site.css').read_text())
+ page.evaluate('''()=>{window.posts=[];window.accept=true;window.confirm=()=>accept;window.mock={mode:'simulation',controlsEnabled:true,vehicleConfigured:true,busy:false,recoveryRequired:false,observation:{state:'off',capturedAt:new Date().toISOString(),driveState:'off',driveAt:new Date().toISOString()},camper:{phase:'idle',active:false,cycles:0}};window.fetch=async(url,opts)=>{if(opts?.method==='POST'){const body=JSON.parse(opts.body);posts.push(url);if(url.endsWith('/start'))mock.observation.state='on';if(url.endsWith('/stop')||url.endsWith('/refresh'))mock.observation.state='off';return {ok:true,json:async()=>({id:body.requestId,state:'running'})};}if(url.startsWith('/api/operations/'))return {ok:true,json:async()=>({state:'succeeded'})};return {ok:true,json:async()=>({csrf:'test',status:mock,auth:{hasTokens:false,blocked:false},snapshot:null})};}}''')
+ page.add_script_tag(content=(p/'app.js').read_text());btn=page.locator('#quick-climate');page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='start'");assert btn.is_enabled();assert page.locator('#quick-start,#quick-stop').count()==0
+ page.evaluate('accept=false');btn.click();assert page.evaluate('posts.length')==0
+ page.evaluate('accept=true');btn.click();page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='stop'");assert btn.inner_text()=='關閉空調';btn.click();page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='start'");assert page.evaluate('posts')==['/api/vehicle/start','/api/vehicle/stop']
+ page.evaluate("mock.observation.state='unknown';update()");page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='refresh'");btn.click();page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='start'");assert page.evaluate('posts[2]')=='/api/vehicle/refresh'
+ page.evaluate('mock.controlsEnabled=false;update()');page.wait_for_function("document.querySelector('#quick-climate').disabled");assert '未啟用' in btn.get_attribute('title')
+ page.evaluate("mock.controlsEnabled=true;mock.busy=true;mock.camper.active=true;mock.camper.phase='running';update()");page.wait_for_function("document.querySelector('#quick-climate').dataset.action==='stop'");assert btn.is_enabled();assert btn.inner_text()=='確認關閉空調'
+ assert not errors,errors;print('PASS: single button; confirmation cancellation; START/STOP; unknown-state wake; disabled controls; camper emergency stop; no browser errors');b.close()
